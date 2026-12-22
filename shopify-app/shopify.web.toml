@@ -1,0 +1,6 @@
+name = "unboxing-proof-shield-web"
+roles = ["frontend", "backend"]
+webhooks_path = "/api/webhooks/shopify/orders-create"
+
+[commands]
+dev = "node ../server/index.js"

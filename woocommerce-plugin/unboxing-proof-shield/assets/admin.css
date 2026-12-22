@@ -1,0 +1,30 @@
+.ups-wrap { max-width: 960px; }
+.ups-hero {
+	background: linear-gradient(135deg, #0c1b24, #0b6b53);
+	color: #fff;
+	padding: 24px 28px;
+	border-radius: 14px;
+	margin: 16px 0;
+	box-shadow: 0 12px 28px rgba(15, 31, 42, .12);
+}
+.ups-hero h1 { color: #fff; margin: 0 0 6px; padding: 0; font-size: 24px; }
+.ups-hero p { color: #d1e7dd; margin: 0; font-size: 14px; }
+.ups-card {
+	background: #fff;
+	border: 1px solid #e2e8f0;
+	border-radius: 14px;
+	padding: 20px 24px;
+	margin-bottom: 16px;
+	box-shadow: 0 1px 3px rgba(15, 31, 42, .05);
+}
+.ups-tag {
+	display: inline-block;
+	padding: 3px 10px;
+	border-radius: 99px;
+	font-size: 11.5px;
+	font-weight: 600;
+}
+.ups-tag-v { background: #e3f5ec; color: #0b6b53; }
+.ups-tag-n { background: #fdf2d6; color: #855d00; }
+.ups-tag-f { background: #fdeae7; color: #b02a1b; }
+.ups-metabox p { margin: 8px 0; }

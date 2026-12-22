@@ -1,0 +1,702 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+  <title>Record Unboxing Proof</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --brand: #0b6b53;
+      --ink: #0f1f2a;
+      --mute: #64748b;
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --line: #e2e8f0;
+    }
+    * { box-sizing: border-box; }
+    [hidden] { display: none !important; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font: 14px/1.5 Inter, system-ui, -apple-system, sans-serif;
+      background: radial-gradient(circle at top, #e6f4ef 0%, var(--bg) 48%);
+      color: var(--ink);
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
+      padding: 20px 14px 40px;
+      -webkit-font-smoothing: antialiased;
+    }
+    .shell {
+      width: 100%;
+      max-width: 440px;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      padding: 24px 20px 26px;
+      box-shadow: 0 24px 60px rgba(15, 31, 42, 0.12);
+      animation: rise .45s cubic-bezier(.2,.8,.2,1) both;
+    }
+    .trust-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--brand);
+      background: #e8f4f0;
+      padding: 5px 11px;
+      border-radius: 99px;
+      margin-bottom: 14px;
+    }
+    .trust-pill svg { width: 13px; height: 13px; }
+    .brand-head { text-align: center; margin-bottom: 18px; }
+    .logo {
+      width: 60px; height: 60px;
+      border-radius: 18px;
+      background: var(--brand);
+      color: #fff;
+      font-size: 26px; font-weight: 800;
+      display: grid; place-items: center;
+      margin: 0 auto 10px;
+      overflow: hidden;
+      box-shadow: 0 10px 24px rgba(11,107,83,.22);
+    }
+    .logo img { width: 100%; height: 100%; object-fit: cover; }
+    h1 { font-size: 21px; margin: 0 0 3px; letter-spacing: -.02em; }
+    .order-badge {
+      display: inline-block;
+      background: #f1f5f9;
+      color: var(--ink);
+      font-weight: 700;
+      font-size: 12px;
+      padding: 4px 12px;
+      border-radius: 99px;
+      margin-top: 4px;
+    }
+    .intro { color: var(--mute); font-size: 13.5px; margin: 8px 0 0; }
+    .steps {
+      list-style: none;
+      padding: 12px 14px;
+      margin: 16px 0;
+      background: #f8fafc;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      counter-reset: s;
+    }
+    .steps li {
+      counter-increment: s;
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      padding: 7px 0;
+      font-size: 13px;
+      font-weight: 500;
+      color: #334155;
+      transition: all .25s ease;
+    }
+    .steps li:before {
+      content: counter(s);
+      width: 24px; height: 24px;
+      flex: none;
+      border-radius: 50%;
+      background: #e2e8f0;
+      color: #334155;
+      display: grid; place-items: center;
+      font-size: 12px; font-weight: 700;
+      transition: all .25s ease;
+    }
+    .steps li.active { color: var(--ink); font-weight: 700; }
+    .steps li.active:before { background: var(--brand); color: #fff; transform: scale(1.08); }
+    .steps li.done:before { content: "✓"; background: var(--brand); color: #fff; }
+    .camera-box {
+      position: relative;
+      background: #0c1b24;
+      border-radius: 16px;
+      overflow: hidden;
+      margin-bottom: 14px;
+      aspect-ratio: 9 / 12;
+      max-height: 360px;
+      width: 100%;
+    }
+    .camera-box video {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .cam-hud {
+      position: absolute;
+      inset: 12px 12px auto 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      pointer-events: none;
+    }
+    .rec-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(12,27,36,.76);
+      color: #fff;
+      font-size: 12px; font-weight: 700;
+      padding: 5px 10px;
+      border-radius: 99px;
+      backdrop-filter: blur(6px);
+    }
+    .dot {
+      width: 8px; height: 8px;
+      border-radius: 50%;
+      background: #ef4444;
+      animation: pulse 1s infinite;
+    }
+    .cam-guide {
+      position: absolute;
+      inset: auto 12px 12px 12px;
+      background: rgba(12,27,36,.78);
+      color: #fff;
+      font-size: 12px;
+      text-align: center;
+      padding: 8px 12px;
+      border-radius: 10px;
+      backdrop-filter: blur(6px);
+    }
+    .consent-card {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 12px 13px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: #fafbfc;
+      font-size: 12.5px;
+      color: #334155;
+      margin-bottom: 14px;
+      cursor: pointer;
+    }
+    .consent-card input {
+      margin-top: 2px;
+      width: 17px; height: 17px;
+      accent-color: var(--brand);
+      flex: none;
+    }
+    .btn {
+      width: 100%;
+      font: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      padding: 13px 16px;
+      border-radius: 12px;
+      border: 1px solid #cbd5e1;
+      background: #fff;
+      color: var(--ink);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: transform .1s, background .2s, box-shadow .2s, opacity .2s;
+      margin-bottom: 10px;
+    }
+    .btn:active:not(:disabled) { transform: scale(.97); }
+    .btn:disabled { opacity: .45; cursor: not-allowed; }
+    .btn.primary {
+      background: var(--brand);
+      border-color: var(--brand);
+      color: #fff;
+      box-shadow: 0 8px 20px rgba(11,107,83,.22);
+    }
+    .btn.danger {
+      background: #dc2626;
+      border-color: #dc2626;
+      color: #fff;
+    }
+    .btn-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .progress-wrap {
+      margin-top: 10px;
+      background: #f8fafc;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 12px 14px;
+    }
+    .progress-bar {
+      width: 100%;
+      height: 10px;
+      border-radius: 99px;
+      background: #e2e8f0;
+      overflow: hidden;
+      margin: 8px 0 6px;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--brand);
+      border-radius: 99px;
+      transition: width .2s ease;
+    }
+    .meta-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      color: var(--mute);
+    }
+    .privacy {
+      text-align: center;
+      font-size: 11.5px;
+      color: var(--mute);
+      margin-top: 12px;
+    }
+    .status-msg {
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-size: 12.5px;
+      margin-bottom: 10px;
+    }
+    .status-msg.err { background: #fef2f2; color: #b91c1c; border: 1px solid #fecaca; }
+    .success-view { text-align: center; padding: 14px 4px; animation: rise .4s ease both; }
+    .tick {
+      width: 86px; height: 86px;
+      margin: 4px auto 14px;
+      display: block;
+      fill: none;
+      stroke: var(--brand);
+      stroke-width: 3.5;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    .tick circle { stroke-dasharray: 160; animation: draw .8s ease both; }
+    .tick path { stroke-dasharray: 80; animation: draw .6s ease .35s both; }
+    .receipt {
+      margin-top: 16px;
+      padding: 12px 14px;
+      background: #f8fafc;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      text-align: left;
+      font-size: 12px;
+      color: #334155;
+    }
+    .receipt div { display: flex; justify-content: space-between; gap: 8px; padding: 3px 0; }
+    .hash { font-family: ui-monospace, monospace; font-size: 11px; word-break: break-all; color: var(--mute); }
+    @keyframes rise { from { opacity: 0; transform: translateY(14px); } }
+    @keyframes draw { from { stroke-dashoffset: 160; } to { stroke-dashoffset: 0; } }
+    @keyframes pulse { 50% { opacity: .35; } }
+  </style>
+</head>
+<body>
+  <div class="shell" id="app">
+    <div style="text-align:center">
+      <span class="trust-pill">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 3l8 3v6c0 5-4 8-8 9-4-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg>
+        Verified Unboxing Proof Shield
+      </span>
+    </div>
+
+    <div class="brand-head">
+      <div class="logo" id="storeLogo">S</div>
+      <h1 id="storeName">Loading store…</h1>
+      <span class="order-badge" id="orderBadge">Order #…</span>
+      <p class="intro" id="pageText">Record your unboxing to protect your refund.</p>
+    </div>
+
+    <div id="errorView" class="status-msg err" hidden></div>
+
+    <!-- Main Recording Flow -->
+    <div id="flowView">
+      <ol class="steps" id="guideSteps">
+        <li class="active">Show the sealed parcel from all sides</li>
+        <li>Open the package clearly on camera</li>
+        <li>Show the product &amp; any damage</li>
+      </ol>
+
+      <!-- Live Camera / Preview -->
+      <div class="camera-box" id="cameraBox" hidden>
+        <video id="videoEl" playsinline muted></video>
+        <div class="cam-hud">
+          <span class="rec-pill" id="recIndicator" hidden><span class="dot"></span><span id="timerText">00:00 / 01:00</span></span>
+        </div>
+        <div class="cam-guide" id="camGuide">Point camera at sealed shipping label</div>
+      </div>
+
+      <div id="liveControls" hidden>
+        <div class="btn-row">
+          <button class="btn danger" id="btnStartStop">Start Recording</button>
+          <button class="btn" id="btnFlip">Flip Camera</button>
+        </div>
+        <button class="btn" id="btnCancelCam">Cancel Camera</button>
+      </div>
+
+      <div id="previewControls" hidden>
+        <button class="btn primary" id="btnSubmitVideo">Submit Unboxing Proof</button>
+        <button class="btn" id="btnRetake">Record / Choose Another</button>
+      </div>
+
+      <div id="pickerSection">
+        <label class="consent-card">
+          <input type="checkbox" id="consentCheck">
+          <span>I agree that this video is securely stored as unboxing proof for my order. The store owner can permanently delete it upon request under GDPR.</span>
+        </label>
+
+        <button class="btn primary" id="btnRecordCam" disabled>
+          <span>🎥</span> Record Video in Browser
+        </button>
+        <button class="btn" id="btnGallery" disabled>
+          <span>📁</span> Upload Video from Gallery
+        </button>
+        <input type="file" id="fileInput" accept="video/*" hidden>
+      </div>
+
+      <div id="msgBox" class="status-msg err" hidden></div>
+
+      <div class="progress-wrap" id="progressWrap" hidden>
+        <div class="meta-row">
+          <strong id="progressLabel">Preparing resumable upload…</strong>
+          <span id="progressPct">0%</span>
+        </div>
+        <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+        <div class="meta-row">
+          <span id="chunkStatus">Chunked upload active</span>
+          <span id="sizeStatus">Max 60s</span>
+        </div>
+      </div>
+
+      <p class="privacy">Encrypted upload • Auto-deleted after retention window • No app required</p>
+    </div>
+
+    <!-- Success View -->
+    <div id="successView" class="success-view" hidden>
+      <svg class="tick" viewBox="0 0 52 52">
+        <circle cx="26" cy="26" r="24"/>
+        <path d="M15 27l8 8 15-17"/>
+      </svg>
+      <h2 id="successTitle" style="margin:0 0 6px;font-size:20px">Your unboxing proof is saved.</h2>
+      <p id="successSub" style="margin:0;color:var(--mute)">This protects your refund.</p>
+      <div class="receipt" id="receiptBox"></div>
+    </div>
+  </div>
+
+  <script>
+    const token = location.pathname.split('/u/')[1]?.split('/')[0] || '';
+    const $ = id => document.getElementById(id);
+
+    let maxDuration = 60;
+    let maxSizeBytes = 50 * 1024 * 1024;
+    let currentStream = null;
+    let mediaRecorder = null;
+    let recordedChunks = [];
+    let selectedFile = null;
+    let selectedDuration = 0;
+    let facingMode = 'environment';
+    let timerInterval = null;
+    let recordSeconds = 0;
+
+    function showErr(msg) {
+      $('msgBox').textContent = msg;
+      $('msgBox').hidden = !msg;
+    }
+
+    function setStep(idx) {
+      document.querySelectorAll('#guideSteps li').forEach((li, i) => {
+        li.classList.toggle('done', i < idx);
+        li.classList.toggle('active', i === idx);
+      });
+    }
+
+    async function loadOrder() {
+      try {
+        const res = await fetch(`/api/public/u/${encodeURIComponent(token)}`);
+        const data = await res.json();
+        if (!res.ok) {
+          $('flowView').hidden = true;
+          $('errorView').textContent = data.error || 'Invalid or expired link.';
+          $('errorView').hidden = false;
+          $('storeName').textContent = 'Link Unavailable';
+          $('orderBadge').textContent = 'Not found';
+          return;
+        }
+        document.documentElement.style.setProperty('--brand', data.store.brandColor || '#0b6b53');
+        $('storeName').textContent = data.store.name;
+        $('orderBadge').textContent = `Order #${data.order.orderNumber} • ${data.order.product}`;
+        $('pageText').textContent = data.store.pageText;
+        maxDuration = data.limits.maxDurationSec;
+        maxSizeBytes = data.limits.maxSizeBytes;
+
+        if (data.store.logoUrl) {
+          $('storeLogo').innerHTML = `<img src="${data.store.logoUrl}" alt="${data.store.name}">`;
+        } else {
+          $('storeLogo').textContent = (data.store.name || 'S')[0].toUpperCase();
+        }
+
+        if (data.order.alreadySubmitted) {
+          $('successTitle').textContent = 'Video already submitted.';
+          $('successSub').textContent = 'Your unboxing proof is already securely saved for this order.';
+          showSuccess({
+            orderNumber: data.order.orderNumber,
+            recordedAt: data.order.submittedAt,
+            status: 'Already submitted (link locked)'
+          });
+        }
+      } catch {
+        $('flowView').hidden = true;
+        $('errorView').textContent = 'Could not connect to server. Please check your internet and refresh.';
+        $('errorView').hidden = false;
+      }
+    }
+
+    function stopStream() {
+      if (currentStream) {
+        currentStream.getTracks().forEach(t => t.stop());
+        currentStream = null;
+      }
+      clearInterval(timerInterval);
+    }
+
+    async function openCamera() {
+      showErr('');
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+        showErr('Live camera recording is not available in this browser. Please use "Upload Video from Gallery".');
+        return;
+      }
+      try {
+        stopStream();
+        currentStream = await navigator.mediaDevices.getUserMedia({
+          video: { facingMode, width: { ideal: 1280 }, height: { ideal: 720 } },
+          audio: true
+        });
+        const v = $('videoEl');
+        v.srcObject = currentStream;
+        v.muted = true;
+        v.controls = false;
+        await v.play();
+        $('pickerSection').hidden = true;
+        $('cameraBox').hidden = false;
+        $('liveControls').hidden = false;
+        $('previewControls').hidden = true;
+        $('btnStartStop').textContent = 'Start Recording';
+        $('camGuide').textContent = 'Step 1: Show the sealed parcel from all sides';
+        setStep(0);
+      } catch {
+        showErr('Camera permission denied. Allow camera access or tap "Upload Video from Gallery".');
+      }
+    }
+
+    function startRecording() {
+      recordedChunks = [];
+      recordSeconds = 0;
+      const mime = MediaRecorder.isTypeSupported('video/webm;codecs=vp8,opus')
+        ? 'video/webm;codecs=vp8,opus'
+        : MediaRecorder.isTypeSupported('video/webm')
+          ? 'video/webm'
+          : 'video/mp4';
+
+      mediaRecorder = new MediaRecorder(currentStream, { mimeType: mime, videoBitsPerSecond: 1200000 });
+      mediaRecorder.ondataavailable = e => {
+        if (e.data && e.data.size > 0) recordedChunks.push(e.data);
+      };
+      mediaRecorder.onstop = () => {
+        clearInterval(timerInterval);
+        const blob = new Blob(recordedChunks, { type: mime });
+        selectedFile = new File([blob], `order-unboxing.${mime.includes('mp4') ? 'mp4' : 'webm'}`, { type: mime });
+        selectedDuration = recordSeconds;
+        showVideoPreview(blob);
+      };
+
+      mediaRecorder.start(1000);
+      $('recIndicator').hidden = false;
+      $('btnStartStop').textContent = 'Stop & Review';
+      $('btnFlip').disabled = true;
+
+      timerInterval = setInterval(() => {
+        recordSeconds++;
+        const mm = String(Math.floor(recordSeconds / 60)).padStart(2, '0');
+        const ss = String(recordSeconds % 60).padStart(2, '0');
+        $('timerText').textContent = `${mm}:${ss} / 01:00`;
+
+        if (recordSeconds === 10) {
+          setStep(1);
+          $('camGuide').textContent = 'Step 2: Open the box clearly on camera';
+        } else if (recordSeconds === 25) {
+          setStep(2);
+          $('camGuide').textContent = 'Step 3: Show the product and any damage';
+        }
+        if (recordSeconds >= maxDuration) {
+          mediaRecorder.stop();
+        }
+      }, 1000);
+    }
+
+    function showVideoPreview(blob) {
+      stopStream();
+      const v = $('videoEl');
+      v.srcObject = null;
+      v.src = URL.createObjectURL(blob);
+      v.muted = false;
+      v.controls = true;
+      $('recIndicator').hidden = true;
+      $('camGuide').textContent = `Ready to submit (${(blob.size / (1024 * 1024)).toFixed(2)} MB)`;
+      $('cameraBox').hidden = false;
+      $('liveControls').hidden = true;
+      $('pickerSection').hidden = true;
+      $('previewControls').hidden = false;
+      $('btnFlip').disabled = false;
+      setStep(2);
+    }
+
+    function resetPicker() {
+      stopStream();
+      selectedFile = null;
+      selectedDuration = 0;
+      $('cameraBox').hidden = true;
+      $('liveControls').hidden = true;
+      $('previewControls').hidden = true;
+      $('pickerSection').hidden = false;
+      $('progressWrap').hidden = true;
+      $('fileInput').value = '';
+      showErr('');
+      setStep(0);
+    }
+
+    async function uploadChunked(file) {
+      showErr('');
+      if (file.size > maxSizeBytes) {
+        showErr(`Video is too large (${(file.size / (1024 * 1024)).toFixed(1)} MB). Max allowed is ${maxSizeBytes / (1024 * 1024)} MB.`);
+        return;
+      }
+
+      const chunkSize = 512 * 1024; // 512 KB chunks for weak mobile networks
+      const totalChunks = Math.max(1, Math.ceil(file.size / chunkSize));
+
+      $('progressWrap').hidden = false;
+      $('btnSubmitVideo').disabled = true;
+      $('btnRetake').disabled = true;
+      $('progressLabel').textContent = 'Initializing secure upload…';
+      $('sizeStatus').textContent = `${(file.size / (1024 * 1024)).toFixed(2)} MB`;
+
+      try {
+        const initRes = await fetch('/api/uploads/init', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            token,
+            filename: file.name,
+            mimeType: file.type || 'video/webm',
+            sizeBytes: file.size,
+            durationSec: selectedDuration || 0,
+            totalChunks,
+            consentAccepted: $('consentCheck').checked
+          })
+        });
+        const initData = await initRes.json();
+        if (!initRes.ok) throw new Error(initData.error || 'Could not start upload');
+
+        const uploadId = initData.uploadId;
+        for (let i = 0; i < totalChunks; i++) {
+          const start = i * chunkSize;
+          const end = Math.min(start + chunkSize, file.size);
+          const slice = file.slice(start, end);
+
+          // Automatic retry up to 3 times on weak mobile internet
+          let uploaded = false;
+          for (let attempt = 1; attempt <= 3; attempt++) {
+            try {
+              const res = await fetch(`/api/uploads/${uploadId}/chunk`, {
+                method: 'PATCH',
+                headers: {
+                  'Content-Type': 'application/octet-stream',
+                  'x-chunk-index': String(i)
+                },
+                body: slice
+              });
+              if (!res.ok) throw new Error('Chunk failed');
+              uploaded = true;
+              break;
+            } catch (e) {
+              if (attempt === 3) throw e;
+              $('progressLabel').textContent = `Reconnecting… (retry ${attempt}/3)`;
+              await new Promise(r => setTimeout(r, 700 * attempt));
+            }
+          }
+          if (uploaded) {
+            const pct = Math.round(((i + 1) / totalChunks) * 100);
+            $('progressFill').style.width = `${pct}%`;
+            $('progressPct').textContent = `${pct}%`;
+            $('progressLabel').textContent = pct < 100 ? 'Uploading securely…' : 'Verifying SHA-256 hash…';
+            $('chunkStatus').textContent = `Chunk ${i + 1} of ${totalChunks}`;
+          }
+        }
+
+        const doneRes = await fetch(`/api/uploads/${uploadId}/complete`, { method: 'POST' });
+        const doneData = await doneRes.json();
+        if (!doneRes.ok) throw new Error(doneData.error || 'Could not finalize upload');
+
+        showSuccess(doneData.order);
+      } catch (err) {
+        showErr(err.message || 'Upload failed. Please try again.');
+        $('btnSubmitVideo').disabled = false;
+        $('btnRetake').disabled = false;
+      }
+    }
+
+    function showSuccess(orderInfo) {
+      stopStream();
+      $('flowView').hidden = true;
+      $('successView').hidden = false;
+      $('receiptBox').innerHTML = `
+        <div><span>Order Number</span><strong>#${orderInfo.orderNumber}</strong></div>
+        <div><span>Saved At</span><strong>${orderInfo.recordedAt ? new Date(orderInfo.recordedAt).toLocaleString() : 'Just now'}</strong></div>
+        ${orderInfo.expiresAt ? `<div><span>Retention Until</span><strong>${new Date(orderInfo.expiresAt).toLocaleDateString()}</strong></div>` : ''}
+        ${orderInfo.sha256 ? `<div style="flex-direction:column;margin-top:6px"><span>SHA-256 Proof Hash</span><span class="hash">${orderInfo.sha256}</span></div>` : ''}
+      `;
+    }
+
+    // Event bindings
+    $('consentCheck').onchange = e => {
+      $('btnRecordCam').disabled = !e.target.checked;
+      $('btnGallery').disabled = !e.target.checked;
+    };
+    $('btnRecordCam').onclick = openCamera;
+    $('btnFlip').onclick = () => {
+      facingMode = facingMode === 'environment' ? 'user' : 'environment';
+      openCamera();
+    };
+    $('btnCancelCam').onclick = resetPicker;
+    $('btnStartStop').onclick = () => {
+      if (mediaRecorder && mediaRecorder.state === 'recording') {
+        mediaRecorder.stop();
+      } else {
+        startRecording();
+      }
+    };
+    $('btnGallery').onclick = () => $('fileInput').click();
+    $('fileInput').onchange = e => {
+      const f = e.target.files[0];
+      if (!f) return;
+      showErr('');
+      const probe = document.createElement('video');
+      probe.preload = 'metadata';
+      probe.src = URL.createObjectURL(f);
+      probe.onloadedmetadata = () => {
+        if (probe.duration > maxDuration + 1) {
+          showErr(`This video is ${Math.round(probe.duration)}s long. Maximum allowed is ${maxDuration}s.`);
+          $('fileInput').value = '';
+          return;
+        }
+        selectedFile = f;
+        selectedDuration = Math.round(probe.duration);
+        showVideoPreview(f);
+      };
+      probe.onerror = () => {
+        selectedFile = f;
+        selectedDuration = 0;
+        showVideoPreview(f);
+      };
+    };
+    $('btnRetake').onclick = resetPicker;
+    $('btnSubmitVideo').onclick = () => {
+      if (selectedFile) uploadChunked(selectedFile);
+    };
+
+    loadOrder();
+  </script>
+</body>
+</html>

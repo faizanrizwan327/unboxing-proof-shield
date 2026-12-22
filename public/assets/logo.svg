@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 84" width="420" height="84">
+  <rect x="4" y="8" width="68" height="68" rx="18" fill="#0b6b53"/>
+  <path d="M38 20 L58 28 V44 C58 56 49 65 38 68 C27 65 18 56 18 44 V28 Z" fill="none" stroke="#ffffff" stroke-width="4.5" stroke-linejoin="round"/>
+  <path d="M29 44 L35 50 L48 36" fill="none" stroke="#6ee7b7" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="90" y="45" font-family="Inter, system-ui, sans-serif" font-size="27" font-weight="800" fill="#0f1f2a">Unboxing Proof</text>
+  <text x="90" y="69" font-family="Inter, system-ui, sans-serif" font-size="18" font-weight="600" fill="#0b6b53" letter-spacing="2">SHIELD</text>
+</svg>

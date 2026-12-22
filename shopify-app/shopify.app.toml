@@ -1,0 +1,34 @@
+# Unboxing Proof Shield — Shopify App Configuration
+# Run `npm run shopify:link` to bind this to your real Shopify Partner app,
+# then `npm run shopify:dev` to show it inside Shopify Admin -> Apps!
+
+client_id = "YOUR_SHOPIFY_API_KEY"
+name = "Unboxing Proof Shield"
+handle = "unboxing-proof-shield"
+application_url = "http://localhost:3080/shopify"
+embedded = true
+
+[build]
+automatically_update_urls_on_dev = true
+
+[access_scopes]
+scopes = "read_orders,write_orders"
+
+[auth]
+redirect_urls = [
+  "http://localhost:3080/api/shopify/auth/callback"
+]
+
+[webhooks]
+api_version = "2025-01"
+
+  [[webhooks.subscriptions]]
+  topics = [ "orders/create" ]
+  uri = "/api/webhooks/shopify/orders-create"
+
+  [[webhooks.subscriptions]]
+  compliance_topics = [ "customers/data_request", "customers/redact", "shop/redact" ]
+  uri = "/api/webhooks/shopify/gdpr/compliance"
+
+[pos]
+embedded = false

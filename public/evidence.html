@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Evidence Report — Unboxing Proof Shield</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    body { margin:0; font:14.5px/1.6 Inter,system-ui,sans-serif; background:#f4f6f8; color:#0f1f2a; padding:24px 14px; }
+    .card { max-width:760px; margin:0 auto; background:#fff; border:1px solid #e2e8f0; border-radius:16px; overflow:hidden; box-shadow:0 16px 40px rgba(15,31,42,.08); }
+    .head { background:#0c1b24; color:#fff; padding:22px 26px; }
+    .head small { color:#3ccf9f; font-weight:700; letter-spacing:.04em; text-transform:uppercase; font-size:11px; }
+    .head h1 { margin:4px 0 0; font-size:22px; }
+    .body { padding:24px 26px; }
+    video { width:100%; max-height:380px; border-radius:12px; background:#000; margin-bottom:18px; }
+    .grid { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-bottom:16px; }
+    .item { background:#f8fafc; border:1px solid #e2e8f0; border-radius:10px; padding:10px 14px; }
+    .item small { color:#64748b; display:block; font-size:11.5px; }
+    .hash { font-family:ui-monospace,monospace; font-size:11.5px; background:#f1f5f9; padding:8px 10px; border-radius:8px; word-break:break-all; }
+    .btn { display:inline-block; background:#0b6b53; color:#fff; padding:10px 18px; border-radius:9px; font-weight:600; text-decoration:none; margin-top:14px; }
+    @media(max-width:600px){ .grid{grid-template-columns:1fr;} }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="head">
+      <small>Verified Unboxing Evidence Package</small>
+      <h1 id="title">Loading…</h1>
+    </div>
+    <div class="body" id="content">Loading secure evidence report…</div>
+  </div>
+  <script>
+    const orderId = location.pathname.split('/evidence/')[1]?.split('/')[0];
+    fetch(`/api/evidence/${encodeURIComponent(orderId)}${location.search}`)
+      .then(r => r.json().then(d => ({ ok: r.ok, d })))
+      .then(({ ok, d }) => {
+        if (!ok) {
+          document.getElementById('title').textContent = 'Link Expired';
+          document.getElementById('content').innerHTML = `<p style="color:#b91c1c">${d.error}</p>`;
+          return;
+        }
+        const o = d.order;
+        document.getElementById('title').textContent = `Order #${o.orderNumber} — ${d.store.name}`;
+        document.getElementById('content').innerHTML = `
+          ${o.videoUrl ? `<video src="${o.videoUrl}" controls playsinline></video>` : `<div style="background:#fdeae7;color:#9f1d0d;padding:16px;border-radius:10px;margin-bottom:16px"><strong>No unboxing proof video on file.</strong> ${o.flagReason ? '(' + o.flagReason + ')' : ''}</div>`}
+          <div class="grid">
+            <div class="item"><small>Customer</small><strong>${o.customerName}</strong><br><small>${o.customerEmail || '-'}</small></div>
+            <div class="item"><small>Order Details</small><strong>${o.product}</strong><br><small>${o.total} • ${o.orderDate}</small></div>
+            <div class="item"><small>Proof Status</small><strong>${o.status}</strong></div>
+            <div class="item"><small>Recorded At (UTC)</small><strong>${o.video ? new Date(o.video.recordedAt).toUTCString() : 'N/A'}</strong></div>
+          </div>
+          ${o.video?.sha256 ? `<div class="item"><small>SHA-256 Tamper-Proof Hash</small><div class="hash">${o.video.sha256}</div></div>` : ''}
+          ${d.plan.evidencePdf ? `<a class="btn" href="${o.evidencePdfUrl}" target="_blank">Download Evidence PDF</a>` : ''}
+          ${o.videoDownloadUrl ? `<a class="btn" style="background:#0f1f2a;margin-left:8px" href="${o.videoDownloadUrl}">Download Original Video</a>` : ''}
+        `;
+      });
+  </script>
+</body>
+</html>

@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Unboxing Proof Shield — Stop Fake Empty-Box &amp; Damage Claims</title>
+  <meta name="description" content="Unique QR slip per order for guided customer unboxing videos. Works on Shopify and WooCommerce. Protect revenue against fake damage claims and chargebacks.">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root { --brand:#0b6b53; --accent:#10b981; --ink:#0f1f2a; --mute:#5b6b79; --line:#e2e8f0; --bg:#f8fafc; }
+    * { box-sizing: border-box; }
+    body { margin:0; font:15px/1.6 Inter,system-ui,-apple-system,sans-serif; color:var(--ink); background:#fff; -webkit-font-smoothing:antialiased; }
+    a { color: inherit; }
+    .nav { position:sticky; top:0; z-index:20; background:rgba(255,255,255,.92); backdrop-filter:blur(10px); border-bottom:1px solid var(--line); }
+    .nav-in { max-width:1140px; margin:auto; padding:14px 20px; display:flex; justify-content:space-between; align-items:center; gap:14px; flex-wrap:wrap; }
+    .logo { display:flex; align-items:center; gap:10px; font-weight:800; font-size:17px; text-decoration:none; }
+    .logo i { width:34px; height:34px; border-radius:10px; background:var(--brand); color:#fff; display:grid; place-items:center; }
+    .nav-links { display:flex; align-items:center; gap:18px; font-size:14px; font-weight:500; color:var(--mute); flex-wrap:wrap; }
+    .nav-links a { text-decoration:none; }
+    .nav-links a:hover { color:var(--ink); }
+    .btn { display:inline-flex; align-items:center; justify-content:center; gap:7px; padding:10px 18px; border-radius:10px; border:1px solid #cbd5e1; background:#fff; color:var(--ink); font-weight:600; font-size:14px; text-decoration:none; cursor:pointer; transition:transform .12s, box-shadow .2s, background .2s; }
+    .btn:hover { background:#f1f5f9; }
+    .btn:active { transform:scale(.97); }
+    .btn.primary { background:var(--brand); border-color:var(--brand); color:#fff; box-shadow:0 8px 22px rgba(11,107,83,.24); }
+    .btn.primary:hover { filter:brightness(1.08); }
+
+    .hero { background:radial-gradient(circle at top right, #d1fae5 0%, #f8fafc 48%, #ffffff 100%); padding:72px 20px 64px; border-bottom:1px solid var(--line); }
+    .hero-in { max-width:1140px; margin:auto; display:grid; grid-template-columns:1.15fr .85fr; gap:44px; align-items:center; }
+    .pill { display:inline-flex; align-items:center; gap:8px; background:#e3f5ec; color:var(--brand); padding:6px 13px; border-radius:99px; font-size:12.5px; font-weight:700; margin-bottom:16px; }
+    h1 { font-size:clamp(34px, 5vw, 52px); line-height:1.08; letter-spacing:-.03em; margin:0 0 18px; }
+    .lead { font-size:17px; color:var(--mute); margin:0 0 26px; max-width:560px; }
+    .cta-row { display:flex; gap:12px; flex-wrap:wrap; align-items:center; }
+    .platforms { display:flex; gap:16px; margin-top:24px; font-size:13px; font-weight:600; color:var(--mute); flex-wrap:wrap; }
+    .platforms span { display:inline-flex; align-items:center; gap:6px; background:#fff; border:1px solid var(--line); padding:6px 12px; border-radius:99px; }
+
+    .mock { background:#fff; border:1px solid var(--line); border-radius:20px; padding:22px; box-shadow:0 28px 64px rgba(15,31,42,.12); animation:rise .5s ease both; }
+    .mock-head { display:flex; justify-content:space-between; align-items:center; margin-bottom:14px; font-weight:700; }
+    .badge-ok { background:#dcfce7; color:#166534; font-size:11.5px; padding:4px 10px; border-radius:99px; font-weight:700; }
+    .step-item { display:flex; gap:12px; padding:12px; border:1px solid var(--line); border-radius:12px; margin-bottom:10px; background:#f8fafc; }
+    .step-num { width:28px; height:28px; border-radius:50%; background:var(--brand); color:#fff; display:grid; place-items:center; font-weight:700; font-size:12.5px; flex:none; }
+
+    .section { max-width:1140px; margin:auto; padding:68px 20px; }
+    .section h2 { font-size:32px; letter-spacing:-.025em; text-align:center; margin:0 0 10px; }
+    .section-sub { text-align:center; color:var(--mute); max-width:640px; margin:0 auto 38px; font-size:15.5px; }
+    .grid3 { display:grid; grid-template-columns:repeat(auto-fit, minmax(260px, 1fr)); gap:18px; }
+    .card { background:#fff; border:1px solid var(--line); border-radius:16px; padding:24px; box-shadow:0 2px 6px rgba(15,31,42,.04); transition:transform .2s, box-shadow .2s; }
+    .card:hover { transform:translateY(-3px); box-shadow:0 14px 32px rgba(15,31,42,.09); }
+    .card h3 { margin:10px 0 6px; font-size:17px; }
+    .card p { margin:0; color:var(--mute); font-size:14px; }
+    .ico { width:42px; height:42px; border-radius:11px; background:#e3f5ec; color:var(--brand); display:grid; place-items:center; font-size:20px; }
+
+    .pricing .card { display:flex; flex-direction:column; }
+    .pricing .hot { border:2px solid var(--brand); position:relative; }
+    .pricing .hot::after { content:"MOST POPULAR"; position:absolute; top:-11px; right:18px; background:var(--brand); color:#fff; font-size:10.5px; font-weight:700; padding:3px 10px; border-radius:99px; }
+    .price { font-size:40px; font-weight:800; letter-spacing:-.03em; margin:8px 0 12px; }
+    .price small { font-size:14px; font-weight:500; color:var(--mute); }
+    .ck { list-style:none; padding:0; margin:0 0 22px; flex:1; }
+    .ck li { padding:5px 0; font-size:14px; }
+    .ck li:before { content:"✓"; color:var(--brand); font-weight:800; margin-right:9px; }
+
+    .faq { max-width:780px; margin:auto; }
+    details { background:#fff; border:1px solid var(--line); border-radius:12px; padding:16px 20px; margin-bottom:12px; }
+    summary { font-weight:700; cursor:pointer; }
+    details p { margin:10px 0 0; color:var(--mute); font-size:14px; }
+
+    footer { background:#0c1b24; color:#cbd5e1; padding:42px 20px; }
+    .foot-in { max-width:1140px; margin:auto; display:flex; justify-content:space-between; flex-wrap:wrap; gap:24px; }
+    .foot-links { display:flex; gap:18px; flex-wrap:wrap; font-size:13.5px; }
+    .foot-links a { text-decoration:none; color:#cbd5e1; }
+    .foot-links a:hover { color:#fff; }
+
+    @keyframes rise { from { opacity:0; transform:translateY(14px); } }
+    @media(max-width:860px){ .hero-in{grid-template-columns:1fr;} }
+  </style>
+</head>
+<body>
+  <nav class="nav">
+    <div class="nav-in">
+      <a class="logo" href="/site">
+        <i><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 3l8 3v6c0 5-4 8-8 9-4-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg></i>
+        Unboxing Proof Shield
+      </a>
+      <div class="nav-links">
+        <a href="#how">How It Works</a>
+        <a href="#features">Features</a>
+        <a href="#pricing">Pricing</a>
+        <a href="/support">Support</a>
+        <a class="btn" href="/shopify">Shopify App</a>
+        <a class="btn primary" href="/">Open Dashboard</a>
+      </div>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <div class="hero-in">
+      <div>
+        <span class="pill">🛡️ Built for Shopify &amp; WooCommerce (HPOS)</span>
+        <h1>Stop Fake “Empty Box” &amp; Damage Claims Forever.</h1>
+        <p class="lead">Generate a unique QR slip for every order. Customers scan it with their phone camera and record a guided 60-second unboxing video — stored securely in the cloud and synced directly inside your store admin.</p>
+        <div class="cta-row">
+          <a class="btn primary" href="/shopify">Install Shopify App</a>
+          <a class="btn" href="/downloads/unboxing-proof-shield-woocommerce.zip">Download WooCommerce Plugin (.zip)</a>
+          <a class="btn" href="/">Open Dashboard</a>
+        </div>
+        <div class="platforms">
+          <span>✅ No app download for customers</span>
+          <span>✅ GDPR consent built-in</span>
+          <span>✅ Resumable chunked uploads</span>
+        </div>
+      </div>
+      <div class="mock">
+        <div class="mock-head">
+          <span>Order #10842 — Proof Shield</span>
+          <span class="badge-ok">Video Received</span>
+        </div>
+        <div class="step-item"><div class="step-num">1</div><div><strong>QR Slip Printed (A6 PDF)</strong><br><small style="color:var(--mute)">Unique unguessable token placed inside parcel</small></div></div>
+        <div class="step-item"><div class="step-num">2</div><div><strong>Customer Uploads on Our Website</strong><br><small style="color:var(--mute)">Guided 3-step recording, weak-signal resumable</small></div></div>
+        <div class="step-item"><div class="step-num">3</div><div><strong>Plays Live Inside Shopify &amp; WooCommerce</strong><br><small style="color:var(--mute)">Timestamped, SHA-256 hash &amp; Evidence PDF export</small></div></div>
+      </div>
+    </div>
+  </header>
+
+  <section class="section" id="how">
+    <h2>How Unboxing Proof Shield Works</h2>
+    <p class="section-sub">Three simple steps protect every shipment from fraudulent refund claims and chargebacks.</p>
+    <div class="grid3">
+      <div class="card"><div class="ico">🏷️</div><h3>1. Print A6 QR Slip</h3><p>When an order arrives in Shopify or WooCommerce, a unique secure QR link and printable A6 PDF slip are generated automatically.</p></div>
+      <div class="card"><div class="ico">📱</div><h3>2. Guided Mobile Recording</h3><p>Customer scans the QR with any phone camera. No login, no app install. Step-by-step guide records up to 60 seconds with GDPR consent.</p></div>
+      <div class="card"><div class="ico">⚖️</div><h3>3. Instant Proof &amp; Flagging</h3><p>Videos sync live into your dashboard with UTC timestamps and SHA-256 integrity hashes. Claims without video are automatically flagged.</p></div>
+    </div>
+  </section>
+
+  <section class="section" id="features" style="background:var(--bg);max-width:none;border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+    <div style="max-width:1140px;margin:auto">
+      <h2>Everything Merchants Need to Win Disputes</h2>
+      <p class="section-sub">One shared cloud platform powering both our Shopify Embedded App and WooCommerce HPOS Plugin.</p>
+      <div class="grid3">
+        <div class="card"><div class="ico">⚡</div><h3>Live Website → App Sync</h3><p>Videos upload to our hosted cloud portal and appear immediately inside Shopify Admin and WooCommerce orders.</p></div>
+        <div class="card"><div class="ico">📶</div><h3>Weak-Internet Ready</h3><p>512 KB chunked resumable upload with 3× automatic retry ensures customers finish uploading even on 3G networks.</p></div>
+        <div class="card"><div class="ico">🔒</div><h3>GDPR &amp; Tamper Proof</h3><p>Explicit customer consent checkbox, privacy notice, one-click owner deletion, SHA-256 hash, and auto-retention purge.</p></div>
+        <div class="card"><div class="ico">🎨</div><h3>Custom Store Branding</h3><p>Add your store logo, brand color, custom QR slip message, and customer video page instructions.</p></div>
+        <div class="card"><div class="ico">📄</div><h3>Evidence PDF Export</h3><p>Generate dispute-ready PDF packages (Pro+) containing order details, timestamps, consent IP, and integrity hash.</p></div>
+        <div class="card"><div class="ico">🔔</div><h3>Instant Email Alerts</h3><p>Get notified immediately whenever a customer submits an unboxing video or a claim is flagged without proof.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section pricing" id="pricing">
+    <h2>Simple, Transparent Pricing</h2>
+    <p class="section-sub">Built-in billing via Shopify Billing API for Shopify stores and Stripe / Freemius for WooCommerce.</p>
+    <div class="grid3">
+      <div class="card">
+        <h3>Free</h3>
+        <div class="price">$0 <small>/month</small></div>
+        <ul class="ck">
+          <li>5 videos per month</li>
+          <li>7-day private cloud storage</li>
+          <li>A6 QR slip PDF (single &amp; bulk)</li>
+          <li>Email notifications</li>
+        </ul>
+        <a class="btn" href="/">Start Free</a>
+      </div>
+      <div class="card hot">
+        <h3>Pro</h3>
+        <div class="price">$29 <small>/month</small></div>
+        <ul class="ck">
+          <li>Unlimited videos</li>
+          <li>90-day cloud storage</li>
+          <li>Resumable mobile uploads</li>
+          <li>Priority email alerts</li>
+        </ul>
+        <a class="btn primary" href="/shopify">Choose Pro</a>
+      </div>
+      <div class="card">
+        <h3>Pro+</h3>
+        <div class="price">$59 <small>/month</small></div>
+        <ul class="ck">
+          <li>Unlimited videos</li>
+          <li>1-year cloud storage</li>
+          <li>Evidence PDF export (SHA-256)</li>
+          <li>Dedicated dispute audit log</li>
+        </ul>
+        <a class="btn" href="/shopify">Choose Pro+</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2>Frequently Asked Questions</h2>
+    <div class="faq">
+      <details open><summary>Do customers need to download an app?</summary><p>No. Scanning the QR slip opens a fast mobile web page directly in Chrome or Safari. Customers record or upload from their gallery in seconds.</p></details>
+      <details><summary>Where are the videos stored?</summary><p>Videos are uploaded directly to our hosted cloud storage (S3 / Cloudflare R2 ready) so they never slow down your Shopify or WordPress store, and automatically delete after your plan's retention period.</p></details>
+      <details><summary>Does it support WooCommerce HPOS?</summary><p>Yes. Our WordPress plugin explicitly declares compatibility with WooCommerce High-Performance Order Storage (<code>custom_order_tables</code>).</p></details>
+      <details><summary>Is it GDPR compliant?</summary><p>Yes. Customers must tick an explicit consent box before recording, every link is cryptographically unique, owners can delete any video in one click, and Shopify mandatory GDPR webhooks are included.</p></details>
+    </div>
+  </section>
+
+  <footer>
+    <div class="foot-in">
+      <div>
+        <strong style="color:#fff;font-size:16px">Unboxing Proof Shield</strong>
+        <p style="margin:6px 0 0;font-size:13px;color:#94a3b8">© 2026 Unboxing Proof Shield. Built for Shopify &amp; WooCommerce merchants.</p>
+      </div>
+      <div class="foot-links">
+        <a href="/privacy">Privacy Policy</a>
+        <a href="/terms">Terms of Service</a>
+        <a href="/support">Support &amp; Setup Docs</a>
+        <a href="/shopify">Shopify App</a>
+        <a href="/">Dashboard</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

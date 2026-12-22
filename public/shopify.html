@@ -1,0 +1,638 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Unboxing Proof Shield — Shopify Embedded App</title>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f1f2f4;
+      --surface: #ffffff;
+      --ink: #202223;
+      --mute: #6d7175;
+      --line: #e1e3e5;
+      --brand: #008060;
+      --brand-dark: #006e52;
+      --brand-soft: #e3f5ec;
+      --warn-bg: #fff5d6;
+      --warn-ink: #7a5200;
+      --err-bg: #feeae7;
+      --err-ink: #9f1d0d;
+      --radius: 12px;
+    }
+    * { box-sizing: border-box; }
+    [hidden] { display: none !important; }
+    body {
+      margin: 0;
+      font: 13.5px/1.5 Inter, system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      -webkit-font-smoothing: antialiased;
+    }
+    .topbar {
+      background: #1a1a1a;
+      color: #fff;
+      min-height: 54px;
+      padding: 8px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 600; font-size: 14px; }
+    .brand-icon {
+      width: 30px; height: 30px;
+      border-radius: 8px;
+      background: var(--brand);
+      display: grid; place-items: center;
+    }
+    .sync-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: #8ee5c0;
+      background: rgba(0, 128, 96, .28);
+      border: 1px solid rgba(60, 207, 159, .45);
+      padding: 3px 10px;
+      border-radius: 99px;
+    }
+    .dot {
+      width: 7px; height: 7px;
+      border-radius: 50%;
+      background: #3ccf9f;
+      animation: pulse 1.6s infinite;
+    }
+    .wrap { width: 100%; max-width: none; margin: 0; padding: 14px 20px 88px; }
+
+    /* Hero Architecture Flow Strip */
+    .flow-card {
+      background: linear-gradient(135deg, #0d211b, #0b5d47);
+      color: #fff;
+      border-radius: 12px;
+      padding: 14px 20px;
+      margin-bottom: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+      box-shadow: 0 8px 20px rgba(11, 93, 71, .14);
+      animation: rise .35s ease both;
+    }
+    .flow-card h1 { margin: 0 0 2px; font-size: 18px; letter-spacing: -.01em; }
+    .flow-card p { margin: 0; color: #c7ebdd; font-size: 12.5px; }
+    .flow-steps {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      font-size: 11.5px;
+      font-weight: 600;
+    }
+    .fstep {
+      background: rgba(255,255,255,.14);
+      border: 1px solid rgba(255,255,255,.22);
+      padding: 5px 10px;
+      border-radius: 8px;
+      backdrop-filter: blur(4px);
+    }
+    .farrow { color: #6ee7b7; font-weight: 700; }
+
+    /* Tabs */
+    .tabs { display: flex; gap: 6px; margin-bottom: 12px; flex-wrap: wrap; }
+    .tab {
+      font: inherit; font-weight: 600; font-size: 13px;
+      padding: 7px 14px;
+      border-radius: 9px;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--mute);
+      cursor: pointer;
+      transition: all .18s ease;
+    }
+    .tab:hover { color: var(--ink); background: #fafbfb; }
+    .tab.on { background: var(--brand); border-color: var(--brand); color: #fff; box-shadow: 0 4px 12px rgba(0,128,96,.2); }
+
+    .panel { display: none; animation: rise .3s ease both; }
+    .panel.on { display: block; }
+
+    /* Stats */
+    .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; margin-bottom: 14px; }
+    .stat {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 13px 16px;
+      box-shadow: 0 1px 2px rgba(0,0,0,.04);
+      transition: transform .18s, box-shadow .18s;
+    }
+    .stat:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(0,0,0,.07); }
+    .stat small { color: var(--mute); font-size: 12px; font-weight: 500; }
+    .stat strong { display: block; font-size: 25px; margin-top: 2px; font-variant-numeric: tabular-nums; letter-spacing: -.02em; }
+    .stat span { font-size: 11.5px; color: var(--mute); }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 16px 18px;
+      margin-bottom: 14px;
+      box-shadow: 0 1px 2px rgba(0,0,0,.04);
+    }
+    .card.flush { padding: 0; overflow: hidden; }
+    .toolbar {
+      padding: 13px 16px;
+      border-bottom: 1px solid var(--line);
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .toolbar input, .toolbar select {
+      font: inherit;
+      padding: 8px 11px;
+      border: 1px solid #c9cccf;
+      border-radius: 8px;
+      background: #fff;
+      color: var(--ink);
+    }
+    .toolbar input { flex: 1; min-width: 200px; }
+
+    .scroll { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; white-space: nowrap; }
+    th {
+      text-align: left;
+      font-size: 11.5px; font-weight: 600;
+      color: var(--mute);
+      background: #f6f6f7;
+      padding: 10px 14px;
+      border-bottom: 1px solid var(--line);
+    }
+    td { padding: 12px 14px; border-bottom: 1px solid var(--line); vertical-align: middle; }
+    tbody tr:last-child td { border-bottom: 0; }
+    tbody tr:hover { background: #fafbfb; }
+    td small { display: block; color: var(--mute); font-size: 11.5px; }
+
+    .btn {
+      font: inherit; font-weight: 600; font-size: 12.5px;
+      padding: 7px 12px;
+      border-radius: 8px;
+      border: 1px solid #c9cccf;
+      background: #fff;
+      color: var(--ink);
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex; align-items: center; gap: 5px;
+      transition: background .15s, transform .1s, filter .15s;
+    }
+    .btn:hover { background: #f6f6f7; }
+    .btn:active { transform: scale(.96); }
+    .btn.primary { background: var(--brand); border-color: var(--brand); color: #fff; }
+    .btn.primary:hover { background: var(--brand-dark); }
+    .btn.danger { background: #fef2f2; border-color: #fecaca; color: #b91c1c; }
+    .btn.sm { padding: 5px 10px; font-size: 12px; }
+
+    .tag {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 3px 10px; border-radius: 99px;
+      font-size: 11.5px; font-weight: 600;
+    }
+    .tag:before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+    .tag.v { background: var(--brand-soft); color: #005c43; }
+    .tag.n { background: var(--warn-bg); color: var(--warn-ink); }
+    .tag.f { background: var(--err-bg); color: var(--err-ink); }
+
+    code { background: #f4f5f7; padding: 2px 6px; border-radius: 5px; font-size: 11.5px; }
+    .plans { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; }
+    .plans .card { display: flex; flex-direction: column; margin: 0; }
+    .plans .card.hot { border: 2px solid var(--brand); }
+    .plans strong { font-size: 32px; letter-spacing: -.03em; margin: 4px 0 8px; display: block; }
+    .plans strong em { font: 500 12.5px Inter, sans-serif; color: var(--mute); }
+    .plans ul { list-style: none; padding: 0; margin: 0 0 14px; flex: 1; font-size: 12.5px; }
+    .plans li { padding: 4px 0; }
+    .plans li:before { content: "✓"; color: var(--brand); font-weight: 700; margin-right: 8px; }
+
+    label { display: block; font-weight: 600; font-size: 12.5px; margin-bottom: 12px; }
+    label input:not([type=color]), label textarea { display: block; width: 100%; margin-top: 5px; padding: 8px 11px; border: 1px solid #c9cccf; border-radius: 8px; font: inherit; font-weight: 400; }
+
+    .hash { font-family: ui-monospace, monospace; font-size: 11px; background: #f4f5f7; padding: 6px 9px; border-radius: 7px; word-break: break-all; margin-top: 8px; display: block; }
+    dialog {
+      border: 0; border-radius: 16px; padding: 22px;
+      width: min(520px, 94vw);
+      box-shadow: 0 28px 70px rgba(0,0,0,.35);
+    }
+    dialog::backdrop { background: rgba(15, 23, 42, .58); backdrop-filter: blur(3px); }
+    dialog[open] { animation: pop .2s ease; }
+    .dlg-foot { display: flex; justify-content: flex-end; gap: 8px; margin-top: 16px; flex-wrap: wrap; }
+    #qrBox img, #qrBox canvas { margin: 10px auto; display: block; }
+    #toast {
+      position: fixed; right: 18px; bottom: 18px;
+      background: #1a1a1a; color: #fff;
+      padding: 11px 16px; border-radius: 9px;
+      font-size: 13px; font-weight: 500;
+      opacity: 0; transform: translateY(10px);
+      transition: .22s ease; pointer-events: none; z-index: 99;
+    }
+    #toast.on { opacity: 1; transform: none; }
+
+    @keyframes rise { from { opacity: 0; transform: translateY(8px); } }
+    @keyframes pulse { 50% { opacity: .4; } }
+    @keyframes pop { from { opacity: 0; transform: scale(.94); } }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <div class="brand">
+      <div class="brand-icon">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2"><path d="M12 3l8 3v6c0 5-4 8-8 9-4-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg>
+      </div>
+      <span>Unboxing Proof Shield</span>
+      <span class="sync-pill"><span class="dot"></span><span id="syncText">Website → App Live Sync</span></span>
+    </div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap">
+      <button class="btn sm" id="btnNewOrderTop">+ New Order &amp; QR</button>
+      <a class="btn sm" href="/" target="_blank">Full Admin Panel ↗</a>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <!-- Architecture Banner showing Website -> Cloud -> Shopify App flow -->
+    <div class="flow-card">
+      <div>
+        <h1>Customer Unboxing Proof — Live Inside Shopify</h1>
+        <p>Videos upload on our hosted website (cloud storage) &amp; play instantly inside this Shopify app.</p>
+      </div>
+      <div class="flow-steps">
+        <span class="fstep">1. QR Slip Printed</span>
+        <span class="farrow">→</span>
+        <span class="fstep">2. Uploaded on Our Website</span>
+        <span class="farrow">→</span>
+        <span class="fstep">3. Saved in Cloud</span>
+        <span class="farrow">→</span>
+        <span class="fstep">4. Plays Here in App</span>
+      </div>
+    </div>
+
+    <div class="tabs">
+      <button class="tab on" data-t="orders">Orders &amp; Videos</button>
+      <button class="tab" data-t="branding">Branding &amp; QR Slip</button>
+      <button class="tab" data-t="billing">Plans &amp; Billing API</button>
+      <button class="tab" data-t="setup">Connection &amp; Metafields</button>
+    </div>
+
+    <!-- ORDERS & VIDEOS TAB -->
+    <div class="panel on" id="tab-orders">
+      <div class="stats">
+        <div class="stat"><small>Videos received</small><strong id="sv">0</strong><span>Synced from website</span></div>
+        <div class="stat"><small>Waiting for video</small><strong id="sn">0</strong><span>QR link active</span></div>
+        <div class="stat"><small>Claims flagged</small><strong id="sf">0</strong><span>No unboxing proof submitted</span></div>
+        <div class="stat"><small>Current Plan</small><strong id="sp">Free</strong><span>Auto-retention active</span></div>
+      </div>
+
+      <div class="card flush">
+        <div class="toolbar">
+          <input id="searchInput" placeholder="Search order #, customer, email or product">
+          <select id="statusFilter">
+            <option value="">All statuses</option>
+            <option value="Video received">Video received</option>
+            <option value="No video">No video</option>
+            <option value="Claim flagged">Claim flagged</option>
+          </select>
+          <a class="btn" href="/api/orders/bulk-qr-slips.pdf" target="_blank">Bulk QR Slips (PDF)</a>
+          <button class="btn primary" id="btnNewOrderInline">+ New Order &amp; QR</button>
+        </div>
+        <div class="scroll">
+          <table>
+            <thead>
+              <tr><th>Order</th><th>Customer</th><th>Status</th><th>Proof Source</th><th>Actions</th></tr>
+            </thead>
+            <tbody id="orderRows"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- BRANDING TAB -->
+    <div class="panel" id="tab-branding">
+      <div class="card" style="max-width:640px">
+        <h3 style="margin:0 0 12px">Store Branding (Updates Our Upload Website &amp; A6 PDF)</h3>
+        <label>Store name<input id="stName"></label>
+        <label>Brand color <input id="stColor" type="color" style="width:64px;height:36px;vertical-align:middle;margin-left:8px;padding:2px"></label>
+        <label>QR Slip Message<textarea id="stSlip" rows="2"></textarea></label>
+        <label>Customer Upload Website Intro<textarea id="stPage" rows="2"></textarea></label>
+        <label>Owner Email Alerts<input id="stEmail" type="email"></label>
+        <button class="btn primary" id="saveBrandBtn">Save Branding</button>
+      </div>
+    </div>
+
+    <!-- BILLING TAB -->
+    <div class="panel" id="tab-billing">
+      <div class="card">
+        <strong id="planUsageLabel">Loading usage…</strong>
+        <p style="margin:4px 0 0;color:var(--mute);font-size:12.5px">Billing uses Shopify Billing API (<code>appSubscriptionCreate</code>).</p>
+      </div>
+      <div class="plans" id="plansContainer"></div>
+    </div>
+
+    <!-- CONNECTION & METAFIELDS TAB -->
+    <div class="panel" id="tab-setup">
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px">
+          <div>
+            <h3 style="margin:0">Shopify Store OAuth &amp; Webhook Sync</h3>
+            <p style="margin:2px 0 0;font-size:12.5px;color:var(--mute)" id="connMsg">Checking…</p>
+          </div>
+          <span class="tag n" id="connBadge">Embedded</span>
+        </div>
+        <p style="font-size:12.5px;margin:8px 0"><strong>Active Upload Website Base URL:</strong> <code id="siteBaseUrl"></code></p>
+        <p style="font-size:12.5px;margin:8px 0"><strong>OAuth Callback URL:</strong> <code id="cbUrl"></code></p>
+        <p style="font-size:12.5px;margin:8px 0"><strong>Mandatory GDPR Webhooks:</strong> <span class="tag v">customers/data_request</span> <span class="tag v">customers/redact</span> <span class="tag v">shop/redact</span></p>
+      </div>
+      <div class="card">
+        <h3 style="margin:0 0 8px">Shopify Order Metafields Synced Automatically</h3>
+        <ul style="margin:0;padding-left:18px;font-size:13px;line-height:1.9">
+          <li><code>unboxing_proof.status</code> → <em>no_video / video_received / claim_flagged</em></li>
+          <li><code>unboxing_proof.qr_url</code> → Unique link on our hosted website (<code>/u/:token</code>)</li>
+          <li><code>unboxing_proof.video_url</code> → Secure streaming link played inside Shopify Admin</li>
+          <li><code>unboxing_proof.sha256</code> → Tamper-proof video integrity hash</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" role="status"></div>
+  <dialog id="dlg"><div id="dlgBody"></div><div class="dlg-foot" id="dlgFoot"></div></dialog>
+
+  <script>
+    const $ = id => document.getElementById(id);
+    let cache = { orders: [], store: null, plan: null };
+    let toastTimer;
+
+    function toast(msg) {
+      $('toast').textContent = msg;
+      $('toast').classList.add('on');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => $('toast').classList.remove('on'), 2800);
+    }
+
+    function openDlg(html, buttons) {
+      $('dlgBody').innerHTML = html;
+      $('dlgFoot').innerHTML = '';
+      buttons.forEach(b => {
+        const el = document.createElement(b.href ? 'a' : 'button');
+        el.className = 'btn ' + (b.cls || '');
+        el.textContent = b.label;
+        if (b.href) { el.href = b.href; el.target = '_blank'; }
+        else el.onclick = b.onclick;
+        $('dlgFoot').appendChild(el);
+      });
+      $('dlg').showModal();
+    }
+
+    document.querySelectorAll('.tab').forEach(btn => {
+      btn.onclick = () => {
+        document.querySelectorAll('.tab, .panel').forEach(el => el.classList.remove('on'));
+        btn.classList.add('on');
+        $('tab-' + btn.dataset.t).classList.add('on');
+        if (btn.dataset.t === 'billing') loadBilling();
+      };
+    });
+
+    async function loadData(silent = false) {
+      try {
+        const params = new URLSearchParams();
+        if ($('searchInput').value.trim()) params.set('q', $('searchInput').value.trim());
+        if ($('statusFilter').value) params.set('status', $('statusFilter').value);
+
+        const [ordRes, stRes, shRes] = await Promise.all([
+          fetch('/api/orders?' + params.toString()),
+          fetch('/api/store'),
+          fetch('/api/shopify/status')
+        ]);
+        const ordData = await ordRes.json();
+        const stData = await stRes.json();
+        const shData = await shRes.json();
+
+        cache.orders = ordData.orders;
+        cache.store = stData.store;
+        cache.plan = stData.plan;
+
+        $('sv').textContent = ordData.stats.videoReceived;
+        $('sn').textContent = ordData.stats.noVideo;
+        $('sf').textContent = ordData.stats.claimFlagged;
+        $('sp').textContent = stData.plan.name + (stData.plan.price ? ` ($${stData.plan.price})` : '');
+        $('siteBaseUrl').textContent = location.origin + '/u/{token}';
+        $('cbUrl').textContent = shData.redirectUrl;
+
+        const connBadge = $('connBadge');
+        if (shData.connected) {
+          connBadge.className = 'tag v'; connBadge.textContent = 'OAuth Connected';
+          $('connMsg').textContent = `Connected to ${shData.connectedShop}`;
+        } else {
+          connBadge.className = 'tag v'; connBadge.textContent = 'Dev Preview Active';
+          $('connMsg').textContent = 'Running inside Shopify Admin iframe with live backend sync.';
+        }
+
+        if (!silent) {
+          $('stName').value = stData.store.name;
+          $('stColor').value = stData.store.brandColor || '#008060';
+          $('stSlip').value = stData.store.slipText;
+          $('stPage').value = stData.store.pageText;
+          $('stEmail').value = stData.store.ownerEmail;
+        }
+
+        $('orderRows').innerHTML = ordData.orders.map(o => {
+          const cls = o.status === 'Video received' ? 'v' : o.status === 'Claim flagged' ? 'f' : 'n';
+          const sourceText = o.videoUrl
+            ? `Ready (${(o.video.sizeBytes / (1024 * 1024)).toFixed(2)} MB)`
+            : 'Awaiting customer upload';
+          return `<tr>
+            <td><strong>#${o.orderNumber}</strong><small>${o.orderDate} • ${o.total}</small></td>
+            <td>${o.customerName}<small>${o.product}</small></td>
+            <td><span class="tag ${cls}">${o.status}</span></td>
+            <td><small style="color:#334155">${sourceText}</small></td>
+            <td style="display:flex;gap:6px;flex-wrap:wrap">
+              ${o.videoUrl ? `<button class="btn primary sm" onclick="watchVideo('${o.id}')">▶ Watch Video</button>` : ''}
+              ${o.status === 'Claim flagged'
+                ? `<button class="btn sm" onclick="unflagOrder('${o.id}')">Unflag</button>`
+                : `<button class="btn sm" onclick="flagOrder('${o.id}')">Flag Claim</button>`}
+              <button class="btn sm" onclick="showQr('${o.id}')">QR Slip</button>
+              <a class="btn sm" href="${o.uploadUrl}" target="_blank">Upload Page ↗</a>
+            </td>
+          </tr>`;
+        }).join('') || '<tr><td colspan="5" style="text-align:center;color:#6d7175;padding:28px">No live orders yet. Click <strong>+ New Order &amp; QR</strong> or connect your store checkout webhook.</td></tr>';
+
+        $('syncText').textContent = 'Live Sync • ' + new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+      } catch {
+        $('syncText').textContent = 'Reconnecting…';
+      }
+    }
+
+    window.watchVideo = function (id) {
+      const o = cache.orders.find(x => x.id === id);
+      if (!o) return;
+      const player = o.videoUrl
+        ? `<video src="${o.videoUrl}" controls autoplay playsinline style="width:100%;max-height:320px;border-radius:10px;background:#000"></video>`
+        : `<div style="background:#0c1b24;color:#fff;border-radius:10px;padding:42px 16px;text-align:center">
+             <div style="font-size:32px;margin-bottom:8px">▶</div>
+             <strong>Demo Record (#${o.orderNumber})</strong>
+             <p style="font-size:12px;color:#94a3b8;margin:6px 0 0">Click "Upload Page ↗" on any order, upload a real video on our website, and it will play right here automatically!</p>
+           </div>`;
+      openDlg(`
+        <h3 style="margin:0 0 10px">Order #${o.orderNumber} — Unboxing Video</h3>
+        ${player}
+        <div style="font-size:12.5px;margin-top:10px;color:#334155">
+          <div><b>Customer:</b> ${o.customerName} (${o.customerEmail || '-'})</div>
+          <div><b>Uploaded:</b> ${o.video ? new Date(o.video.recordedAt).toLocaleString() : 'N/A'} • ${o.video?.durationSec || 0}s</div>
+          ${o.video?.sha256 ? `<span class="hash">SHA-256: ${o.video.sha256}</span>` : ''}
+        </div>
+      `, [
+        { label: 'Close', onclick: () => $('dlg').close() },
+        ...(o.videoDownloadUrl ? [{ label: 'Download Video', href: o.videoDownloadUrl }] : []),
+        { label: 'Evidence Link', href: o.evidenceShareUrl },
+        { label: 'Delete Video', cls: 'danger', onclick: async () => {
+            await fetch(`/api/orders/${o.id}/video`, { method: 'DELETE' });
+            $('dlg').close();
+            toast('Video deleted (GDPR)');
+            loadData(true);
+          }
+        },
+        ...(cache.plan?.evidencePdf ? [{ label: 'Evidence PDF', href: o.evidencePdfUrl, cls: 'primary' }] : [])
+      ]);
+    };
+
+    window.showQr = function (id) {
+      const o = cache.orders.find(x => x.id === id);
+      if (!o) return;
+      openDlg(`
+        <div style="text-align:center">
+          <h3 style="margin:0 0 4px">Order #${o.orderNumber} — QR Slip</h3>
+          <p style="margin:0 0 10px;color:#6d7175;font-size:12.5px">Customer scans this slip → opens our upload website → video syncs straight into Shopify!</p>
+          <div id="qrBox"></div>
+          <span class="hash">${o.uploadUrl}</span>
+        </div>
+      `, [
+        { label: 'Close', onclick: () => $('dlg').close() },
+        { label: 'Open Website Upload ↗', href: o.uploadUrl },
+        { label: 'Print A6 PDF', href: o.qrSlipPdfUrl, cls: 'primary' }
+      ]);
+      if (window.QRCode) new QRCode($('qrBox'), { text: o.uploadUrl, width: 164, height: 164 });
+    };
+
+    window.flagOrder = async function (id) {
+      await fetch(`/api/orders/${id}/flag`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ reason: 'No unboxing proof submitted' })
+      });
+      toast('Claim flagged: "No unboxing proof submitted"');
+      loadData(true);
+    };
+
+    window.unflagOrder = async function (id) {
+      await fetch(`/api/orders/${id}/unflag`, { method: 'POST' });
+      toast('Claim unflagged');
+      loadData(true);
+    };
+
+    function openNewOrderModal() {
+      openDlg(`
+        <h3 style="margin:0 0 12px">Create Order &amp; QR Link</h3>
+        <label>Order number<input id="nNum" placeholder="e.g. 10912"></label>
+        <label>Customer name<input id="nName" value="Ayesha Siddiqui"></label>
+        <label>Customer email<input id="nEmail" value="ayesha@example.com"></label>
+        <label>Product<input id="nProd" value="Luxury Sofa Cover Set"></label>
+        <label>Total<input id="nTotal" value="$119.00"></label>
+      `, [
+        { label: 'Cancel', onclick: () => $('dlg').close() },
+        { label: 'Create & Generate QR', cls: 'primary', onclick: async () => {
+            const res = await fetch('/api/orders', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({
+                orderNumber: $('nNum').value.trim(),
+                customerName: $('nName').value.trim(),
+                customerEmail: $('nEmail').value.trim(),
+                product: $('nProd').value.trim(),
+                total: $('nTotal').value.trim()
+              })
+            });
+            const data = await res.json();
+            $('dlg').close();
+            await loadData(true);
+            toast(`Order #${data.order.orderNumber} ready!`);
+            showQr(data.order.id);
+          }
+        }
+      ]);
+    }
+
+    $('btnNewOrderTop').onclick = openNewOrderModal;
+    $('btnNewOrderInline').onclick = openNewOrderModal;
+
+    $('saveBrandBtn').onclick = async () => {
+      await fetch('/api/store/settings', {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          name: $('stName').value,
+          brandColor: $('stColor').value,
+          slipText: $('stSlip').value,
+          pageText: $('stPage').value,
+          ownerEmail: $('stEmail').value
+        })
+      });
+      toast('Branding saved! Upload website & A6 PDFs updated.');
+      loadData(false);
+    };
+
+    async function loadBilling() {
+      const res = await fetch('/api/billing');
+      const data = await res.json();
+      const cur = data.currentPlan;
+      $('planUsageLabel').textContent = cur.monthlyVideoLimit
+        ? `Current: ${cur.name} — ${data.store.monthlyVideosUsed} / ${cur.monthlyVideoLimit} videos this month`
+        : `Current: ${cur.name} — ${data.store.monthlyVideosUsed} videos (Unlimited)`;
+      $('plansContainer').innerHTML = data.plans.map(p => {
+        const isCur = p.id === cur.id;
+        return `<div class="card ${p.id === 'pro' ? 'hot' : ''}">
+          <h3 style="margin:0">${p.name}</h3>
+          <strong>$${p.price}<em>/month</em></strong>
+          <ul>${p.features.map(f => `<li>${f}</li>`).join('')}</ul>
+          <button class="btn ${isCur ? '' : 'primary'}" ${isCur ? 'disabled' : ''} onclick="switchPlan('${p.id}')">
+            ${isCur ? 'Current Plan' : `Activate ${p.name}`}
+          </button>
+        </div>`;
+      }).join('');
+    }
+
+    window.switchPlan = async function (planId) {
+      const res = await fetch('/api/billing/change-plan', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ planId, provider: 'Shopify Billing API' })
+      });
+      const data = await res.json();
+      toast(data.message);
+      loadBilling();
+      loadData(true);
+    };
+
+    $('searchInput').oninput = () => loadData(true);
+    $('statusFilter').onchange = () => loadData(true);
+
+    loadData(false);
+    // Real-time auto-sync every 5 seconds so videos uploaded on our website pop right into Shopify Admin!
+    setInterval(() => loadData(true), 5000);
+  </script>
+</body>
+</html>

@@ -1,0 +1,24 @@
+{
+  "name": "unboxing-proof-shield",
+  "version": "1.0.0",
+  "description": "Shared backend API, Shopify Embedded App, Customer QR Upload Portal, SaaS Admin Panel, and WooCommerce Plugin for Unboxing Proof Shield.",
+  "main": "server/index.js",
+  "scripts": {
+    "start": "node server/index.js",
+    "dev": "node --watch server/index.js",
+    "shopify:link": "cd shopify-app && shopify app config link",
+    "shopify:dev": "cd shopify-app && shopify app dev -c unboxing-proof-shield",
+    "shopify:dev:local": "cd shopify-app && shopify app dev -c unboxing-proof-shield --use-localhost",
+    "shopify:deploy": "cd shopify-app && shopify app deploy -c unboxing-proof-shield",
+    "package:wp": "python scripts/package-wp.py"
+  },
+  "dependencies": {
+    "express": "^4.21.2",
+    "pdfkit": "^0.16.0",
+    "qrcode": "^1.5.4",
+    "cors": "^2.8.5"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

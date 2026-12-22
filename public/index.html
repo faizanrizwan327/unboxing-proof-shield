@@ -1,0 +1,959 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Unboxing Proof Shield — Dashboard</title>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --brand: #0b6b53;
+      --ink: #0f1f2a;
+      --mute: #64748b;
+      --line: #e4e9ee;
+      --bg: #f4f5f7;
+      --side: 248px;
+    }
+    * { box-sizing: border-box; }
+    [hidden] { display: none !important; }
+    body {
+      margin: 0;
+      font: 14px/1.55 Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      -webkit-font-smoothing: antialiased;
+    }
+    header {
+      position: fixed;
+      inset: 0 auto 0 0;
+      width: var(--side);
+      background: #fff;
+      color: var(--ink);
+      border-right: 1px solid var(--line);
+      padding: 20px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      z-index: 20;
+    }
+    .brand-title {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 0 8px 18px;
+      margin-bottom: 10px;
+      border-bottom: 1px solid var(--line);
+      font-size: 15px;
+      font-weight: 700;
+    }
+    .brand-title i {
+      width: 34px; height: 34px;
+      border-radius: 10px;
+      background: var(--brand);
+      color: #fff;
+      display: grid; place-items: center;
+      box-shadow: 0 6px 14px rgba(11,107,83,.22);
+    }
+    header svg {
+      width: 18px; height: 18px;
+      fill: none; stroke: currentColor; stroke-width: 1.7;
+      stroke-linecap: round; stroke-linejoin: round; flex: none;
+    }
+    header button, header a.navlink {
+      font: inherit; font-weight: 500;
+      text-align: left; text-decoration: none;
+      background: none; border: 0;
+      color: #4b5a66;
+      padding: 9px 11px;
+      border-radius: 9px;
+      cursor: pointer;
+      display: flex; align-items: center; gap: 11px;
+      transition: background .18s, color .18s, transform .1s;
+    }
+    header button:hover, header a.navlink:hover { background: #f4f5f7; color: var(--ink); }
+    header button.on { background: #e8f3ef; color: var(--brand); font-weight: 600; }
+    .nav-pill {
+      margin-left: auto;
+      background: #dc2626;
+      color: #fff;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 1px 7px;
+      border-radius: 99px;
+    }
+    .usage {
+      margin-top: auto;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 12px;
+      font-size: 12px;
+      color: var(--mute);
+      background: #fafbfc;
+    }
+    .usage strong { display: block; color: var(--ink); font-size: 13px; margin-bottom: 2px; }
+    progress { width: 100%; height: 7px; accent-color: var(--brand); border-radius: 99px; }
+
+    main { margin-left: var(--side); padding: 30px clamp(16px, 3vw, 44px); }
+    section { display: none; max-width: 1180px; margin: auto; }
+    section.on { display: block; }
+    section.on > * { animation: rise .38s cubic-bezier(.2,.8,.2,1) both; }
+    section.on > *:nth-child(2) { animation-delay: .05s; }
+    section.on > *:nth-child(3) { animation-delay: .10s; }
+    section.on > *:nth-child(4) { animation-delay: .15s; }
+
+    .head { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 22px; }
+    h1 { font-size: 25px; letter-spacing: -.02em; margin: 0; }
+    h3 { margin: 0 0 12px; font-size: 15px; }
+    .sub { color: var(--mute); margin: 4px 0 0; font-size: 13.5px; }
+    .btn-group { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+
+    .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 14px; margin-bottom: 18px; }
+    .stats > div, .card {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 18px 20px;
+      box-shadow: 0 1px 3px #0f1f2a0a;
+    }
+    .stats > div { color: var(--mute); font-weight: 500; transition: transform .2s, box-shadow .2s; }
+    .stats > div:hover, .plans .card:hover { transform: translateY(-3px); box-shadow: 0 12px 26px #0f1f2a12; }
+    .stats strong { display: block; font-size: 30px; color: var(--ink); letter-spacing: -.025em; margin-top: 3px; font-variant-numeric: tabular-nums; }
+    .stats small { display: block; font-size: 12px; font-weight: 400; margin-top: 2px; }
+
+    .card { margin-bottom: 16px; }
+    .card.flush { padding: 0; overflow: hidden; }
+    .flush .bar { padding: 14px 16px; margin: 0; border-bottom: 1px solid var(--line); }
+    .scroll { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; white-space: nowrap; }
+    th { text-align: left; font-size: 12px; font-weight: 600; color: var(--mute); background: #fafbfc; border-bottom: 1px solid var(--line); padding: 11px 16px; }
+    td { padding: 13px 16px; border-bottom: 1px solid var(--line); font-size: 13px; vertical-align: middle; }
+    tbody tr:last-child td { border: 0; }
+    tbody tr:hover { background: #f8fafc; }
+    tbody tr { animation: rise .3s both; }
+    td small { display: block; color: var(--mute); font-size: 12px; }
+    .act { text-align: right; }
+    .act .btn { margin-left: 6px; padding: 6px 11px; font-size: 12px; }
+
+    input, select, textarea {
+      font: inherit;
+      padding: 9px 12px;
+      border: 1px solid #cfd8df;
+      border-radius: 9px;
+      background: #fff;
+      color: var(--ink);
+    }
+    :focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
+    .bar { display: flex; gap: 10px; flex-wrap: wrap; }
+    .bar #q { flex: 1; min-width: 210px; }
+
+    .btn {
+      font: inherit; font-weight: 600; font-size: 13px;
+      padding: 9px 14px;
+      border-radius: 9px;
+      border: 1px solid #cfd8df;
+      background: #fff;
+      color: var(--ink);
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex; align-items: center; gap: 6px;
+      transition: background .18s, transform .1s, filter .18s;
+    }
+    .btn:hover { background: #f1f4f6; }
+    .btn.main { background: var(--brand); border-color: var(--brand); color: #fff; }
+    .btn.main:hover { background: var(--brand); filter: brightness(1.1); }
+    .btn.danger { background: #fee2e2; border-color: #fecaca; color: #b91c1c; }
+    .btn:active:not(:disabled) { transform: scale(.96); }
+    .btn:disabled { opacity: .45; cursor: default; }
+
+    .tag { display: inline-flex; align-items: center; gap: 6px; padding: 4px 11px; border-radius: 99px; font-size: 12px; font-weight: 600; }
+    .tag:before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+    .v { background: #e3f5ec; color: #0b6b53; }
+    .n { background: #fdf2d6; color: #855d00; }
+    .f { background: #fdeae7; color: #b02a1b; }
+
+    .split { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: 20px; align-items: start; }
+    .cust-grid { display: grid; grid-template-columns: 400px minmax(0,1fr); gap: 22px; align-items: start; }
+    .phone-frame {
+      width: 100%; height: 690px;
+      border: 10px solid #0c1b24;
+      border-radius: 38px;
+      overflow: hidden;
+      background: #fff;
+      box-shadow: 0 24px 54px rgba(15,31,42,.2);
+    }
+    .phone-frame iframe { width: 100%; height: 100%; border: 0; }
+
+    label { display: block; margin-bottom: 14px; font-weight: 600; font-size: 13px; }
+    label input:not([type=color]):not([type=checkbox]), label textarea { display: block; width: 100%; margin-top: 6px; font-weight: 400; }
+    .slip { border: 1.5px dashed #aab7c0; border-radius: 14px; padding: 24px 20px; text-align: center; max-width: 310px; margin: auto; background: #fff; }
+    .slip-logo { width: 52px; height: 52px; border-radius: 14px; background: var(--brand); color: #fff; display: grid; place-items: center; margin: 0 auto 8px; font-weight: 800; font-size: 22px; overflow: hidden; }
+    .slip-logo img { width: 100%; height: 100%; object-fit: cover; }
+    .qrbox { width: 148px; height: 148px; margin: 14px auto; display: grid; place-items: center; border: 1px solid var(--line); border-radius: 10px; padding: 8px; }
+
+    .plans { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 16px; }
+    .plans .card { display: flex; flex-direction: column; transition: transform .2s, box-shadow .2s; }
+    .plans .card.popular { border: 2px solid var(--brand); position: relative; }
+    .plans .card.popular::after { content: "MOST POPULAR"; position: absolute; top: -11px; right: 16px; background: var(--brand); color: #fff; font-size: 10px; font-weight: 700; padding: 3px 9px; border-radius: 99px; }
+    .plans strong { font-size: 36px; letter-spacing: -.03em; display: block; margin: 4px 0 8px; }
+    .plans strong em { font: 500 13px Inter, sans-serif; color: var(--mute); letter-spacing: 0; }
+    .ck { list-style: none; padding: 0; margin: 0 0 18px; flex: 1; font-size: 13px; }
+    .ck li { padding: 4px 0; }
+    .ck li:before { content: "✓"; color: var(--brand); font-weight: 700; margin-right: 9px; }
+
+    .chart { display: flex; gap: 16px; height: 190px; align-items: stretch; padding-top: 10px; }
+    .chart > div { flex: 1; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; gap: 6px; }
+    .chart i { width: 100%; max-width: 52px; border-radius: 8px 8px 2px 2px; background: linear-gradient(180deg, #16a37a, var(--brand)); transform-origin: bottom; animation: grow .7s cubic-bezier(.2,.8,.2,1) both; }
+    .cost-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; margin-top: 10px; }
+    .cost-box { background: #f8fafc; border: 1px solid var(--line); border-radius: 10px; padding: 14px; }
+    .cost-box strong { display: block; font-size: 19px; color: var(--brand); margin-top: 3px; }
+
+    dialog {
+      border: 0;
+      border-radius: 18px;
+      padding: 24px;
+      width: min(500px, 94vw);
+      box-shadow: 0 30px 80px rgba(0,0,0,.35);
+      text-align: left;
+    }
+    dialog::backdrop { background: rgba(12,27,36,.62); backdrop-filter: blur(3px); }
+    dialog[open] { animation: pop .22s cubic-bezier(.2,.8,.2,1); }
+    #qr img, #qr canvas { margin: 12px auto; display: block; }
+    .dlg-foot { display: flex; justify-content: flex-end; gap: 8px; margin-top: 18px; flex-wrap: wrap; }
+    .notif-item { padding: 12px 14px; border: 1px solid var(--line); border-radius: 10px; margin-bottom: 10px; background: #fff; }
+    .notif-item.unread { border-left: 4px solid var(--brand); background: #f4fbf8; }
+    .hash-pill { font-family: ui-monospace, monospace; font-size: 11px; background: #f1f5f9; padding: 6px 9px; border-radius: 7px; word-break: break-all; margin-top: 8px; display: block; }
+
+    #toast {
+      position: fixed; right: 20px; bottom: 20px;
+      background: #0f1f2a; color: #fff;
+      padding: 12px 18px; border-radius: 10px;
+      font-weight: 500; font-size: 13px;
+      opacity: 0; transform: translateY(12px);
+      transition: .25s ease;
+      pointer-events: none; z-index: 99;
+      box-shadow: 0 12px 28px rgba(0,0,0,.22);
+    }
+    #toast.on { opacity: 1; transform: none; }
+
+    @keyframes rise { from { opacity: 0; transform: translateY(10px); } }
+    @keyframes grow { from { transform: scaleY(0); } }
+    @keyframes pop { from { opacity: 0; transform: scale(.94); } }
+    @media(max-width:960px){ .split,.cust-grid{grid-template-columns:1fr;} }
+    @media(max-width:760px){
+      header { position: sticky; inset: 0 0 auto; width: auto; flex-direction: row; overflow-x: auto; padding: 8px; white-space: nowrap; border-right: 0; border-bottom: 1px solid var(--line); }
+      .brand-title, .usage { display: none; }
+      main { margin: 0; padding: 18px 12px; }
+    }
+    @media print {
+      body * { visibility: hidden; }
+      dialog, dialog * { visibility: visible; }
+      dialog .dlg-foot { display: none; }
+      @page { size: A6; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand-title">
+      <i><svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-4 8-8 9-4-1-8-4-8-9V6zM8.5 12l2.5 2.5 4.5-5"/></svg></i>
+      Proof Shield
+    </div>
+    <button data-p="orders" class="on"><svg viewBox="0 0 24 24"><path d="M4 7l8-4 8 4v10l-8 4-8-4zM4 7l8 4 8-4M12 11v10"/></svg>Orders</button>
+    <button data-p="customer"><svg viewBox="0 0 24 24"><path d="M8 3h8a1 1 0 011 1v16a1 1 0 01-1 1H8a1 1 0 01-1-1V4a1 1 0 011-1zM11 18h2"/></svg>Customer page</button>
+    <button data-p="notifications"><svg viewBox="0 0 24 24"><path d="M18 8a6 6 0 10-12 0c0 7-3 9-3 9h18s-3-2-3-9M13.73 21a2 2 0 01-3.46 0"/></svg>Alerts<span class="nav-pill" id="unreadBadge" hidden>0</span></button>
+    <button data-p="settings"><svg viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h4M12 17h8M16 5v4M10 15v4"/></svg>Settings</button>
+    <button data-p="billing"><svg viewBox="0 0 24 24"><path d="M3 6h18v12H3zM3 10h18"/></svg>Billing</button>
+    <button data-p="admin"><svg viewBox="0 0 24 24"><path d="M5 20V10M12 20V4M19 20v-7"/></svg>Our admin</button>
+    <a class="navlink" href="/shopify" style="margin-top:8px;border-top:1px solid var(--line);padding-top:12px;border-radius:0">
+      <svg viewBox="0 0 24 24"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4zM3 6h18M16 10a4 4 0 01-8 0"/></svg>Shopify App View
+    </a>
+    <a class="navlink" href="/site">
+      <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a15 15 0 010 18M12 3a15 15 0 000 18"/></svg>Public Website
+    </a>
+    <a class="navlink" href="/support">
+      <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.09 9a3 3 0 015.83 1c0 2-3 3-3 3M12 17h.01"/></svg>Docs &amp; Legal
+    </a>
+    <div class="usage">
+      <strong class="storeNameText">Store</strong>
+      <span id="sidebarUsageText">Loading plan…</span>
+      <progress id="sidebarUsageBar" max="5" value="0"></progress>
+    </div>
+  </header>
+
+  <main>
+    <!-- ORDERS -->
+    <section id="orders" class="on">
+      <div class="head">
+        <div>
+          <h1>Orders</h1>
+          <p class="sub">Timestamped unboxing proof linked to every parcel you ship.</p>
+        </div>
+        <div class="btn-group">
+          <a class="btn" href="/api/orders/bulk-qr-slips.pdf" target="_blank">Bulk QR Slips (PDF)</a>
+          <button class="btn" id="btnNewOrder">+ New Order &amp; QR</button>
+          <a class="btn main" href="/api/orders/export/csv">Export CSV</a>
+        </div>
+      </div>
+
+      <div class="stats">
+        <div>Videos received<strong id="sv">0</strong><small>Verified proof ready</small></div>
+        <div>Waiting for video<strong id="sn">0</strong><small>QR link active</small></div>
+        <div>Claims flagged<strong id="sf">0</strong><small>No unboxing proof submitted</small></div>
+      </div>
+
+      <div class="card flush">
+        <div class="bar">
+          <input id="q" placeholder="Search order #, customer, email or product" aria-label="Search">
+          <input id="d" type="date" aria-label="Order date">
+          <select id="s" aria-label="Status">
+            <option value="">All statuses</option>
+            <option value="Video received">Video received</option>
+            <option value="No video">No video</option>
+            <option value="Claim flagged">Claim flagged</option>
+          </select>
+        </div>
+        <div class="scroll">
+          <table>
+            <thead>
+              <tr><th>Order</th><th>Customer</th><th>Product</th><th>Total</th><th>Proof status</th><th></th></tr>
+            </thead>
+            <tbody id="rows"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- CUSTOMER PAGE LIVE PREVIEW -->
+    <section id="customer">
+      <div class="head">
+        <div>
+          <h1>Customer Mobile Page</h1>
+          <p class="sub">Real interactive mobile web page powered by a unique secure order token.</p>
+        </div>
+        <div class="btn-group">
+          <select id="previewOrderSelect" aria-label="Select order"></select>
+          <a class="btn main" id="openPortalBtn" href="#" target="_blank">Open Full Page ↗</a>
+        </div>
+      </div>
+      <div class="cust-grid">
+        <div class="phone-frame">
+          <iframe id="custIframe" title="Customer unboxing upload page"></iframe>
+        </div>
+        <div>
+          <div class="card">
+            <h3>How the Real Customer Flow Works</h3>
+            <p class="sub" style="margin-bottom:12px">You can actually record from your webcam or upload a real video file right inside the phone preview on the left!</p>
+            <ol style="padding-left:20px;line-height:1.9;color:#334155">
+              <li>Unique cryptographic URL (<code>/u/:token</code>) generated per order — cannot be guessed or reused.</li>
+              <li>Store logo, brand color, and custom instructions load dynamically from <strong>Settings</strong>.</li>
+              <li>GDPR consent checkbox is required before camera/gallery activates.</li>
+              <li><strong>Chunked resumable upload</strong> (512 KB chunks with automatic 3x retry) handles weak mobile internet.</li>
+              <li>SHA-256 hash &amp; UTC timestamp are saved to the order and trigger an instant owner alert.</li>
+            </ol>
+          </div>
+          <div class="card">
+            <h3>Shareable QR Link</h3>
+            <input id="previewUrlInput" readonly style="width:100%;font-family:ui-monospace,monospace;font-size:12px;margin-bottom:10px">
+            <button class="btn" id="copyPreviewUrl">Copy Secure Link</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- NOTIFICATIONS / ALERTS -->
+    <section id="notifications">
+      <div class="head">
+        <div>
+          <h1>Email Alerts &amp; Notifications</h1>
+          <p class="sub">Triggered automatically when a video is submitted or a claim is flagged without proof.</p>
+        </div>
+        <button class="btn" id="markAllRead">Mark all as read</button>
+      </div>
+      <div id="notifList"></div>
+    </section>
+
+    <!-- SETTINGS -->
+    <section id="settings">
+      <div class="head">
+        <div>
+          <h1>Settings &amp; Branding</h1>
+          <p class="sub">Changes persist to the backend and immediately update your QR slip PDFs &amp; customer page.</p>
+        </div>
+      </div>
+      <div class="split">
+        <div class="card">
+          <label>Store name<input id="name"></label>
+          <label>Store logo (PNG / JPG / WebP)<input type="file" id="lg" accept="image/*"></label>
+          <label>Owner notification email<input id="ownerEmail" type="email"></label>
+          <label>Brand color <input type="color" id="col" style="vertical-align:middle;margin-left:8px;height:36px;width:64px;padding:2px;cursor:pointer"></label>
+          <label>Text on A6 QR slip<textarea id="slip" rows="3"></textarea></label>
+          <label>Text on customer video page<textarea id="page" rows="3"></textarea></label>
+          <label>Central Backend API Key (for WordPress / WooCommerce Plugin)
+            <div style="display:flex;gap:8px;margin-top:6px">
+              <input id="storeApiKeyInput" readonly style="font-family:ui-monospace,monospace;font-size:12px;margin:0;flex:1">
+              <button type="button" class="btn" id="copyApiKeyBtn">Copy</button>
+              <button type="button" class="btn" id="rotateApiKeyBtn">Rotate</button>
+            </div>
+          </label>
+          <button class="btn main" id="save">Save changes</button>
+        </div>
+        <div class="card">
+          <h3>Live A6 QR Slip Preview</h3>
+          <div class="slip">
+            <div class="slip-logo" id="previewLogo">N</div>
+            <h2 class="storeNameText" style="margin:6px 0 2px;font-size:18px">Northstar Supply</h2>
+            <div class="qrbox" id="liveSlipQr"></div>
+            <p id="pvs" style="font-size:12.5px;color:#475569;margin:8px 0"></p>
+            <b>Order #10842</b>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BILLING -->
+    <section id="billing">
+      <div class="head">
+        <div>
+          <h1>Plans &amp; Billing</h1>
+          <p class="sub">Shopify Billing API for Shopify stores • Stripe / Freemius for WooCommerce stores.</p>
+        </div>
+      </div>
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:8px">
+          <strong id="billingUsageLabel">Loading usage…</strong>
+          <span class="tag v" id="currentPlanBadge">Free Plan</span>
+        </div>
+        <progress id="billingBar" max="20" value="14"></progress>
+        <p class="sub" id="billingRetentionHint"></p>
+      </div>
+      <div class="plans" id="plansGrid"></div>
+    </section>
+
+    <!-- SUPER ADMIN PANEL -->
+    <section id="admin">
+      <div class="head">
+        <div>
+          <h1>Our Super Admin Panel</h1>
+          <p class="sub">Unified overview across all Shopify apps &amp; WooCommerce plugins.</p>
+        </div>
+        <button class="btn" id="btnPurge">Run Auto-Delete Retention Job</button>
+      </div>
+      <div class="stats">
+        <div>Total stores<strong id="aStores">0</strong><small>Shopify + WooCommerce</small></div>
+        <div>Paid plans<strong id="aPaid">0</strong><small>Active Pro / Pro+</small></div>
+        <div>Monthly revenue<strong id="aMrr">$0</strong><small>Live MRR</small></div>
+        <div>Live videos<strong id="aVideos">0</strong><small>Stored in cloud</small></div>
+        <div>Storage used<strong id="aStorage">0 MB</strong><small>Actual file bytes</small></div>
+      </div>
+
+      <div class="card">
+        <h3>Videos Collected per Month</h3>
+        <div class="chart" id="adminChart"></div>
+      </div>
+
+      <div class="card">
+        <h3>1,000-Store Monthly Video Storage Cost Breakdown</h3>
+        <p class="sub" id="costAssumptions"></p>
+        <div class="cost-grid">
+          <div class="cost-box">
+            <small style="color:var(--mute)">Cloudflare R2 (Recommended)</small>
+            <strong id="costR2">$81 / mo</strong>
+            <small style="color:var(--mute)">Zero egress bandwidth fees</small>
+          </div>
+          <div class="cost-box">
+            <small style="color:var(--mute)">AWS S3 Standard</small>
+            <strong id="costS3" style="color:var(--ink)">$124 - $160 / mo</strong>
+            <small style="color:var(--mute)">Includes video streaming egress</small>
+          </div>
+          <div class="cost-box">
+            <small style="color:var(--mute)">Avg. Revenue at 1,000 stores</small>
+            <strong style="color:#0b6b53">$8,700+ / mo</strong>
+            <small style="color:var(--mute)">Assuming 30% paid conversion (~$29 avg)</small>
+          </div>
+        </div>
+      </div>
+
+      <div class="card flush">
+        <div style="padding:14px 16px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
+          <h3 style="margin:0">Connected Stores (Live Multi-Tenant)</h3>
+          <select id="adminPlatformFilter">
+            <option value="">All platforms</option>
+            <option value="shopify">Shopify</option>
+            <option value="woocommerce">WooCommerce</option>
+          </select>
+        </div>
+        <div class="scroll">
+          <table>
+            <thead><tr><th>Store</th><th>Platform</th><th>Status</th><th>Plan</th><th>Videos</th><th>Storage</th><th>Actions</th></tr></thead>
+            <tbody id="adminStoresRows"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card flush">
+        <div style="padding:14px 16px;border-bottom:1px solid var(--line)"><h3 style="margin:0">Recent Webhook &amp; Metafield Sync Logs</h3></div>
+        <div class="scroll">
+          <table>
+            <thead><tr><th>Platform</th><th>Topic</th><th>Order</th><th>Status</th><th>Detail</th></tr></thead>
+            <tbody id="webhookRows"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="toast" role="status"></div>
+  <dialog id="dlg"><div id="dlgBody"></div><div class="dlg-foot" id="dlgFoot"></div></dialog>
+
+  <script>
+    const $ = id => document.getElementById(id);
+    const all = s => document.querySelectorAll(s);
+    let state = { store: null, plan: null, plans: {}, orders: [], stats: {} };
+    let toastTimer;
+
+    function toast(msg) {
+      $('toast').textContent = msg;
+      $('toast').classList.add('on');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => $('toast').classList.remove('on'), 2800);
+    }
+
+    function openDialog(html, buttons) {
+      $('dlgBody').innerHTML = html;
+      $('dlgFoot').innerHTML = '';
+      for (const b of buttons) {
+        const el = document.createElement(b.href ? 'a' : 'button');
+        el.className = 'btn ' + (b.className || '');
+        el.textContent = b.label;
+        if (b.href) { el.href = b.href; el.target = b.target || '_blank'; }
+        else el.onclick = b.onclick;
+        $('dlgFoot').appendChild(el);
+      }
+      $('dlg').showModal();
+    }
+
+    function switchTab(tabId) {
+      all('section, header button').forEach(el => el.classList.remove('on'));
+      const btn = document.querySelector(`header button[data-p="${tabId}"]`);
+      if (btn) btn.classList.add('on');
+      $(tabId).classList.add('on');
+      if (tabId === 'admin') loadAdmin();
+      if (tabId === 'notifications') loadNotifications();
+      if (tabId === 'billing') loadBilling();
+      if (tabId === 'customer') syncCustomerPreview();
+    }
+
+    all('header button[data-p]').forEach(b => b.onclick = () => switchTab(b.dataset.p));
+
+    async function loadStore() {
+      const res = await fetch('/api/store');
+      const data = await res.json();
+      state.store = data.store;
+      state.plan = data.plan;
+      state.plans = data.plans;
+      if ($('storeApiKeyInput')) $('storeApiKeyInput').value = data.apiKey || '';
+
+      document.documentElement.style.setProperty('--brand', state.store.brandColor || '#0b6b53');
+      all('.storeNameText').forEach(el => el.textContent = state.store.name);
+      $('name').value = state.store.name;
+      $('ownerEmail').value = state.store.ownerEmail;
+      $('col').value = state.store.brandColor || '#0b6b53';
+      $('slip').value = state.store.slipText;
+      $('page').value = state.store.pageText;
+      $('pvs').textContent = state.store.slipText;
+
+      if (state.store.logoUrl) {
+        $('previewLogo').innerHTML = `<img src="${state.store.logoUrl}" alt="Logo">`;
+      } else {
+        $('previewLogo').textContent = (state.store.name || 'S')[0].toUpperCase();
+      }
+
+      const limit = state.plan.monthlyVideoLimit;
+      $('sidebarUsageText').textContent = limit
+        ? `${state.plan.name} plan: ${state.store.monthlyVideosUsed} of ${limit} videos`
+        : `${state.plan.name} plan: ${state.store.monthlyVideosUsed} videos (Unlimited)`;
+      $('sidebarUsageBar').max = limit || Math.max(state.store.monthlyVideosUsed, 100);
+      $('sidebarUsageBar').value = state.store.monthlyVideosUsed;
+    }
+
+    async function loadOrders() {
+      const params = new URLSearchParams();
+      if ($('q').value.trim()) params.set('q', $('q').value.trim());
+      if ($('d').value) params.set('date', $('d').value);
+      if ($('s').value) params.set('status', $('s').value);
+
+      const res = await fetch('/api/orders?' + params.toString());
+      const data = await res.json();
+      state.orders = data.orders;
+      state.stats = data.stats;
+
+      $('sv').textContent = data.stats.videoReceived;
+      $('sn').textContent = data.stats.noVideo;
+      $('sf').textContent = data.stats.claimFlagged;
+
+      $('rows').innerHTML = data.orders.map((o, i) => {
+        const cls = o.status === 'Video received' ? 'v' : o.status === 'Claim flagged' ? 'f' : 'n';
+        return `<tr style="animation-delay:${Math.min(i * 35, 180)}ms">
+          <td><b>#${o.orderNumber}</b><small>${o.orderDate}</small></td>
+          <td>${o.customerName}<small>${o.customerEmail}</small></td>
+          <td>${o.product}</td>
+          <td><b>${o.total}</b></td>
+          <td><span class="tag ${cls}">${o.status}</span></td>
+          <td class="act">
+            ${o.videoUrl ? `<button class="btn" onclick="openVideoModal('${o.id}')">View video</button>` : ''}
+            ${o.status === 'Claim flagged'
+              ? `<button class="btn" onclick="unflagClaim('${o.id}')">Unflag</button>`
+              : `<button class="btn" onclick="flagClaim('${o.id}')">Flag claim</button>`}
+            <button class="btn" onclick="openQrModal('${o.id}')">QR slip</button>
+          </td>
+        </tr>`;
+      }).join('') || '<tr><td colspan="6" style="text-align:center;color:var(--mute);padding:26px">No orders match your filters.</td></tr>';
+
+      // Populate customer preview select
+      const sel = $('previewOrderSelect');
+      const prevVal = sel.value;
+      sel.innerHTML = data.orders.map(o => `<option value="${o.id}">Order #${o.orderNumber} — ${o.customerName} (${o.status})</option>`).join('');
+      if (prevVal && data.orders.some(o => o.id === prevVal)) sel.value = prevVal;
+    }
+
+    function syncCustomerPreview() {
+      const id = $('previewOrderSelect').value;
+      const o = state.orders.find(x => x.id === id) || state.orders[0];
+      if (!o) return;
+      $('custIframe').src = o.uploadUrl;
+      $('openPortalBtn').href = o.uploadUrl;
+      $('previewUrlInput').value = o.uploadUrl;
+    }
+
+    $('previewOrderSelect').onchange = syncCustomerPreview;
+    $('copyPreviewUrl').onclick = () => {
+      navigator.clipboard?.writeText($('previewUrlInput').value);
+      toast('Secure customer link copied!');
+    };
+
+    window.openQrModal = function (id) {
+      const o = state.orders.find(x => x.id === id);
+      if (!o) return;
+      openDialog(`
+        <div style="text-align:center">
+          <h3 style="margin-bottom:4px">${state.store.name}</h3>
+          <p class="sub" style="margin:0 0 10px">Scan Before You Open • Order #${o.orderNumber}</p>
+          <div id="qr"></div>
+          <p style="font-size:12.5px;color:#475569;margin:8px 0">${state.store.slipText}</p>
+          <span class="hash-pill">${o.uploadUrl}</span>
+        </div>
+      `, [
+        { label: 'Close', onclick: () => $('dlg').close() },
+        { label: 'Open Portal ↗', href: o.uploadUrl },
+        { label: 'Download A6 PDF', href: o.qrSlipPdfUrl, className: 'main' }
+      ]);
+      if (window.QRCode) {
+        new QRCode($('qr'), { text: o.uploadUrl, width: 168, height: 168 });
+      }
+    };
+
+    window.openVideoModal = function (id) {
+      const o = state.orders.find(x => x.id === id);
+      if (!o) return;
+      const playerHtml = o.videoUrl
+        ? `<video src="${o.videoUrl}" controls autoplay style="width:100%;max-height:300px;border-radius:12px;background:#000"></video>`
+        : `<div style="background:#0c1b24;color:#fff;border-radius:12px;padding:48px 16px;text-align:center">
+             <div style="font-size:32px;margin-bottom:8px">▶</div>
+             <strong>Demo Verified Video Record (#${o.orderNumber})</strong>
+             <div style="font-size:12px;color:#94a3b8;margin-top:6px">Upload a real video via the "Customer page" tab to stream it right here!</div>
+           </div>`;
+
+      openDialog(`
+        <h3 style="margin-bottom:10px">Unboxing Proof — Order #${o.orderNumber}</h3>
+        ${playerHtml}
+        <div style="margin-top:12px;font-size:12.5px;color:#334155">
+          <div><b>Customer:</b> ${o.customerName} (${o.customerEmail})</div>
+          <div><b>Recorded At:</b> ${o.video ? new Date(o.video.recordedAt).toLocaleString() : 'N/A'}</div>
+          <div><b>Duration:</b> ${o.video?.durationSec || 0}s &nbsp;•&nbsp; <b>Size:</b> ${o.video ? (o.video.sizeBytes / (1024 * 1024)).toFixed(2) + ' MB' : '-'}</div>
+          <div><b>GDPR Consent:</b> Accepted (${o.video?.consentAcceptedAt ? new Date(o.video.consentAcceptedAt).toLocaleTimeString() : 'Yes'})</div>
+          ${o.video?.sha256 ? `<span class="hash-pill">SHA-256: ${o.video.sha256}</span>` : ''}
+        </div>
+      `, [
+        { label: 'Close', onclick: () => $('dlg').close() },
+        { label: 'Delete Video (GDPR)', className: 'danger', onclick: async () => {
+            await fetch(`/api/orders/${o.id}/video`, { method: 'DELETE' });
+            $('dlg').close();
+            toast(`Video deleted for Order #${o.orderNumber}`);
+            loadOrders(); loadNotifications();
+          }
+        },
+        { label: 'Evidence PDF', href: o.evidencePdfUrl, className: 'main' }
+      ]);
+    };
+
+    window.flagClaim = async function (id) {
+      const res = await fetch(`/api/orders/${id}/flag`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ reason: 'No unboxing proof submitted' })
+      });
+      if (res.ok) {
+        toast('Claim flagged: "No unboxing proof submitted". Alert sent!');
+        loadOrders();
+        loadNotifications();
+      }
+    };
+
+    window.unflagClaim = async function (id) {
+      const res = await fetch(`/api/orders/${id}/unflag`, { method: 'POST' });
+      if (res.ok) {
+        toast('Claim unflagged');
+        loadOrders();
+      }
+    };
+
+    $('copyApiKeyBtn').onclick = () => {
+      navigator.clipboard?.writeText($('storeApiKeyInput').value);
+      toast('API Key copied! Paste it into WordPress → Proof Shield → Settings.');
+    };
+    $('rotateApiKeyBtn').onclick = async () => {
+      const res = await fetch('/api/store/rotate-key', { method: 'POST' });
+      const data = await res.json();
+      if (res.ok) {
+        $('storeApiKeyInput').value = data.apiKey;
+        toast('New API Key generated! Update your WordPress plugin settings.');
+      }
+    };
+
+    $('btnNewOrder').onclick = () => {
+      openDialog(`
+        <h3 style="margin-bottom:14px">Create New Order &amp; Generate QR</h3>
+        <label>Order number<input id="noNum" placeholder="e.g. 10855"></label>
+        <label>Customer name<input id="noName" value="Bilal Khan"></label>
+        <label>Customer email<input id="noEmail" value="bilal@example.com"></label>
+        <label>Product<input id="noProd" value="Mechanical Keyboard"></label>
+        <label>Order total<input id="noTotal" value="$95.00"></label>
+      `, [
+        { label: 'Cancel', onclick: () => $('dlg').close() },
+        { label: 'Create Order', className: 'main', onclick: async () => {
+            const res = await fetch('/api/orders', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({
+                orderNumber: $('noNum').value.trim(),
+                customerName: $('noName').value.trim(),
+                customerEmail: $('noEmail').value.trim(),
+                product: $('noProd').value.trim(),
+                total: $('noTotal').value.trim()
+              })
+            });
+            const data = await res.json();
+            $('dlg').close();
+            await loadOrders();
+            toast(`Order #${data.order.orderNumber} created with unique QR link!`);
+            openQrModal(data.order.id);
+          }
+        }
+      ]);
+    };
+
+    async function loadNotifications() {
+      const res = await fetch('/api/notifications');
+      const data = await res.json();
+      const badge = $('unreadBadge');
+      if (data.unreadCount > 0) {
+        badge.textContent = data.unreadCount;
+        badge.hidden = false;
+      } else {
+        badge.hidden = true;
+      }
+      $('notifList').innerHTML = data.notifications.map(n => `
+        <div class="notif-item ${n.read ? '' : 'unread'}">
+          <div style="display:flex;justify-content:space-between;gap:8px;align-items:center">
+            <strong>${n.subject}</strong>
+            <small style="color:var(--mute)">${new Date(n.createdAt).toLocaleString()}</small>
+          </div>
+          <p style="margin:4px 0 2px;font-size:13px;color:#334155">${n.body}</p>
+          <small style="color:var(--mute)">To: ${n.to}</small>
+        </div>
+      `).join('') || '<div class="card">No notifications yet.</div>';
+    }
+
+    $('markAllRead').onclick = async () => {
+      await fetch('/api/notifications/read-all', { method: 'POST' });
+      loadNotifications();
+      toast('All alerts marked as read');
+    };
+
+    async function loadBilling() {
+      const res = await fetch('/api/billing');
+      const data = await res.json();
+      const cur = data.currentPlan;
+      $('currentPlanBadge').textContent = `${cur.name} Plan`;
+      $('billingUsageLabel').textContent = cur.monthlyVideoLimit
+        ? `This month: ${data.store.monthlyVideosUsed} of ${cur.monthlyVideoLimit} videos used`
+        : `This month: ${data.store.monthlyVideosUsed} videos used (Unlimited)`;
+      $('billingBar').max = cur.monthlyVideoLimit || Math.max(data.store.monthlyVideosUsed, 100);
+      $('billingBar').value = data.store.monthlyVideosUsed;
+      $('billingRetentionHint').textContent = `Auto-delete retention window: ${cur.retentionDays} days after upload.`;
+
+      $('plansGrid').innerHTML = data.plans.map(p => {
+        const isCurrent = p.id === cur.id;
+        return `<div class="card ${p.id === 'pro' ? 'popular' : ''}">
+          <h3>${p.name}</h3>
+          <strong>$${p.price}<em>/month</em></strong>
+          <ul class="ck">${p.features.map(f => `<li>${f}</li>`).join('')}</ul>
+          <button class="btn ${isCurrent ? '' : 'main'}" ${isCurrent ? 'disabled' : ''} onclick="changePlan('${p.id}')">
+            ${isCurrent ? 'Current plan' : `Switch to ${p.name}`}
+          </button>
+        </div>`;
+      }).join('');
+    }
+
+    window.changePlan = async function (planId) {
+      const res = await fetch('/api/billing/change-plan', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ planId })
+      });
+      const data = await res.json();
+      toast(data.message || 'Plan updated');
+      await loadStore();
+      await loadBilling();
+      loadNotifications();
+    };
+
+    async function loadAdmin() {
+      const pf = $('adminPlatformFilter')?.value || '';
+      const res = await fetch('/api/admin/overview' + (pf ? `?platform=${encodeURIComponent(pf)}` : ''));
+      const data = await res.json();
+      $('aStores').textContent = data.summary.totalStores.toLocaleString();
+      $('aPaid').textContent = data.summary.paidStores.toLocaleString();
+      if ($('aMrr')) $('aMrr').textContent = '$' + (data.summary.mrrUsd || 0).toLocaleString();
+      $('aVideos').textContent = data.summary.totalVideos.toLocaleString();
+      $('aStorage').textContent = Number(data.summary.totalStorageMb || 0) < 1024
+        ? `${data.summary.totalStorageMb || 0} MB`
+        : `${data.summary.totalStorageGb || 0} GB`;
+      $('costAssumptions').textContent = data.summary.storageCostPer1000Stores.assumptions;
+      $('costR2').textContent = data.summary.storageCostPer1000Stores.cloudflareR2MonthlyUsd;
+      $('costS3').textContent = data.summary.storageCostPer1000Stores.awsS3MonthlyUsd;
+
+      const hist = data.monthlyHistory || [];
+      if (hist.length === 0) {
+        $('adminChart').innerHTML = '<div style="margin:auto;color:var(--mute);font-size:13px">No uploaded videos yet — chart populates automatically with real uploads.</div>';
+      } else {
+        const maxV = Math.max(...hist.map(m => m.videos), 1);
+        $('adminChart').innerHTML = hist.map((m, idx) => {
+          const pct = Math.max(15, Math.round((m.videos / maxV) * 100));
+          return `<div><small style="color:var(--mute);font-size:11px">${m.videos}</small><i style="height:${pct}%;animation-delay:${idx * 70}ms"></i><small>${m.month}</small></div>`;
+        }).join('');
+      }
+
+      $('adminStoresRows').innerHTML = data.stores.map(s => `
+        <tr>
+          <td><b>${s.name}</b><small>${s.domain}</small></td>
+          <td style="text-transform:capitalize">${s.platform}</td>
+          <td><span class="tag ${s.status === 'active' ? 'v' : s.status === 'suspended' ? 'f' : 'n'}">${s.status}</span></td>
+          <td>
+            <select onchange="adminChangePlan('${s.id}', this.value)" style="padding:4px 8px;font-size:12px">
+              <option value="free" ${s.plan === 'free' ? 'selected' : ''}>Free ($0)</option>
+              <option value="pro" ${s.plan === 'pro' ? 'selected' : ''}>Pro ($29)</option>
+              <option value="pro_plus" ${s.plan === 'pro_plus' ? 'selected' : ''}>Pro+ ($59)</option>
+            </select>
+          </td>
+          <td>${s.monthlyVideosUsed}</td>
+          <td>${s.storageMb} MB</td>
+          <td>
+            ${s.status === 'suspended'
+              ? `<button class="btn" onclick="adminSetStatus('${s.id}','active')">Reactivate</button>`
+              : `<button class="btn danger" onclick="adminSetStatus('${s.id}','suspended')">Suspend</button>`}
+          </td>
+        </tr>
+      `).join('');
+
+      $('webhookRows').innerHTML = data.webhookLogs.map(w => `
+        <tr>
+          <td style="text-transform:capitalize"><b>${w.platform}</b></td>
+          <td><code>${w.topic}</code></td>
+          <td>#${w.orderNumber}</td>
+          <td><span class="tag v">${w.status}</span></td>
+          <td style="white-space:normal;max-width:340px">${w.detail}</td>
+        </tr>
+      `).join('') || '<tr><td colspan="5" style="text-align:center;color:var(--mute);padding:20px">No webhook events recorded yet.</td></tr>';
+    }
+
+    window.adminChangePlan = async (storeId, planId) => {
+      await fetch(`/api/admin/stores/${storeId}/plan`, {
+        method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ planId })
+      });
+      toast('Store plan updated');
+      loadAdmin(); loadStore();
+    };
+    window.adminSetStatus = async (storeId, status) => {
+      await fetch(`/api/admin/stores/${storeId}/status`, {
+        method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ status })
+      });
+      toast(`Store marked ${status}`);
+      loadAdmin();
+    };
+    if ($('adminPlatformFilter')) $('adminPlatformFilter').onchange = loadAdmin;
+
+    $('btnPurge').onclick = async () => {
+      const res = await fetch('/api/admin/purge-expired', { method: 'POST' });
+      const data = await res.json();
+      toast(`Retention job complete. Purged ${data.purged} expired video(s).`);
+    };
+
+    // Settings live preview & save
+    $('name').oninput = () => all('.storeNameText').forEach(e => e.textContent = $('name').value);
+    $('slip').oninput = () => $('pvs').textContent = $('slip').value;
+    $('col').oninput = () => document.documentElement.style.setProperty('--brand', $('col').value);
+
+    $('lg').onchange = async e => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = async () => {
+        const res = await fetch('/api/store/logo', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ dataUrl: reader.result, filename: file.name })
+        });
+        const data = await res.json();
+        if (res.ok) {
+          $('previewLogo').innerHTML = `<img src="${data.logoUrl}" alt="Logo">`;
+          toast('Logo uploaded & saved!');
+        }
+      };
+      reader.readAsDataURL(file);
+    };
+
+    $('save').onclick = async () => {
+      const res = await fetch('/api/store/settings', {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          name: $('name').value,
+          ownerEmail: $('ownerEmail').value,
+          brandColor: $('col').value,
+          slipText: $('slip').value,
+          pageText: $('page').value
+        })
+      });
+      if (res.ok) {
+        await loadStore();
+        toast('Settings saved successfully!');
+      }
+    };
+
+    // Filters
+    ['q', 'd', 's'].forEach(id => $(id).oninput = loadOrders);
+
+    // Boot
+    (async () => {
+      await loadStore();
+      await loadOrders();
+      loadNotifications();
+      if (window.QRCode) {
+        new QRCode($('liveSlipQr'), { text: location.origin + '/u/demo-10842', width: 128, height: 128 });
+      }
+    })();
+  </script>
+</body>
+</html>
