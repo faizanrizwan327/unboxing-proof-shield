@@ -61,7 +61,7 @@ class UPS_Shield_Admin {
 
 	public static function sanitize_settings( $input ) {
 		$clean = array(
-			'api_base_url'   => esc_url_raw( $input['api_base_url'] ?? 'http://localhost:3080' ),
+			'api_base_url'   => esc_url_raw( $input['api_base_url'] ?? 'https://unboxing-proof-shield.onrender.com' ),
 			'api_key'        => sanitize_text_field( $input['api_key'] ?? '' ),
 			'brand_color'    => sanitize_hex_color( $input['brand_color'] ?? '#0b6b53' ) ?: '#0b6b53',
 			'slip_text'      => sanitize_textarea_field( $input['slip_text'] ?? '' ),

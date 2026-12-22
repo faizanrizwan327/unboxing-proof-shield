@@ -11,7 +11,7 @@ class UPS_Shield_API {
 
 	public static function get_settings() {
 		$defaults = array(
-			'api_base_url'   => 'http://localhost:3080',
+			'api_base_url'   => 'https://unboxing-proof-shield.onrender.com',
 			'api_key'        => '',
 			'brand_color'    => '#0b6b53',
 			'slip_text'      => 'Scan before you open. Record your unboxing to protect your refund.',

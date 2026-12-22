@@ -1,7 +1,7 @@
 # Learn more about configuring your app at https://shopify.dev/docs/apps/tools/cli/configuration
 
 client_id = "8af3cafee4228a6c75004dd4c4cccf9e"
-application_url = "https://localhost:3458"
+application_url = "https://unboxing-proof-shield.onrender.com"
 embedded = true
 name = "Unboxing Proof Shield"
 
@@ -22,7 +22,7 @@ api_version = "2027-01"
 scopes = "read_orders,write_orders"
 
 [auth]
-redirect_urls = [ "https://localhost:3458/api/shopify/auth/callback" ]
+redirect_urls = [ "https://unboxing-proof-shield.onrender.com/api/shopify/auth/callback" ]
 
 [build]
 automatically_update_urls_on_dev = true
