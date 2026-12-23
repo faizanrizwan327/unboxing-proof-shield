@@ -43,6 +43,7 @@ const {
   deleteVideo,
   streamVideo
 } = require('./storage');
+const { isS3Configured } = require('./storage-s3');
 
 const {
   verifyResourceSignature,
@@ -125,11 +126,13 @@ function formatOrder(req, order) {
 
 // ---------- Health & Plugin Download ----------
 app.get('/api/health', (req, res) => {
+  const s3Ready = isS3Configured();
   res.json({
     ok: true,
     service: 'Unboxing Proof Shield Central Backend',
     version: '2.0.0',
-    storageDriver: STORAGE_DRIVER,
+    storageDriver: s3Ready ? 's3' : STORAGE_DRIVER,
+    r2Configured: s3Ready,
     mode: 'live',
     timestamp: new Date().toISOString()
   });
