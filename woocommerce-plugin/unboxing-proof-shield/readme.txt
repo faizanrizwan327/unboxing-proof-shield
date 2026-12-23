@@ -4,7 +4,7 @@ Tags: woocommerce, unboxing, video, qr-code, chargeback
 Requires at least: 6.0
 Tested up to: 6.7
 Requires PHP: 7.4
-Stable tag: 1.0.0
+Stable tag: 1.1.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -14,8 +14,10 @@ Generate unique QR slips per WooCommerce order for guided customer unboxing vide
 Unboxing Proof Shield helps WooCommerce stores stop fraudulent "empty box" and "damaged item" claims. When an order is placed, a unique unguessable QR link is created automatically. Customers scan the slip on their parcel, accept GDPR consent, and record a guided unboxing video (max 60 seconds) directly from their phone browser—no app download required.
 
 **Key Features:**
+* Full merchant dashboard inside WordPress Admin (Orders, Videos, Bulk QR Slips PDF, Export CSV, Alerts, Branding)
+* 1-click automatic store connection (no external dashboard required)
 * Fully compatible with WooCommerce HPOS (High-Performance Order Storage)
-* Shared cloud backend API for both WooCommerce & Shopify
+* Shared cloud backend API (Cloudflare R2 / AWS S3 compatible) for both WooCommerce & Shopify
 * Print A6 QR slip PDF directly from any WooCommerce order
 * Resumable chunked video upload built for weak mobile connections
 * Automatic order email reminder with secure upload link
@@ -33,8 +35,8 @@ Data sent on order creation: order ID, order number, customer name, customer ema
 == Installation ==
 1. Upload `unboxing-proof-shield-woocommerce.zip` via **Plugins → Add New → Upload Plugin**.
 2. Activate the plugin.
-3. Navigate to **Proof Shield** in your WordPress admin menu and enter your Shared Backend API URL and Store API Key.
-4. Click **Save Unboxing Proof Settings**.
+3. Navigate to **Proof Shield** in your WordPress admin menu and click **Connect Store Automatically** (or enter your Store API Key).
+4. Manage all orders, videos, Bulk QR Slips, Export CSV, alerts, and branding directly inside WordPress Admin.
 
 == Frequently Asked Questions ==
 = Does it work with WooCommerce HPOS? =
@@ -44,9 +46,14 @@ Yes. The plugin explicitly declares compatibility with `custom_order_tables`.
 No. Customers simply scan the QR code with their default phone camera and record in their browser.
 
 == Changelog ==
+= 1.1.0 =
+* Added complete merchant dashboard inside WordPress Admin: Orders & Videos, inline video player, Bulk QR Slips (PDF), Export CSV, Manual Order & QR creation, Flag/Unflag claims, GDPR video deletion, Alerts log, and 1-click automatic store connection.
+* Removed external dashboard redirect link so WordPress merchants manage everything inside WP Admin.
+* Fixed activation default API URL to production backend and retention default to 7 days (Free plan).
+
 = 1.0.0 =
 * Initial release with HPOS support, A6 QR slip PDF, order status column, order metabox, email snippet injection, and GDPR privacy content hook.
 
 == Upgrade Notice ==
-= 1.0.0 =
-Initial public release.
+= 1.1.0 =
+Full in-plugin Orders, Videos, Bulk QR PDF, Export CSV, Alerts, and 1-click auto-connection inside WordPress Admin.

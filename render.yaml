@@ -11,6 +11,18 @@ services:
         value: production
       - key: STORAGE_DRIVER
         value: local
+      # Recommended for persistent FREE cloud video storage (Cloudflare R2: 10 GB/mo free, $0 egress):
+      # Set STORAGE_DRIVER=s3 and fill these in Render Dashboard Environment:
+      - key: S3_BUCKET
+        sync: false
+      - key: S3_REGION
+        value: auto
+      - key: S3_ENDPOINT
+        sync: false
+      - key: S3_ACCESS_KEY_ID
+        sync: false
+      - key: S3_SECRET_ACCESS_KEY
+        sync: false
       - key: MAX_VIDEO_DURATION_SEC
         value: "60"
       - key: MAX_VIDEO_SIZE_MB

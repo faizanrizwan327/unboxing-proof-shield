@@ -2,11 +2,18 @@ const fs = require('fs');
 const path = require('path');
 const crypto = require('crypto');
 const { VIDEOS_DIR, CHUNKS_DIR, STORAGE_DRIVER } = require('./config');
+const {
+  isS3Configured,
+  uploadFileToS3,
+  deleteFileFromS3,
+  getSignedVideoUrl
+} = require('./storage-s3');
 
 /**
  * Storage provider abstraction.
- * Defaults to local disk storage with HTTP range streaming.
- * In production, set STORAGE_DRIVER=s3 and wire @aws-sdk/client-s3 in uploadBuffer / getReadStream.
+ * - Production cloud (recommended): Set STORAGE_DRIVER=s3 with Cloudflare R2 (10 GB/mo FREE, $0 egress)
+ *   or AWS S3 credentials and install @aws-sdk/client-s3 @aws-sdk/s3-request-presigner.
+ * - Fallback: Local disk storage with HTTP range streaming.
  */
 function ensureSessionDir(uploadId) {
   const safeId = uploadId.replace(/[^a-zA-Z0-9_-]/g, '');
@@ -22,7 +29,7 @@ function saveChunk(uploadId, chunkIndex, buffer) {
   return { chunkPath, bytes: buffer.length };
 }
 
-async function assembleChunks(uploadId, totalChunks, extension = 'webm') {
+async function assembleChunks(uploadId, totalChunks, extension = 'webm', mimeType = 'video/webm') {
   const dir = ensureSessionDir(uploadId);
   const safeExt = extension.replace(/[^a-z0-9]/gi, '').toLowerCase() || 'webm';
   const filename = `${uploadId}.${safeExt}`;
@@ -50,18 +57,44 @@ async function assembleChunks(uploadId, totalChunks, extension = 'webm') {
     writeStream.end();
   });
 
-  // Clean up chunks
+  // Clean up chunks immediately
   fs.rmSync(dir, { recursive: true, force: true });
+
+  const sha256 = hash.digest('hex');
+
+  // If Cloudflare R2 / AWS S3 is configured, upload directly and remove temp local file
+  if (isS3Configured()) {
+    const s3Key = `videos/${filename}`;
+    await uploadFileToS3(outPath, s3Key, mimeType);
+    fs.rmSync(outPath, { force: true });
+    return {
+      driver: 's3',
+      filename,
+      s3Key,
+      sizeBytes: totalBytes,
+      sha256
+    };
+  }
 
   return {
     driver: STORAGE_DRIVER,
     filename,
+    s3Key: null,
     sizeBytes: totalBytes,
-    sha256: hash.digest('hex')
+    sha256
   };
 }
 
-function deleteVideo(filename) {
+async function deleteVideo(filename, s3Key = null) {
+  if (s3Key && isS3Configured()) {
+    try {
+      await deleteFileFromS3(s3Key);
+      return true;
+    } catch (err) {
+      console.error('S3/R2 delete error:', err.message);
+      return false;
+    }
+  }
   if (!filename) return false;
   const safeName = path.basename(filename);
   const fullPath = path.join(VIDEOS_DIR, safeName);
@@ -79,7 +112,19 @@ function getVideoPath(filename) {
   return fs.existsSync(fullPath) ? fullPath : null;
 }
 
-function streamVideo(req, res, filename, mimeType = 'video/webm') {
+async function streamVideo(req, res, filename, mimeType = 'video/webm', s3Key = null) {
+  if (s3Key && isS3Configured()) {
+    try {
+      const signedUrl = await getSignedVideoUrl(s3Key, 3600);
+      res.redirect(302, signedUrl);
+      return;
+    } catch (err) {
+      console.error('S3/R2 signed URL error:', err.message);
+      res.status(502).json({ error: 'Cloud video storage unavailable.' });
+      return;
+    }
+  }
+
   const filePath = getVideoPath(filename);
   if (!filePath) {
     res.status(404).json({ error: 'Video file not found on disk' });

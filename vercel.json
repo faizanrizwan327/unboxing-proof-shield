@@ -1,0 +1,19 @@
+{
+  "outputDirectory": "public",
+  "cleanUrls": false,
+  "rewrites": [
+    { "source": "/", "destination": "/site.html" },
+    { "source": "/site", "destination": "/site.html" },
+    { "source": "/privacy", "destination": "/privacy.html" },
+    { "source": "/terms", "destination": "/terms.html" },
+    { "source": "/support", "destination": "/support.html" },
+    { "source": "/shopify", "destination": "https://unboxing-proof-shield.onrender.com/shopify" },
+    { "source": "/u/:token", "destination": "https://unboxing-proof-shield.onrender.com/u/:token" },
+    { "source": "/evidence/:orderId", "destination": "https://unboxing-proof-shield.onrender.com/evidence/:orderId" },
+    { "source": "/downloads/:file", "destination": "https://unboxing-proof-shield.onrender.com/downloads/:file" },
+    { "source": "/api/:path*", "destination": "https://unboxing-proof-shield.onrender.com/api/:path*" }
+  ],
+  "redirects": [
+    { "source": "/admin.html", "destination": "/", "permanent": false }
+  ]
+}

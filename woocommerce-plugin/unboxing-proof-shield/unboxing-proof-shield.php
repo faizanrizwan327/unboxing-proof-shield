@@ -3,7 +3,7 @@
  * Plugin Name:       Unboxing Proof Shield
  * Plugin URI:        https://unboxingproofshield.com
  * Description:       Stop fake empty-box and damaged-item claims. Generates a unique QR code per WooCommerce order for guided customer unboxing videos. Fully HPOS compatible.
- * Version:           1.0.0
+ * Version:           1.1.0
  * Requires at least: 6.0
  * Requires PHP:      7.4
  * Author:            Unboxing Proof Shield
@@ -19,7 +19,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'UPS_SHIELD_VERSION', '1.0.0' );
+define( 'UPS_SHIELD_VERSION', '1.1.0' );
 define( 'UPS_SHIELD_PLUGIN_DIR', plugin_dir_path( __FILE__ ) );
 define( 'UPS_SHIELD_PLUGIN_URL', plugin_dir_url( __FILE__ ) );
 
@@ -55,14 +55,14 @@ add_action( 'plugins_loaded', 'ups_shield_init' );
  */
 register_activation_hook( __FILE__, function () {
 	$defaults = array(
-		'api_base_url'   => 'http://localhost:3080',
+		'api_base_url'   => 'https://unboxing-proof-shield.onrender.com',
 		'api_key'        => '',
 		'brand_color'    => '#0b6b53',
-		'slip_text'      => 'Scan before you open. Record your unboxing to protect your order.',
-		'page_text'      => 'Record your sealed parcel before opening to protect your refund.',
+		'slip_text'      => 'Scan before you open. Record your unboxing to protect your refund.',
+		'page_text'      => 'Record your unboxing to protect your refund.',
 		'notify_email'   => get_option( 'admin_email' ),
 		'plan_tier'      => 'free',
-		'retention_days' => 30,
+		'retention_days' => 7,
 	);
 	if ( ! get_option( 'ups_shield_settings' ) ) {
 		add_option( 'ups_shield_settings', $defaults );

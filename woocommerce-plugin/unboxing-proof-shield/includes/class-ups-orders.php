@@ -117,6 +117,7 @@ class UPS_Shield_Orders {
 		if ( $upload_url ) {
 			echo '<p><a class="button" target="_blank" href="' . esc_url( $upload_url ) . '">' . esc_html__( 'Open Customer Upload Page', 'unboxing-proof-shield' ) . '</a></p>';
 		}
+		echo '<p><a href="' . esc_url( admin_url( 'admin.php?page=unboxing-proof-shield&tab=orders' ) ) . '">' . esc_html__( 'Manage All Orders & Videos →', 'unboxing-proof-shield' ) . '</a></p>';
 		echo '</div>';
 	}
 

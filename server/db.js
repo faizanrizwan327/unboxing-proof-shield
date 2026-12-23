@@ -220,7 +220,9 @@ function purgeExpiredVideos(deleteVideoFn) {
   for (const order of d.orders) {
     if (order.video && order.expiresAt && new Date(order.expiresAt).getTime() < now) {
       if (deleteVideoFn && order.video.filename) {
-        deleteVideoFn(order.video.filename);
+        Promise.resolve(deleteVideoFn(order.video.filename, order.video.s3Key || null)).catch(err => {
+          console.error('Purge delete error:', err.message);
+        });
       }
       const store = d.stores.find(s => s.id === order.storeId);
       if (store) {

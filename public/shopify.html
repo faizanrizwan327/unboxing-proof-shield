@@ -259,8 +259,8 @@
       <span class="sync-pill"><span class="dot"></span><span id="syncText">Website → App Live Sync</span></span>
     </div>
     <div style="display:flex;gap:8px;flex-wrap:wrap">
+      <a class="btn sm" href="/api/orders/export/csv">Export CSV</a>
       <button class="btn sm" id="btnNewOrderTop">+ New Order &amp; QR</button>
-      <a class="btn sm" href="/" target="_blank">Full Admin Panel ↗</a>
     </div>
   </div>
 
@@ -284,6 +284,7 @@
 
     <div class="tabs">
       <button class="tab on" data-t="orders">Orders &amp; Videos</button>
+      <button class="tab" data-t="alerts">Alerts <span id="unreadBadge" style="display:none;background:#dc2626;color:#fff;font-size:10.5px;padding:1px 6px;border-radius:99px;margin-left:4px">0</span></button>
       <button class="tab" data-t="branding">Branding &amp; QR Slip</button>
       <button class="tab" data-t="billing">Plans &amp; Billing API</button>
       <button class="tab" data-t="setup">Connection &amp; Metafields</button>
@@ -308,6 +309,7 @@
             <option value="Claim flagged">Claim flagged</option>
           </select>
           <a class="btn" href="/api/orders/bulk-qr-slips.pdf" target="_blank">Bulk QR Slips (PDF)</a>
+          <a class="btn" href="/api/orders/export/csv">Export CSV</a>
           <button class="btn primary" id="btnNewOrderInline">+ New Order &amp; QR</button>
         </div>
         <div class="scroll">
@@ -321,11 +323,27 @@
       </div>
     </div>
 
+    <!-- ALERTS / NOTIFICATIONS TAB -->
+    <div class="panel" id="tab-alerts">
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px">
+          <div>
+            <h3 style="margin:0">Alerts &amp; Email Notification Log</h3>
+            <p style="margin:2px 0 0;font-size:12.5px;color:var(--mute)">Instant alerts when customers upload videos or claims are flagged without proof.</p>
+          </div>
+          <button class="btn sm" id="markReadBtn">Mark All Read</button>
+        </div>
+        <div id="alertsList" style="display:grid;gap:10px"></div>
+      </div>
+    </div>
+
     <!-- BRANDING TAB -->
     <div class="panel" id="tab-branding">
       <div class="card" style="max-width:640px">
-        <h3 style="margin:0 0 12px">Store Branding (Updates Our Upload Website &amp; A6 PDF)</h3>
+        <h3 style="margin:0 0 12px">Store Branding (Updates Customer Upload Page &amp; A6 PDF)</h3>
         <label>Store name<input id="stName"></label>
+        <label>Store Logo (optional)<input id="stLogoFile" type="file" accept="image/png,image/jpeg,image/webp"></label>
+        <div id="stLogoPreview" style="margin:-6px 0 12px"></div>
         <label>Brand color <input id="stColor" type="color" style="width:64px;height:36px;vertical-align:middle;margin-left:8px;padding:2px"></label>
         <label>QR Slip Message<textarea id="stSlip" rows="2"></textarea></label>
         <label>Customer Upload Website Intro<textarea id="stPage" rows="2"></textarea></label>
@@ -404,6 +422,7 @@
         btn.classList.add('on');
         $('tab-' + btn.dataset.t).classList.add('on');
         if (btn.dataset.t === 'billing') loadBilling();
+        if (btn.dataset.t === 'alerts') loadAlerts();
       };
     });
 
@@ -448,7 +467,11 @@
           $('stSlip').value = stData.store.slipText;
           $('stPage').value = stData.store.pageText;
           $('stEmail').value = stData.store.ownerEmail;
+          if (stData.store.logoUrl) {
+            $('stLogoPreview').innerHTML = `<img src="${stData.store.logoUrl}" alt="Store logo" style="height:44px;border-radius:8px;border:1px solid #e1e3e5">`;
+          }
         }
+        loadAlerts(true);
 
         $('orderRows').innerHTML = ordData.orders.map(o => {
           const cls = o.status === 'Video received' ? 'v' : o.status === 'Claim flagged' ? 'f' : 'n';
@@ -578,6 +601,57 @@
 
     $('btnNewOrderTop').onclick = openNewOrderModal;
     $('btnNewOrderInline').onclick = openNewOrderModal;
+
+    $('stLogoFile').onchange = async (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = async () => {
+        const res = await fetch('/api/store/logo', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ dataUrl: reader.result, filename: file.name })
+        });
+        const data = await res.json();
+        if (data.ok && data.logoUrl) {
+          $('stLogoPreview').innerHTML = `<img src="${data.logoUrl}" alt="Store logo" style="height:44px;border-radius:8px;border:1px solid #e1e3e5">`;
+          toast('Store logo uploaded!');
+        } else {
+          toast(data.error || 'Logo upload failed');
+        }
+      };
+      reader.readAsDataURL(file);
+    };
+
+    async function loadAlerts(badgeOnly = false) {
+      try {
+        const res = await fetch('/api/notifications');
+        const data = await res.json();
+        const badge = $('unreadBadge');
+        if (data.unreadCount > 0) {
+          badge.style.display = 'inline-block';
+          badge.textContent = data.unreadCount;
+        } else {
+          badge.style.display = 'none';
+        }
+        if (badgeOnly) return;
+        $('alertsList').innerHTML = (data.notifications || []).map(n => `
+          <div style="border:1px solid var(--line);border-left:4px solid ${n.read ? '#cbd5e1' : 'var(--brand)'};border-radius:10px;padding:12px 14px;background:${n.read ? '#fff' : '#f4fbf8'}">
+            <div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap">
+              <strong>${n.subject}</strong>
+              <small style="color:var(--mute)">${new Date(n.createdAt).toLocaleString()}</small>
+            </div>
+            <p style="margin:4px 0 0;color:#475569;font-size:12.5px">${n.body}</p>
+          </div>
+        `).join('') || '<p style="color:var(--mute);margin:0">No alerts yet. Upload notifications and flagged claims will appear here.</p>';
+      } catch {}
+    }
+
+    $('markReadBtn').onclick = async () => {
+      await fetch('/api/notifications/read-all', { method: 'POST' });
+      toast('All alerts marked read');
+      loadAlerts();
+    };
 
     $('saveBrandBtn').onclick = async () => {
       await fetch('/api/store/settings', {

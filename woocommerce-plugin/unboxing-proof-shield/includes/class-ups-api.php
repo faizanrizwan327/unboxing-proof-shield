@@ -23,12 +23,12 @@ class UPS_Shield_API {
 		return wp_parse_args( get_option( 'ups_shield_settings', array() ), $defaults );
 	}
 
-	private static function request( $method, $path, $body = null ) {
+	private static function request( $method, $path, $body = null, $raw_response = false ) {
 		$settings = self::get_settings();
 		$base_url = untrailingslashit( esc_url_raw( $settings['api_base_url'] ) );
 		$args     = array(
 			'method'  => $method,
-			'timeout' => 15,
+			'timeout' => 25,
 			'headers' => array(
 				'Content-Type'  => 'application/json',
 				'X-UPS-API-Key' => sanitize_text_field( $settings['api_key'] ),
@@ -42,12 +42,37 @@ class UPS_Shield_API {
 			return $response;
 		}
 		$code = wp_remote_retrieve_response_code( $response );
-		$json = json_decode( wp_remote_retrieve_body( $response ), true );
+		$raw  = wp_remote_retrieve_body( $response );
 		if ( $code >= 400 ) {
-			$msg = ( is_array( $json ) && ! empty( $json['error'] ) ) ? $json['error'] : ( 'HTTP ' . $code );
+			$json = json_decode( $raw, true );
+			$msg  = ( is_array( $json ) && ! empty( $json['error'] ) ) ? $json['error'] : ( 'HTTP ' . $code );
 			return new WP_Error( 'ups_api_http', $msg );
 		}
+		if ( $raw_response ) {
+			return array(
+				'body'         => $raw,
+				'content_type' => wp_remote_retrieve_header( $response, 'content-type' ),
+			);
+		}
+		$json = json_decode( $raw, true );
 		return is_array( $json ) ? $json : array();
+	}
+
+	/**
+	 * Auto-registers this WooCommerce store on the central backend and returns its Store API Key.
+	 */
+	public static function connect_store() {
+		$domain = wp_parse_url( home_url(), PHP_URL_HOST );
+		return self::request(
+			'POST',
+			'/api/stores/connect',
+			array(
+				'name'       => get_bloginfo( 'name' ) ?: $domain,
+				'domain'     => $domain,
+				'platform'   => 'woocommerce',
+				'ownerEmail' => get_option( 'admin_email' ),
+			)
+		);
 	}
 
 	/**
@@ -80,10 +105,52 @@ class UPS_Shield_API {
 	}
 
 	/**
+	 * Creates a manual order & QR link directly from WordPress Admin.
+	 */
+	public static function create_order( $data ) {
+		return self::request( 'POST', '/api/orders', $data );
+	}
+
+	/**
 	 * Fetches live orders & videos stored on the Central Backend for this WooCommerce store.
 	 */
-	public static function get_orders() {
-		return self::request( 'GET', '/api/orders' );
+	public static function get_orders( $params = array() ) {
+		$query = '';
+		if ( ! empty( $params ) ) {
+			$clean = array_filter( $params );
+			if ( ! empty( $clean ) ) {
+				$query = '?' . http_build_query( $clean );
+			}
+		}
+		return self::request( 'GET', '/api/orders' . $query );
+	}
+
+	/**
+	 * Fetches notifications / email alerts log for this store.
+	 */
+	public static function get_notifications() {
+		return self::request( 'GET', '/api/notifications' );
+	}
+
+	/**
+	 * Marks all notifications as read.
+	 */
+	public static function mark_notifications_read() {
+		return self::request( 'POST', '/api/notifications/read-all' );
+	}
+
+	/**
+	 * Downloads Export CSV directly via authenticated X-UPS-API-Key header.
+	 */
+	public static function export_csv() {
+		return self::request( 'GET', '/api/orders/export/csv', null, true );
+	}
+
+	/**
+	 * Downloads Bulk A6 QR Slips PDF directly via authenticated X-UPS-API-Key header.
+	 */
+	public static function bulk_qr_pdf() {
+		return self::request( 'GET', '/api/orders/bulk-qr-slips.pdf', null, true );
 	}
 
 	/**
@@ -109,6 +176,20 @@ class UPS_Shield_API {
 			'POST',
 			'/api/orders/' . rawurlencode( $remote_order_id ) . '/flag',
 			array( 'reason' => sanitize_text_field( $reason ) )
+		);
+	}
+
+	public static function unflag_claim( $remote_order_id ) {
+		return self::request(
+			'POST',
+			'/api/orders/' . rawurlencode( $remote_order_id ) . '/unflag'
+		);
+	}
+
+	public static function delete_video( $remote_order_id ) {
+		return self::request(
+			'DELETE',
+			'/api/orders/' . rawurlencode( $remote_order_id ) . '/video'
 		);
 	}
 }

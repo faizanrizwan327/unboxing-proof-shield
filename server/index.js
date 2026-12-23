@@ -672,7 +672,7 @@ app.post('/api/orders/:id/unflag', (req, res) => {
   res.json({ ok: true, order: formatOrder(req, order) });
 });
 
-app.delete('/api/orders/:id/video', (req, res) => {
+app.delete('/api/orders/:id/video', async (req, res) => {
   const d = getDb();
   const store = resolveStore(req);
   const order = d.orders.find(o => o.id === req.params.id && (!store || o.storeId === store.id));
@@ -680,7 +680,7 @@ app.delete('/api/orders/:id/video', (req, res) => {
 
   const ownerStore = d.stores.find(s => s.id === order.storeId) || store;
   if (order.video && order.video.filename) {
-    deleteVideo(order.video.filename);
+    await deleteVideo(order.video.filename, order.video.s3Key || null);
   }
   order.video = null;
   order.processingStatus = 'deleted';
@@ -702,7 +702,7 @@ app.delete('/api/orders/:id/video', (req, res) => {
 });
 
 // ---------- Private Signed Video Streaming (No Public Unprotected Links!) ----------
-app.get('/api/videos/signed/:orderId', (req, res) => {
+app.get('/api/videos/signed/:orderId', async (req, res) => {
   const { exp, sig, download } = req.query;
   const orderId = req.params.orderId;
   if (!verifyResourceSignature(`video:${orderId}`, exp, sig)) {
@@ -715,7 +715,7 @@ app.get('/api/videos/signed/:orderId', (req, res) => {
   if (download === '1') {
     res.setHeader('Content-Disposition', `attachment; filename="order-${order.orderNumber}-unboxing.${order.video.filename.split('.').pop()}"`);
   }
-  streamVideo(req, res, order.video.filename, order.video.mimeType || 'video/webm');
+  await streamVideo(req, res, order.video.filename, order.video.mimeType || 'video/webm', order.video.s3Key || null);
 });
 
 app.get('/api/orders/:id/qr-slip.pdf', async (req, res) => {
@@ -903,8 +903,8 @@ app.post('/api/admin/stores/:id/plan', (req, res) => {
   res.json({ ok: true, store: publicStore(store), plan: PLANS[planId] });
 });
 
-app.post('/api/admin/purge-expired', (req, res) => {
-  const purged = purgeExpiredVideos(deleteVideo);
+app.post('/api/admin/purge-expired', async (req, res) => {
+  const purged = await purgeExpiredVideos(deleteVideo);
   res.json({ ok: true, purged });
 });
 
@@ -1057,12 +1057,13 @@ app.post('/api/uploads/:uploadId/complete', async (req, res) => {
         ? 'mov'
         : 'webm';
 
-    const assembled = await assembleChunks(session.uploadId, session.totalChunks, extFromMime);
+    const assembled = await assembleChunks(session.uploadId, session.totalChunks, extFromMime, session.mimeType);
     const now = new Date();
     const expiresAt = new Date(now.getTime() + plan.retentionDays * 86400000).toISOString();
 
     order.video = {
       filename: assembled.filename,
+      s3Key: assembled.s3Key || null,
       storageDriver: assembled.driver,
       mimeType: session.mimeType,
       sizeBytes: assembled.sizeBytes,
@@ -1248,18 +1249,20 @@ app.post('/api/webhooks/shopify/gdpr/:topic', (req, res) => {
 });
 
 // ---------- Frontend Page Routes ----------
+// Public Website ONLY (matches Vercel deployment: NO orders/export/admin UI on public site!)
 app.get('/site', (req, res) => res.sendFile(path.join(ROOT, 'public', 'site.html')));
 app.get('/privacy', (req, res) => res.sendFile(path.join(ROOT, 'public', 'privacy.html')));
 app.get('/terms', (req, res) => res.sendFile(path.join(ROOT, 'public', 'terms.html')));
 app.get('/support', (req, res) => res.sendFile(path.join(ROOT, 'public', 'support.html')));
 app.get('/u/:token', (req, res) => res.sendFile(path.join(ROOT, 'public', 'customer.html')));
 app.get('/shopify', (req, res) => res.sendFile(path.join(ROOT, 'public', 'shopify.html')));
+app.get('/admin', (req, res) => res.sendFile(path.join(ROOT, 'public', 'admin.html')));
 
 app.get('/', (req, res) => {
   if (req.query.embedded === '1' || req.query.shop || req.query.host) {
     return res.sendFile(path.join(ROOT, 'public', 'shopify.html'));
   }
-  res.sendFile(path.join(ROOT, 'public', 'index.html'));
+  res.sendFile(path.join(ROOT, 'public', 'site.html'));
 });
 
 // Auto-purge check on startup and every hour
@@ -1269,9 +1272,9 @@ setInterval(() => purgeExpiredVideos(deleteVideo), 60 * 60 * 1000).unref();
 app.listen(PORT, () => {
   const localUrl = `http://localhost:${PORT}`;
   console.log(`\n🛡️  Unboxing Proof Shield LIVE at ${localUrl}`);
-  console.log(`   • Marketing Website       : ${localUrl}/site`);
-  console.log(`   • Merchant & Admin Panel  : ${localUrl}/`);
-  console.log(`   • Shopify Embedded App    : ${localUrl}/shopify`);
-  console.log(`   • WordPress Plugin ZIP    : ${localUrl}/downloads/unboxing-proof-shield-woocommerce.zip`);
-  console.log(`   • Health Check API        : ${localUrl}/api/health\n`);
+  console.log(`   • Public Marketing Website : ${localUrl}/`);
+  console.log(`   • Shopify Embedded App     : ${localUrl}/shopify`);
+  console.log(`   • Internal Super Admin     : ${localUrl}/admin`);
+  console.log(`   • WordPress Plugin ZIP     : ${localUrl}/downloads/unboxing-proof-shield-woocommerce.zip`);
+  console.log(`   • Health Check API         : ${localUrl}/api/health\n`);
 });
