@@ -51,14 +51,26 @@ class UPS_Shield_Admin {
 
 	public static function handle_connect() {
 		self::check_admin_access( 'ups_shield_connect' );
+		$s = UPS_Shield_API::get_settings();
+		if ( ! empty( $_POST['api_base_url'] ) ) {
+			$posted_url = trim( esc_url_raw( wp_unslash( $_POST['api_base_url'] ) ) );
+			if ( ! empty( $posted_url ) ) {
+				$s['api_base_url'] = untrailingslashit( $posted_url );
+			}
+		}
+		if ( empty( $s['api_base_url'] ) || false !== strpos( $s['api_base_url'], 'localhost:3080' ) ) {
+			$s['api_base_url'] = 'https://unboxing-proof-shield.onrender.com';
+		}
+		update_option( 'ups_shield_settings', $s );
+
 		$res = UPS_Shield_API::connect_store();
 		if ( is_wp_error( $res ) ) {
 			self::redirect_notice( 'error', $res->get_error_message(), 'settings' );
 		}
 		if ( ! empty( $res['apiKey'] ) ) {
-			$s            = UPS_Shield_API::get_settings();
 			$s['api_key'] = sanitize_text_field( $res['apiKey'] );
 			update_option( 'ups_shield_settings', $s );
+			UPS_Shield_API::push_settings( $s );
 			self::redirect_notice( 'success', __( 'Connected! Your WooCommerce store is now live with Unboxing Proof Shield.', 'unboxing-proof-shield' ), 'orders' );
 		}
 		self::redirect_notice( 'error', __( 'Could not retrieve Store API Key from backend.', 'unboxing-proof-shield' ), 'settings' );
@@ -194,9 +206,16 @@ class UPS_Shield_Admin {
 	}
 
 	public static function sanitize_settings( $input ) {
+		if ( ! is_array( $input ) ) {
+			$input = array();
+		}
+		$raw_url = trim( (string) ( $input['api_base_url'] ?? 'https://unboxing-proof-shield.onrender.com' ) );
+		if ( empty( $raw_url ) ) {
+			$raw_url = 'https://unboxing-proof-shield.onrender.com';
+		}
 		$clean = array(
-			'api_base_url'   => esc_url_raw( $input['api_base_url'] ?? 'https://unboxing-proof-shield.onrender.com' ),
-			'api_key'        => sanitize_text_field( $input['api_key'] ?? '' ),
+			'api_base_url'   => untrailingslashit( esc_url_raw( $raw_url ) ),
+			'api_key'        => sanitize_text_field( trim( (string) ( $input['api_key'] ?? '' ) ) ),
 			'brand_color'    => sanitize_hex_color( $input['brand_color'] ?? '#0b6b53' ) ?: '#0b6b53',
 			'slip_text'      => sanitize_textarea_field( $input['slip_text'] ?? '' ),
 			'page_text'      => sanitize_textarea_field( $input['page_text'] ?? '' ),
@@ -204,9 +223,9 @@ class UPS_Shield_Admin {
 			'plan_tier'      => sanitize_text_field( $input['plan_tier'] ?? 'free' ),
 			'retention_days' => absint( $input['retention_days'] ?? 7 ),
 		);
-		update_option( 'ups_shield_settings', $clean );
-		if ( ! empty( $clean['api_key'] ) ) {
-			UPS_Shield_API::push_settings( $clean );
+		// IMPORTANT: Never call update_option() inside sanitize_callback — that causes infinite recursion in WordPress options.php!
+		if ( ! empty( $clean['api_key'] ) && ! empty( $clean['api_base_url'] ) ) {
+			UPS_Shield_API::push_settings( $clean, $clean['api_base_url'], $clean['api_key'] );
 		}
 		return $clean;
 	}
@@ -447,12 +466,18 @@ class UPS_Shield_Admin {
 
 			<?php else : ?>
 				<?php if ( ! $is_live ) : ?>
+					<?php
+					$connect_url_val = ( empty( $s['api_base_url'] ) || false !== strpos( $s['api_base_url'], 'localhost:3080' ) )
+						? 'https://unboxing-proof-shield.onrender.com'
+						: $s['api_base_url'];
+					?>
 					<div class="ups-card">
 						<h2><?php esc_html_e( 'Quick 1-Click Connection', 'unboxing-proof-shield' ); ?></h2>
-						<p><?php esc_html_e( 'Automatically register this WooCommerce site with the central cloud backend and fill your Store API Key.', 'unboxing-proof-shield' ); ?></p>
-						<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>">
+						<p><?php esc_html_e( 'Automatically register this WooCommerce site with the central cloud backend and fill your Store API Key in one click.', 'unboxing-proof-shield' ); ?></p>
+						<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>" style="display:flex;gap:10px;flex-wrap:wrap;align-items:center">
 							<?php wp_nonce_field( 'ups_shield_connect' ); ?>
 							<input type="hidden" name="action" value="ups_shield_connect">
+							<input type="url" name="api_base_url" value="<?php echo esc_attr( $connect_url_val ); ?>" class="regular-text" required>
 							<button type="submit" class="button button-primary"><?php esc_html_e( 'Connect Store Automatically', 'unboxing-proof-shield' ); ?></button>
 						</form>
 					</div>

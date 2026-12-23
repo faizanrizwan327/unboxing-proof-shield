@@ -23,15 +23,16 @@ class UPS_Shield_API {
 		return wp_parse_args( get_option( 'ups_shield_settings', array() ), $defaults );
 	}
 
-	private static function request( $method, $path, $body = null, $raw_response = false ) {
+	private static function request( $method, $path, $body = null, $raw_response = false, $override_url = null, $override_key = null ) {
 		$settings = self::get_settings();
-		$base_url = untrailingslashit( esc_url_raw( $settings['api_base_url'] ) );
+		$base_url = untrailingslashit( esc_url_raw( $override_url ?: $settings['api_base_url'] ) );
+		$api_key  = sanitize_text_field( null !== $override_key ? $override_key : $settings['api_key'] );
 		$args     = array(
 			'method'  => $method,
-			'timeout' => 25,
+			'timeout' => 30,
 			'headers' => array(
 				'Content-Type'  => 'application/json',
-				'X-UPS-API-Key' => sanitize_text_field( $settings['api_key'] ),
+				'X-UPS-API-Key' => $api_key,
 			),
 		);
 		if ( null !== $body ) {
@@ -156,7 +157,7 @@ class UPS_Shield_API {
 	/**
 	 * Syncs branding settings to the Central Backend.
 	 */
-	public static function push_settings( $settings ) {
+	public static function push_settings( $settings, $override_url = null, $override_key = null ) {
 		return self::request(
 			'PUT',
 			'/api/store/settings',
@@ -167,7 +168,10 @@ class UPS_Shield_API {
 				'pageText'   => $settings['page_text'],
 				'ownerEmail' => $settings['notify_email'],
 				'domain'     => wp_parse_url( home_url(), PHP_URL_HOST ),
-			)
+			),
+			false,
+			$override_url,
+			$override_key
 		);
 	}
 

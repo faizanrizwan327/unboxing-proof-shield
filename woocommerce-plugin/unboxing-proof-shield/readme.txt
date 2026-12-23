@@ -4,7 +4,7 @@ Tags: woocommerce, unboxing, video, qr-code, chargeback
 Requires at least: 6.0
 Tested up to: 6.7
 Requires PHP: 7.4
-Stable tag: 1.1.0
+Stable tag: 1.1.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -46,6 +46,10 @@ Yes. The plugin explicitly declares compatibility with `custom_order_tables`.
 No. Customers simply scan the QR code with their default phone camera and record in their browser.
 
 == Changelog ==
+= 1.1.1 =
+* Fixed critical error on Save Settings (`update_option()` infinite recursion inside `sanitize_settings()`).
+* Quick 1-Click Connection now includes the backend URL field directly and auto-replaces legacy `localhost:3080` with `https://unboxing-proof-shield.onrender.com`.
+
 = 1.1.0 =
 * Added complete merchant dashboard inside WordPress Admin: Orders & Videos, inline video player, Bulk QR Slips (PDF), Export CSV, Manual Order & QR creation, Flag/Unflag claims, GDPR video deletion, Alerts log, and 1-click automatic store connection.
 * Removed external dashboard redirect link so WordPress merchants manage everything inside WP Admin.
