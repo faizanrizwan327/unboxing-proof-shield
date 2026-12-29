@@ -383,36 +383,41 @@
     }
     .slip {
       width: 100%;
-      max-width: 310px;
+      max-width: 320px;
       border-radius: 14px;
-      overflow: hidden;
+      padding: 12px;
       background: #fff;
-      border: 1px dashed #cbd5e1;
+      border: 1.5px dashed #cbd5e1;
       box-shadow: 0 14px 36px rgba(15,23,42,.1);
       text-align: center;
     }
     .slip-top {
       background: var(--brand);
       color: #fff;
-      padding: 12px 16px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      font-size: 13px;
+      padding: 14px 14px 12px;
+      border-radius: 10px;
+      text-align: center;
     }
-    .slip-brand { display: flex; align-items: center; gap: 8px; min-width: 0; }
-    .slip-brand-logo {
-      width: 26px; height: 26px; border-radius: 7px;
-      background: rgba(255,255,255,.22);
-      display: grid; place-items: center;
-      font-weight: 800; font-size: 12px;
-      overflow: hidden; flex-shrink: 0;
+    .slip-top strong {
+      display: block;
+      font-size: 14px;
+      font-weight: 800;
+      line-height: 1.25;
+      word-break: break-word;
     }
-    .slip-brand-logo img { width: 100%; height: 100%; object-fit: cover; }
-    .slip-body { padding: 18px 16px 14px; }
+    .slip-top small {
+      display: block;
+      margin-top: 4px;
+      font-size: 8.5px;
+      font-weight: 700;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,.82);
+    }
+    .slip-body { padding: 14px 10px 6px; }
+    .slip-scan-title { font-size: 13px; font-weight: 700; color: #0f172a; margin: 0 0 10px; }
     .slip-qr {
-      width: 124px; height: 124px;
+      width: 126px; height: 126px;
       margin: 0 auto 12px;
       border: 1px solid var(--line);
       border-radius: 10px;
@@ -420,17 +425,64 @@
       display: grid; place-items: center;
       background: #fff;
     }
-    .slip-msg { font-size: 12.5px; color: #334155; margin: 0 0 10px; line-height: 1.45; }
-    .slip-foot { font-size: 10.5px; color: var(--mute); border-top: 1px solid #f1f5f9; padding-top: 8px; }
-    .mini-portal {
-      border: 1px solid var(--line);
-      border-radius: 11px;
-      padding: 12px 14px;
-      background: #f8fafc;
-      font-size: 12px;
+    .slip-msg { font-size: 11.5px; color: #334155; margin: 0 0 10px; line-height: 1.45; }
+    .slip-steps {
+      background: #f4f7f9;
+      border-radius: 7px;
+      padding: 8px 6px;
+      font-size: 9.5px;
+      font-weight: 700;
+      color: #0f172a;
+      margin-bottom: 10px;
     }
-    .mini-portal strong { display: block; color: var(--ink); margin-bottom: 3px; }
-    .mini-portal span { color: var(--mute); }
+    .slip-order { font-size: 13px; font-weight: 800; color: #0f172a; }
+    .slip-foot { font-size: 9.5px; color: var(--mute); margin-top: 2px; }
+    .mini-portal {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 13px 14px;
+      background: #f8fafc;
+    }
+    .mini-portal-logo {
+      width: 40px; height: 40px;
+      border-radius: 11px;
+      background: var(--brand);
+      color: #fff;
+      font-weight: 800;
+      font-size: 16px;
+      display: grid; place-items: center;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+    .mini-portal-logo img { width: 100%; height: 100%; object-fit: cover; }
+    .swatches { display: flex; gap: 6px; align-items: center; margin-left: auto; }
+    .swatch {
+      width: 20px; height: 20px;
+      border-radius: 50%;
+      border: 2px solid #fff;
+      box-shadow: 0 0 0 1px #cbd5e1;
+      cursor: pointer;
+      padding: 0;
+      transition: transform .12s;
+    }
+    .swatch:hover { transform: scale(1.15); }
+    .upload-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 12px;
+      border-radius: 8px;
+      border: 1px solid #cbd5e1;
+      background: #fff;
+      color: #0f172a;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .upload-btn:hover { background: #f1f5f9; border-color: #94a3b8; }
 
     /* Connection Info Rows */
     .kv-list { display: flex; flex-direction: column; gap: 10px; margin: 14px 0; }
@@ -663,7 +715,14 @@
           <div class="form-2">
             <label>Store Logo (Optional)
               <div class="file-drop">
-                <input id="stLogoFile" type="file" accept="image/png,image/jpeg,image/webp" style="border:0;padding:0;margin:0;background:transparent;width:auto;max-width:100%">
+                <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+                  <button type="button" class="upload-btn" onclick="$('stLogoFile').click()">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+                    Upload Logo
+                  </button>
+                  <span style="font-size:11.5px;color:var(--mute);font-weight:400">PNG, JPG or WebP</span>
+                </div>
+                <input id="stLogoFile" type="file" accept="image/png,image/jpeg,image/webp" hidden>
                 <div id="stLogoPreview"></div>
               </div>
             </label>
@@ -671,6 +730,13 @@
               <div class="color-row">
                 <input id="stColor" type="color" value="#008060">
                 <code id="stColorHex">#008060</code>
+                <div class="swatches" aria-label="Preset colors">
+                  <button type="button" class="swatch" style="background:#008060" title="Shopify Emerald" onclick="setBrandColor('#008060')"></button>
+                  <button type="button" class="swatch" style="background:#0b6b53" title="Shield Green" onclick="setBrandColor('#0b6b53')"></button>
+                  <button type="button" class="swatch" style="background:#0f172a" title="Midnight Slate" onclick="setBrandColor('#0f172a')"></button>
+                  <button type="button" class="swatch" style="background:#1d4ed8" title="Royal Blue" onclick="setBrandColor('#1d4ed8')"></button>
+                  <button type="button" class="swatch" style="background:#9f1239" title="Ruby Rose" onclick="setBrandColor('#9f1239')"></button>
+                </div>
               </div>
             </label>
           </div>
@@ -695,22 +761,25 @@
           <div class="preview-stage">
             <div class="slip">
               <div class="slip-top" id="pvTop">
-                <div class="slip-brand">
-                  <div class="slip-brand-logo" id="pvLogo">U</div>
-                  <strong id="pvStoreName" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Your Store</strong>
-                </div>
-                <span style="font-size:11.5px;opacity:.92;white-space:nowrap">Order #10912</span>
+                <strong id="pvStoreName">Your Store</strong>
+                <small>Unboxing Proof Shield</small>
               </div>
               <div class="slip-body">
+                <div class="slip-scan-title">Scan Before You Open</div>
                 <div class="slip-qr" id="pvQr"></div>
                 <p class="slip-msg" id="pvSlipText">Scan before you open. Record your unboxing to protect your refund.</p>
-                <div class="slip-foot">Protected by Unboxing Proof Shield · GDPR Consent Required</div>
+                <div class="slip-steps">1. Show sealed box &nbsp;|&nbsp; 2. Open on camera &nbsp;|&nbsp; 3. Show item</div>
+                <div class="slip-order">Order #10912</div>
+                <div class="slip-foot">No app download required · Max 60s</div>
               </div>
             </div>
           </div>
           <div class="mini-portal">
-            <strong id="pvIntroTitle">Customer Upload Page Header</strong>
-            <span id="pvPageText">Record your unboxing to protect your refund.</span>
+            <div class="mini-portal-logo" id="pvLogo">U</div>
+            <div style="min-width:0;flex:1">
+              <strong id="pvPortalStore" style="display:block;font-size:13px;color:var(--ink)">Your Store</strong>
+              <span id="pvPageText" style="display:block;font-size:12px;color:var(--mute)">Record your unboxing to protect your refund.</span>
+            </div>
           </div>
         </div>
       </div>
@@ -850,13 +919,20 @@
       $('dlg').showModal();
     }
 
+    function setBrandColor(hex) {
+      $('stColor').value = hex;
+      updateBrandingPreview();
+    }
+
     function updateBrandingPreview() {
       const name = $('stName').value.trim() || 'Your Store';
       const color = $('stColor').value || '#008060';
       const slip = $('stSlip').value.trim() || 'Scan before you open. Record your unboxing to protect your refund.';
       const page = $('stPage').value.trim() || 'Record your unboxing to protect your refund.';
       $('pvStoreName').textContent = name;
+      $('pvPortalStore').textContent = name;
       $('pvTop').style.background = color;
+      $('pvLogo').style.background = color;
       $('stColorHex').textContent = color;
       $('pvSlipText').textContent = slip;
       $('pvPageText').textContent = page;
