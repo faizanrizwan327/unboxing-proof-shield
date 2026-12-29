@@ -366,7 +366,7 @@
         </div>
       </div>
 
-      <p class="privacy">Encrypted upload • Auto-deleted after retention window • No app required</p>
+      <p class="privacy">Encrypted upload · Auto-deleted after retention window · No app required<br><a href="/privacy" style="color:inherit;text-decoration:underline">Privacy Policy</a> · <a href="/terms" style="color:inherit;text-decoration:underline">Terms</a></p>
     </div>
 
     <!-- Success View -->
@@ -420,17 +420,19 @@
           $('orderBadge').textContent = 'Not found';
           return;
         }
+        const dec = s => { const t = document.createElement('textarea'); t.innerHTML = String(s || ''); return t.value; };
+        const cleanStoreName = dec(data.store.name);
         document.documentElement.style.setProperty('--brand', data.store.brandColor || '#0b6b53');
-        $('storeName').textContent = data.store.name;
-        $('orderBadge').textContent = `Order #${data.order.orderNumber} • ${data.order.product}`;
-        $('pageText').textContent = data.store.pageText;
+        $('storeName').textContent = cleanStoreName;
+        $('orderBadge').textContent = `Order #${data.order.orderNumber} · ${dec(data.order.product)}`;
+        $('pageText').textContent = dec(data.store.pageText);
         maxDuration = data.limits.maxDurationSec;
         maxSizeBytes = data.limits.maxSizeBytes;
 
         if (data.store.logoUrl) {
-          $('storeLogo').innerHTML = `<img src="${data.store.logoUrl}" alt="${data.store.name}">`;
+          $('storeLogo').innerHTML = `<img src="${data.store.logoUrl}" alt="${cleanStoreName.replace(/"/g, '&quot;')}">`;
         } else {
-          $('storeLogo').textContent = (data.store.name || 'S')[0].toUpperCase();
+          $('storeLogo').textContent = (cleanStoreName || 'S')[0].toUpperCase();
         }
 
         if (data.order.alreadySubmitted) {

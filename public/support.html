@@ -3,60 +3,445 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Support &amp; Setup Guide — Unboxing Proof Shield</title>
-  <meta name="description" content="Setup guide and merchant support for Unboxing Proof Shield on Shopify and WooCommerce (WordPress).">
+  <title>Docs &amp; Support — Unboxing Proof Shield</title>
+  <meta name="description" content="Complete setup guide, troubleshooting FAQ, and live status for Unboxing Proof Shield on Shopify and WooCommerce (WordPress).">
   <meta name="theme-color" content="#0b6b53">
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
   <link rel="apple-touch-icon" href="/favicon.svg">
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
   <style>
-    body { margin:0; font:15px/1.7 Inter,system-ui,sans-serif; color:#1e293b; background:#f8fafc; }
-    .wrap { max-width:860px; margin:36px auto; padding:0 18px; }
-    .card { background:#fff; border:1px solid #e2e8f0; border-radius:16px; padding:26px 30px; margin-bottom:18px; box-shadow:0 4px 16px rgba(15,31,42,.04); }
-    h1 { margin:0 0 6px; font-size:28px; color:#0f1f2a; }
-    h2 { margin:0 0 10px; font-size:19px; color:#0b6b53; }
-    code { background:#f1f5f9; padding:2px 6px; border-radius:5px; font-size:13px; }
-    a { color:#0b6b53; font-weight:600; text-decoration:none; }
-    .btn { display:inline-block; background:#0b6b53; color:#fff; padding:10px 18px; border-radius:9px; font-weight:600; margin-top:8px; }
+    :root {
+      --brand: #0b6b53;
+      --brand-2: #10b981;
+      --ink: #0a1622;
+      --ink-2: #334155;
+      --mute: #64748b;
+      --line: #e2e8f0;
+      --soft: #f8fafc;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font: 15px/1.6 Inter, system-ui, -apple-system, sans-serif;
+      color: var(--ink);
+      background: #f8fafc;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; }
+
+    /* Shared Sticky Frosted Navbar */
+    .nav {
+      position: sticky; top: 0; z-index: 40;
+      background: rgba(255, 255, 255, 0.9);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--line);
+    }
+    .nav-in {
+      max-width: 1200px; margin: 0 auto;
+      padding: 13px 24px;
+      display: flex; justify-content: space-between; align-items: center; gap: 16px;
+    }
+    .logo {
+      display: inline-flex; align-items: center; gap: 10px;
+      font-weight: 800; font-size: 16.5px; letter-spacing: -0.02em;
+      text-decoration: none; white-space: nowrap;
+    }
+    .logo-mark {
+      width: 34px; height: 34px; border-radius: 10px;
+      background: linear-gradient(135deg, #0b6b53, #059669);
+      display: grid; place-items: center; color: #fff;
+      box-shadow: 0 6px 16px rgba(11, 107, 83, 0.25);
+    }
+    .nav-center { display: flex; align-items: center; gap: 26px; font-size: 14px; font-weight: 500; color: var(--ink-2); }
+    .nav-center a { text-decoration: none; transition: color .15s; white-space: nowrap; }
+    .nav-center a:hover, .nav-center a.active { color: var(--brand); font-weight: 600; }
+    .nav-cta { display: flex; align-items: center; gap: 10px; }
+
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 10px 18px; border-radius: 10px;
+      border: 1px solid #cbd5e1; background: #fff; color: var(--ink);
+      font: 600 13.5px/1 Inter, system-ui, sans-serif;
+      text-decoration: none; cursor: pointer; white-space: nowrap;
+      transition: all .16s ease;
+    }
+    .btn svg { width: 15px; height: 15px; flex: none; }
+    .btn:hover { background: #f1f5f9; border-color: #94a3b8; transform: translateY(-1px); }
+    .btn.primary {
+      background: linear-gradient(180deg, #0d7a5e, #0b6b53);
+      border-color: #0b6b53; color: #fff;
+      box-shadow: 0 8px 20px rgba(11, 107, 83, 0.24);
+    }
+    .btn.primary:hover { filter: brightness(1.06); }
+    .btn.ghost-dark {
+      background: rgba(255,255,255,.12); border-color: rgba(255,255,255,.28); color: #fff;
+    }
+    .btn.ghost-dark:hover { background: rgba(255,255,255,.2); border-color: rgba(255,255,255,.45); }
+
+    /* Hero Banner */
+    .hero {
+      background: linear-gradient(125deg, #091720 0%, #0b3b34 55%, #0b6b53 100%);
+      color: #fff;
+      padding: 58px 24px 62px;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-in { max-width: 1200px; margin: 0 auto; position: relative; z-index: 1; }
+    .kicker {
+      display: inline-flex; align-items: center; gap: 7px;
+      background: rgba(16,185,129,.18); border: 1px solid rgba(52,211,153,.38);
+      color: #a7f3d0; padding: 5px 13px; border-radius: 99px;
+      font-size: 12px; font-weight: 700; margin-bottom: 16px;
+    }
+    .hero h1 { font-size: clamp(30px, 4vw, 44px); font-weight: 900; letter-spacing: -0.03em; line-height: 1.1; margin: 0 0 12px; }
+    .hero p { color: #cde8de; font-size: 16.5px; max-width: 640px; margin: 0 0 24px; }
+    .jump-row { display: flex; gap: 10px; flex-wrap: wrap; }
+    .jump-pill {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 8px 14px; border-radius: 99px;
+      background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.2);
+      color: #fff; text-decoration: none; font-size: 13px; font-weight: 600;
+      transition: background .15s;
+    }
+    .jump-pill:hover { background: rgba(255,255,255,.2); }
+
+    /* Live Status Bar */
+    .status-strip {
+      background: #fff;
+      border-bottom: 1px solid var(--line);
+      padding: 14px 24px;
+    }
+    .status-in {
+      max-width: 1200px; margin: 0 auto;
+      display: flex; justify-content: space-between; align-items: center;
+      gap: 16px; flex-wrap: wrap; font-size: 13px;
+    }
+    .status-badges { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+    .st-pill {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 4px 11px; border-radius: 99px;
+      background: #ecfdf5; color: #065f46; border: 1px solid #a7f3d0;
+      font-size: 12px; font-weight: 600;
+    }
+    .st-pill i { width: 7px; height: 7px; border-radius: 50%; background: #10b981; }
+    .st-pill.warn { background: #fef3c7; color: #92400e; border-color: #fde68a; }
+    .st-pill.warn i { background: #f59e0b; }
+
+    /* Main Container */
+    .main { max-width: 1200px; margin: 0 auto; padding: 48px 24px 68px; }
+    .sec-title { margin: 0 0 8px; font-size: 26px; font-weight: 800; letter-spacing: -0.025em; }
+    .sec-sub { margin: 0 0 26px; font-size: 15px; color: var(--mute); }
+
+    /* 2-Column Setup Cards */
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; margin-bottom: 48px; }
+    .card {
+      background: #fff; border: 1px solid var(--line); border-radius: 18px;
+      padding: 28px 28px; display: flex; flex-direction: column;
+      box-shadow: 0 2px 8px rgba(10, 22, 34, 0.04);
+    }
+    .plat-pill {
+      align-self: flex-start;
+      padding: 5px 12px; border-radius: 99px;
+      font-size: 11.5px; font-weight: 700; margin-bottom: 12px;
+    }
+    .plat-pill.shopify { background: #e6f6ef; color: #00664d; }
+    .plat-pill.woo { background: #f3e8ff; color: #6b21a8; }
+    .card h2 { margin: 0 0 6px; font-size: 21px; font-weight: 800; letter-spacing: -0.02em; }
+    .card-lead { margin: 0 0 20px; font-size: 14px; color: var(--mute); }
+
+    .step-list { list-style: none; padding: 0; margin: 0 0 24px; flex: 1; display: flex; flex-direction: column; gap: 14px; }
+    .step-list li { display: flex; gap: 13px; align-items: flex-start; font-size: 14px; color: var(--ink-2); line-height: 1.55; }
+    .snum {
+      width: 26px; height: 26px; border-radius: 50%; flex: none;
+      background: #e6f6ef; color: var(--brand);
+      font-size: 12.5px; font-weight: 800;
+      display: grid; place-items: center; margin-top: 1px;
+    }
+    code {
+      background: #f1f5f9; padding: 2px 7px; border-radius: 6px;
+      font-size: 12.5px; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      color: #0f172a; white-space: nowrap;
+    }
+
+    /* Quick Resource Row */
+    .res-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-bottom: 48px; }
+    .res-card {
+      background: #fff; border: 1px solid var(--line); border-radius: 16px;
+      padding: 22px; text-decoration: none; display: block;
+      transition: transform .16s, box-shadow .16s, border-color .16s;
+    }
+    .res-card:hover { transform: translateY(-3px); box-shadow: 0 14px 30px rgba(10,22,34,.08); border-color: #b7e4d0; }
+    .res-ico {
+      width: 40px; height: 40px; border-radius: 11px;
+      background: #e6f6ef; color: var(--brand);
+      display: grid; place-items: center; margin-bottom: 12px;
+    }
+    .res-ico svg { width: 20px; height: 20px; }
+    .res-card h3 { margin: 0 0 5px; font-size: 16px; font-weight: 700; }
+    .res-card p { margin: 0; font-size: 13.5px; color: var(--mute); }
+
+    /* Troubleshooting FAQ */
+    .faq-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 48px; }
+    details {
+      background: #fff; border: 1px solid var(--line); border-radius: 14px;
+      padding: 18px 20px;
+      transition: border-color .15s, box-shadow .15s;
+    }
+    details[open] { border-color: #b7e4d0; box-shadow: 0 8px 22px rgba(10,22,34,.05); }
+    summary {
+      font-weight: 700; font-size: 14.5px; cursor: pointer;
+      list-style: none; display: flex; justify-content: space-between; align-items: center; gap: 12px;
+    }
+    summary::-webkit-details-marker { display: none; }
+    summary::after { content: "+"; font-size: 20px; font-weight: 500; color: var(--brand); flex: none; }
+    details[open] summary::after { content: "−"; }
+    details p { margin: 10px 0 0; font-size: 13.5px; color: var(--mute); line-height: 1.6; }
+
+    /* Contact Card */
+    .contact-banner {
+      background: linear-gradient(125deg, #091720 0%, #0b3b34 55%, #0b6b53 100%);
+      border-radius: 22px; padding: 40px 32px; color: #fff;
+      display: flex; justify-content: space-between; align-items: center;
+      gap: 24px; flex-wrap: wrap;
+      box-shadow: 0 20px 48px rgba(9,23,32,.16);
+    }
+    .contact-banner h2 { margin: 0 0 6px; font-size: 26px; font-weight: 800; letter-spacing: -.02em; }
+    .contact-banner p { margin: 0; color: #cde8de; font-size: 15px; max-width: 560px; }
+    .contact-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+
+    /* Shared Dark Multi-Column Footer */
+    footer { background: #0a1622; color: #94a3b8; padding: 56px 24px 32px; }
+    .foot-in {
+      max-width: 1200px; margin: 0 auto;
+      display: grid; grid-template-columns: 1.5fr 1fr 1fr 1fr; gap: 36px;
+      padding-bottom: 34px; border-bottom: 1px solid rgba(255,255,255,.08);
+    }
+    .foot-col h4 { color: #fff; font-size: 12.5px; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; margin: 0 0 14px; }
+    .foot-col a { display: block; color: #94a3b8; text-decoration: none; font-size: 13.5px; padding: 4px 0; transition: color .15s; }
+    .foot-col a:hover { color: #fff; }
+    .foot-bottom {
+      max-width: 1200px; margin: 22px auto 0;
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;
+      font-size: 12.5px; color: #64748b;
+    }
+
+    @media (max-width: 960px) {
+      .grid-2, .res-grid, .faq-grid { grid-template-columns: 1fr; }
+      .nav-center { display: none; }
+      .foot-in { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 560px) {
+      .foot-in { grid-template-columns: 1fr; }
+      .main { padding: 34px 16px 52px; }
+      .card { padding: 22px 18px; }
+      .contact-banner { padding: 28px 20px; }
+    }
   </style>
 </head>
 <body>
-  <div class="wrap">
-    <p><a href="/">← Back to Unboxing Proof Shield</a></p>
-    <div class="card">
-      <h1>Merchant Support &amp; Quick Setup</h1>
-      <p style="color:#64748b;margin:4px 0 0">Step-by-step installation guide for Shopify and WooCommerce (WordPress).</p>
+  <nav class="nav">
+    <div class="nav-in">
+      <a class="logo" href="/">
+        <span class="logo-mark">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 5-4 8-8 9-4-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg>
+        </span>
+        Unboxing Proof Shield
+      </a>
+      <div class="nav-center">
+        <a href="/#how">How It Works</a>
+        <a href="/#features">Features</a>
+        <a href="/#platforms">Platforms</a>
+        <a href="/#pricing">Pricing</a>
+        <a href="/support" class="active">Docs &amp; Support</a>
+      </div>
+      <div class="nav-cta">
+        <a class="btn" href="/downloads/unboxing-proof-shield-woocommerce.zip">WooCommerce Plugin</a>
+        <a class="btn primary" href="/shopify">Install Shopify App</a>
+      </div>
     </div>
+  </nav>
 
-    <div class="card">
-      <h2>Shopify App Setup</h2>
-      <ol>
-        <li>Install <strong>Unboxing Proof Shield</strong> from the Shopify App Store (or your Partner dev install link).</li>
-        <li>Open <strong>Apps → Unboxing Proof Shield</strong> inside Shopify Admin.</li>
-        <li>Configure your store logo, brand color, and QR slip message under <strong>Branding &amp; QR Slip</strong>.</li>
-        <li>Every order automatically receives a unique QR link synced to Shopify Order Metafields (<code>unboxing_proof.*</code>).</li>
-        <li>When a customer uploads a video on our hosted website, it plays automatically inside your Shopify Admin app!</li>
-      </ol>
+  <header class="hero">
+    <div class="hero-in">
+      <span class="kicker">Documentation &amp; Help Center</span>
+      <h1>Merchant Support &amp; Setup Guide</h1>
+      <p>Launch Unboxing Proof Shield in under 5 minutes on Shopify or WooCommerce — everything from QR slip printing to Cloudflare R2 video verification.</p>
+      <div class="jump-row">
+        <a class="jump-pill" href="#setup">Shopify Setup</a>
+        <a class="jump-pill" href="#setup">WooCommerce Setup</a>
+        <a class="jump-pill" href="#faq">Troubleshooting FAQ</a>
+        <a class="jump-pill" href="#contact">Contact Team</a>
+      </div>
     </div>
+  </header>
 
-    <div class="card">
-      <h2>WooCommerce (WordPress) Plugin Setup</h2>
-      <ol>
-        <li>Download <code>unboxing-proof-shield-woocommerce.zip</code> (v1.2.3).</li>
-        <li>In WordPress Admin, go to <strong>Plugins → Add New → Upload Plugin</strong>, upload the ZIP, and activate.</li>
-        <li>Go to <strong>Proof Shield</strong> in the WordPress sidebar and click <strong>Connect &amp; Sync Orders</strong> (or enter your Store API Key under <strong>Connection &amp; Branding</strong>).</li>
-        <li>All Orders, Videos, Bulk QR Slips (PDF), Export CSV, Alerts, and Branding stay right inside WordPress Admin. Fully compatible with WooCommerce HPOS out of the box.</li>
-      </ol>
-    </div>
-
-    <div class="card">
-      <h2>Need Help?</h2>
-      <p>Email our team anytime at <a href="mailto:support@unboxingproofshield.com">support@unboxingproofshield.com</a> (typical reply within 24 hours).</p>
-      <div style="display:flex;gap:10px;flex-wrap:wrap">
-        <a class="btn" href="/shopify">Install Shopify App</a>
-        <a class="btn" href="/downloads/unboxing-proof-shield-woocommerce.zip" style="background:#fff;color:#0b6b53;border:1px solid #0b6b53">Download WooCommerce Plugin (ZIP)</a>
+  <div class="status-strip">
+    <div class="status-in">
+      <strong style="color:var(--ink)">Live Platform Status</strong>
+      <div class="status-badges">
+        <span class="st-pill" id="stApi"><i></i>Checking API…</span>
+        <span class="st-pill" id="stDb"><i></i>Checking Database…</span>
+        <span class="st-pill" id="stR2"><i></i>Checking Video Cloud…</span>
       </div>
     </div>
   </div>
+
+  <main class="main">
+    <section id="setup">
+      <h2 class="sec-title">Quick Installation Guides</h2>
+      <p class="sec-sub">Pick your storefront platform and follow the step-by-step setup below.</p>
+      <div class="grid-2">
+        <div class="card">
+          <span class="plat-pill shopify">Shopify Embedded App</span>
+          <h2>Shopify App Setup</h2>
+          <p class="card-lead">Everything runs natively inside Shopify Admin with automatic metafield syncing.</p>
+          <ol class="step-list">
+            <li><span class="snum">1</span><span>Install <strong>Unboxing Proof Shield</strong> from the Shopify App Store (or your Partner install link).</span></li>
+            <li><span class="snum">2</span><span>Open <strong>Apps → Unboxing Proof Shield</strong> inside your Shopify Admin dashboard.</span></li>
+            <li><span class="snum">3</span><span>Configure your logo, accent color, and slip message under <strong>Branding &amp; QR Slip</strong> with the live preview.</span></li>
+            <li><span class="snum">4</span><span>Every new order receives a unique QR link synced to Shopify Order Metafields: <code>unboxing_proof.*</code>.</span></li>
+            <li><span class="snum">5</span><span>Customer videos upload securely to Cloudflare R2 and play automatically inside your Shopify Admin app.</span></li>
+          </ol>
+          <a class="btn primary" href="/shopify">Open Shopify App</a>
+        </div>
+
+        <div class="card">
+          <span class="plat-pill woo">WooCommerce Plugin · v1.2.3</span>
+          <h2>WordPress &amp; HPOS Setup</h2>
+          <p class="card-lead">Connect your store in one click — zero files or videos stored on your WordPress disk.</p>
+          <ol class="step-list">
+            <li><span class="snum">1</span><span>Download <code>unboxing-proof-shield-woocommerce.zip</code> (v1.2.3).</span></li>
+            <li><span class="snum">2</span><span>In WordPress Admin, open <strong>Plugins → Add New → Upload Plugin</strong>, upload the ZIP, and activate.</span></li>
+            <li><span class="snum">3</span><span>Open <strong>Proof Shield</strong> in the WordPress sidebar and click <strong>Connect &amp; Sync Orders</strong> (or paste your Store API Key in <strong>Connection &amp; Branding</strong>).</span></li>
+            <li><span class="snum">4</span><span>Your existing WooCommerce orders sync automatically with printable A6 QR slips and currency symbols.</span></li>
+            <li><span class="snum">5</span><span>Watch videos, print Bulk QR PDFs, export CSVs, manage alerts, and flag claims directly inside WordPress Admin.</span></li>
+          </ol>
+          <a class="btn" href="/downloads/unboxing-proof-shield-woocommerce.zip">Download WooCommerce Plugin (ZIP)</a>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="res-grid">
+        <a class="res-card" href="/privacy">
+          <div class="res-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></div>
+          <h3>Privacy &amp; GDPR Policy</h3>
+          <p>Consent capture, retention auto-delete windows, and mandatory Shopify GDPR webhooks.</p>
+        </a>
+        <a class="res-card" href="/terms">
+          <div class="res-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg></div>
+          <h3>Terms of Service</h3>
+          <p>Subscription plans, acceptable use, video limits (60s / 50 MB), and billing policies.</p>
+        </a>
+        <a class="res-card" href="/api/health" target="_blank" rel="noopener">
+          <div class="res-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg></div>
+          <h3>API Health Endpoint</h3>
+          <p>Inspect live JSON uptime status for the backend API, MongoDB Atlas, and Cloudflare R2.</p>
+        </a>
+      </div>
+    </section>
+
+    <section id="faq">
+      <h2 class="sec-title">Troubleshooting &amp; FAQ</h2>
+      <p class="sec-sub">Quick answers to the most common setup and day-to-day questions.</p>
+      <div class="faq-grid">
+        <details open>
+          <summary>Why aren't my existing WooCommerce orders showing?</summary>
+          <p>Make sure you are on plugin <strong>v1.2.3</strong> and click <strong>Sync WC Orders</strong> inside WordPress → Proof Shield. The plugin automatically fetches recent orders, creates unique QR links, and pulls video statuses back into WooCommerce.</p>
+        </details>
+        <details>
+          <summary>Why doesn't a Shopify order appear inside WordPress?</summary>
+          <p>Each connected store has its own isolated private Store API Key (multi-tenant security). Shopify orders stay strictly inside the Shopify App, and WooCommerce orders stay inside that WordPress site.</p>
+        </details>
+        <details>
+          <summary>Do videos take up space on my WordPress hosting?</summary>
+          <p>No — zero bytes. Customer videos upload directly to private <strong>Cloudflare R2</strong> object storage and stream via expiring signed URLs. They never touch your WordPress disk.</p>
+        </details>
+        <details>
+          <summary>How do customers record a video on weak mobile data?</summary>
+          <p>Our customer portal uses <strong>512 KB resumable chunked uploads</strong> with 3× automatic retry per chunk. No app install or customer login is required.</p>
+        </details>
+        <details>
+          <summary>What happens if a customer claims an empty box with no video?</summary>
+          <p>Open the order inside Shopify Admin or WordPress and click <strong>Flag</strong>. The order is marked <em>Claim flagged</em> with reason <em>“No unboxing proof submitted”</em> and triggers an instant alert log.</p>
+        </details>
+        <details>
+          <summary>How long are unboxing videos stored?</summary>
+          <p>Free plan stores videos for <strong>7 days</strong>, Pro for <strong>90 days</strong>, and Pro+ for <strong>365 days</strong>. Store owners can permanently delete any video anytime in one click (GDPR).</p>
+        </details>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="contact-banner">
+        <div>
+          <h2>Still Need Help?</h2>
+          <p>Our engineering &amp; merchant support team typically replies within 24 hours. Share your store domain and order number for the fastest help.</p>
+        </div>
+        <div class="contact-actions">
+          <a class="btn" style="background:#10b981;border-color:#10b981;color:#052e1f;font-weight:700" href="mailto:support@unboxingproofshield.com">Email Support</a>
+          <a class="btn ghost-dark" href="/privacy">Privacy Policy</a>
+          <a class="btn ghost-dark" href="/terms">Terms of Service</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="foot-in">
+      <div class="foot-col">
+        <a class="logo" href="/" style="color:#fff;margin-bottom:12px">
+          <span class="logo-mark">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 5-4 8-8 9-4-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg>
+          </span>
+          Unboxing Proof Shield
+        </a>
+        <p style="font-size:13.5px;line-height:1.6;margin:0;max-width:300px">QR-verified unboxing video proof for Shopify &amp; WooCommerce merchants. Stop fake empty-box, damaged-item, and chargeback claims.</p>
+      </div>
+      <div class="foot-col">
+        <h4>Product</h4>
+        <a href="/#how">How It Works</a>
+        <a href="/#features">Features</a>
+        <a href="/#pricing">Pricing</a>
+      </div>
+      <div class="foot-col">
+        <h4>Platforms</h4>
+        <a href="/shopify">Shopify Embedded App</a>
+        <a href="/downloads/unboxing-proof-shield-woocommerce.zip">WooCommerce Plugin (ZIP)</a>
+        <a href="/support">Setup Guide</a>
+      </div>
+      <div class="foot-col">
+        <h4>Legal &amp; Support</h4>
+        <a href="/privacy">Privacy Policy</a>
+        <a href="/terms">Terms of Service</a>
+        <a href="mailto:support@unboxingproofshield.com">support@unboxingproofshield.com</a>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 Unboxing Proof Shield. All rights reserved.</span>
+      <span>Private Cloud Storage · GDPR Ready · SHA-256 Verified</span>
+    </div>
+  </footer>
+
+  <script>
+    fetch('/api/health')
+      .then(r => r.json())
+      .then(h => {
+        const api = document.getElementById('stApi');
+        const db = document.getElementById('stDb');
+        const r2 = document.getElementById('stR2');
+        api.innerHTML = h.ok ? '<i></i>API Online · v' + h.version : '<i></i>API Degraded';
+        db.innerHTML = h.dbDriver === 'mongodb' ? '<i></i>MongoDB Atlas Connected' : '<i></i>Local DB Fallback';
+        db.className = 'st-pill' + (h.dbDriver === 'mongodb' ? '' : ' warn');
+        r2.innerHTML = h.r2Configured ? '<i></i>Cloudflare R2 Active' : '<i></i>Local Storage';
+        r2.className = 'st-pill' + (h.r2Configured ? '' : ' warn');
+      })
+      .catch(() => {
+        document.getElementById('stApi').innerHTML = '<i></i>API Unavailable';
+        document.getElementById('stApi').className = 'st-pill warn';
+      });
+  </script>
 </body>
 </html>
