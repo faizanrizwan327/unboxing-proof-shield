@@ -4,7 +4,7 @@ Tags: woocommerce, unboxing, video, qr-code, chargeback
 Requires at least: 6.0
 Tested up to: 6.7
 Requires PHP: 7.4
-Stable tag: 1.2.0
+Stable tag: 1.2.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -46,6 +46,10 @@ Yes. The plugin explicitly declares compatibility with `custom_order_tables`.
 No. Customers simply scan the QR code with their default phone camera and record in their browser.
 
 == Changelog ==
+= 1.2.1 =
+* Fixed oversized overlapping sync icon inside the empty-state "Sync WooCommerce Orders Now" button (`.ups-empty-state > .dashicons`).
+* Improved `Sync WC Orders` to verify against live remote orders in MongoDB Atlas before skipping, preventing stale local `_ups_remote_order_id` meta from blocking re-sync after DB switch.
+
 = 1.2.0 =
 * Fixed third-party admin notices (e.g., Click to Chat PRO banners) being injected inside the green hero header using WordPress `.wp-header-end` anchor.
 * Full-width modern admin dashboard UI — removed the 1140px max-width gap and added pill tabs, KPI cards, monthly usage progress bar, live A6 QR slip preview, and crisp inline SVG branding.

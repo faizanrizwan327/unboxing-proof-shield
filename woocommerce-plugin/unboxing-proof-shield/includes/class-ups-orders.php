@@ -92,12 +92,24 @@ class UPS_Shield_Orders {
 			)
 		);
 
+		// Fetch current remote orders first so we don't skip orders whose stale local meta points to a wiped/old backend DB.
+		$remote     = UPS_Shield_API::get_orders();
+		$status_map = array();
+		if ( ! is_wp_error( $remote ) && ! empty( $remote['orders'] ) && is_array( $remote['orders'] ) ) {
+			foreach ( $remote['orders'] as $ro ) {
+				if ( ! empty( $ro['orderNumber'] ) ) {
+					$status_map[ (string) $ro['orderNumber'] ] = $ro;
+				}
+			}
+		}
+
 		if ( is_array( $wc_orders ) ) {
 			foreach ( $wc_orders as $order ) {
 				if ( ! $order instanceof WC_Order ) {
 					continue;
 				}
-				if ( $order->get_meta( '_ups_remote_order_id' ) ) {
+				$num = (string) $order->get_order_number();
+				if ( isset( $status_map[ $num ] ) ) {
 					$summary['skipped']++;
 					continue;
 				}
@@ -114,39 +126,30 @@ class UPS_Shield_Orders {
 		}
 
 		// Pull latest statuses from backend back into local WooCommerce order meta.
-		$remote = UPS_Shield_API::get_orders();
-		if ( ! is_wp_error( $remote ) && ! empty( $remote['orders'] ) && is_array( $remote['orders'] ) ) {
-			$status_map = array();
-			foreach ( $remote['orders'] as $ro ) {
-				if ( ! empty( $ro['orderNumber'] ) ) {
-					$status_map[ (string) $ro['orderNumber'] ] = $ro;
+		if ( ! empty( $status_map ) && is_array( $wc_orders ) ) {
+			foreach ( $wc_orders as $order ) {
+				if ( ! $order instanceof WC_Order ) {
+					continue;
 				}
-			}
-			if ( is_array( $wc_orders ) ) {
-				foreach ( $wc_orders as $order ) {
-					if ( ! $order instanceof WC_Order ) {
-						continue;
+				$num = (string) $order->get_order_number();
+				if ( isset( $status_map[ $num ] ) ) {
+					$ro      = $status_map[ $num ];
+					$changed = false;
+					if ( ! empty( $ro['status'] ) && $order->get_meta( '_ups_status' ) !== $ro['status'] ) {
+						$order->update_meta_data( '_ups_status', sanitize_text_field( $ro['status'] ) );
+						$changed = true;
 					}
-					$num = (string) $order->get_order_number();
-					if ( isset( $status_map[ $num ] ) ) {
-						$ro      = $status_map[ $num ];
-						$changed = false;
-						if ( ! empty( $ro['status'] ) && $order->get_meta( '_ups_status' ) !== $ro['status'] ) {
-							$order->update_meta_data( '_ups_status', sanitize_text_field( $ro['status'] ) );
-							$changed = true;
-						}
-						if ( ! empty( $ro['id'] ) && $order->get_meta( '_ups_remote_order_id' ) !== $ro['id'] ) {
-							$order->update_meta_data( '_ups_remote_order_id', sanitize_text_field( $ro['id'] ) );
-							$changed = true;
-						}
-						if ( ! empty( $ro['uploadUrl'] ) && $order->get_meta( '_ups_upload_url' ) !== $ro['uploadUrl'] ) {
-							$order->update_meta_data( '_ups_upload_url', esc_url_raw( $ro['uploadUrl'] ) );
-							$changed = true;
-						}
-						if ( $changed ) {
-							$order->save();
-							$summary['updated']++;
-						}
+					if ( ! empty( $ro['id'] ) && $order->get_meta( '_ups_remote_order_id' ) !== $ro['id'] ) {
+						$order->update_meta_data( '_ups_remote_order_id', sanitize_text_field( $ro['id'] ) );
+						$changed = true;
+					}
+					if ( ! empty( $ro['uploadUrl'] ) && $order->get_meta( '_ups_upload_url' ) !== $ro['uploadUrl'] ) {
+						$order->update_meta_data( '_ups_upload_url', esc_url_raw( $ro['uploadUrl'] ) );
+						$changed = true;
+					}
+					if ( $changed ) {
+						$order->save();
+						$summary['updated']++;
 					}
 				}
 			}
