@@ -117,6 +117,7 @@ class UPS_Shield_API {
 				'customer_email'  => $order->get_billing_email(),
 				'product_summary' => implode( ', ', array_slice( $items, 0, 3 ) ),
 				'total'           => $order->get_total(),
+				'currency_symbol' => html_entity_decode( get_woocommerce_currency_symbol( $order->get_currency() ), ENT_QUOTES, 'UTF-8' ),
 			)
 		);
 	}

@@ -23,17 +23,22 @@
     body { margin:0; font:15px/1.6 Inter,system-ui,-apple-system,sans-serif; color:var(--ink); background:#fff; -webkit-font-smoothing:antialiased; }
     a { color: inherit; }
     .nav { position:sticky; top:0; z-index:20; background:rgba(255,255,255,.92); backdrop-filter:blur(10px); border-bottom:1px solid var(--line); }
-    .nav-in { max-width:1140px; margin:auto; padding:14px 20px; display:flex; justify-content:space-between; align-items:center; gap:14px; flex-wrap:wrap; }
-    .logo { display:flex; align-items:center; gap:10px; font-weight:800; font-size:17px; text-decoration:none; }
-    .logo i { width:34px; height:34px; border-radius:10px; background:var(--brand); color:#fff; display:grid; place-items:center; }
-    .nav-links { display:flex; align-items:center; gap:18px; font-size:14px; font-weight:500; color:var(--mute); flex-wrap:wrap; }
-    .nav-links a { text-decoration:none; }
+    .nav-in { max-width:1200px; margin:auto; padding:14px 24px; display:flex; justify-content:space-between; align-items:center; gap:14px; flex-wrap:wrap; }
+    .logo { display:flex; align-items:center; gap:10px; font-weight:800; font-size:17px; text-decoration:none; white-space:nowrap; }
+    .logo i { width:34px; height:34px; border-radius:10px; background:var(--brand); color:#fff; display:grid; place-items:center; box-shadow:0 4px 12px rgba(11,107,83,.22); }
+    .nav-links { display:flex; align-items:center; gap:20px; font-size:14px; font-weight:500; color:var(--mute); flex-wrap:wrap; }
+    .nav-links a { text-decoration:none; white-space:nowrap; transition:color .15s; }
     .nav-links a:hover { color:var(--ink); }
-    .btn { display:inline-flex; align-items:center; justify-content:center; gap:7px; padding:10px 18px; border-radius:10px; border:1px solid #cbd5e1; background:#fff; color:var(--ink); font-weight:600; font-size:14px; text-decoration:none; cursor:pointer; transition:transform .12s, box-shadow .2s, background .2s; }
-    .btn:hover { background:#f1f5f9; }
+    .btn { display:inline-flex; align-items:center; justify-content:center; gap:7px; padding:10px 18px; border-radius:10px; border:1px solid #cbd5e1; background:#fff; color:var(--ink); font-weight:600; font-size:14px; text-decoration:none; cursor:pointer; white-space:nowrap; transition:transform .12s, box-shadow .2s, background .2s, border-color .2s; }
+    .btn:hover { background:#f8fafc; border-color:#94a3b8; }
     .btn:active { transform:scale(.97); }
     .btn.primary { background:var(--brand); border-color:var(--brand); color:#fff; box-shadow:0 8px 22px rgba(11,107,83,.24); }
-    .btn.primary:hover { filter:brightness(1.08); }
+    .btn.primary:hover { filter:brightness(1.06); }
+
+    .metrics-strip { background:#0c1b24; color:#fff; padding:22px 20px; }
+    .metrics-in { max-width:1140px; margin:auto; display:grid; grid-template-columns:repeat(auto-fit, minmax(180px, 1fr)); gap:18px; text-align:center; }
+    .metrics-in strong { display:block; font-size:26px; font-weight:800; letter-spacing:-.02em; color:#34d399; }
+    .metrics-in span { font-size:12.5px; color:#cbd5e1; font-weight:500; }
 
     .hero { background:radial-gradient(circle at top right, #d1fae5 0%, #f8fafc 48%, #ffffff 100%); padding:72px 20px 64px; border-bottom:1px solid var(--line); }
     .hero-in { max-width:1140px; margin:auto; display:grid; grid-template-columns:1.15fr .85fr; gap:44px; align-items:center; }
@@ -112,7 +117,7 @@
         <p class="lead">Generate a unique QR slip for every order. Customers scan it with their phone camera and record a guided 60-second unboxing video — stored securely in the cloud and synced directly inside your store admin.</p>
         <div class="cta-row">
           <a class="btn primary" href="/shopify">Install Shopify App</a>
-          <a class="btn" href="/downloads/unboxing-proof-shield-woocommerce.zip">Download WooCommerce Plugin (.zip)</a>
+          <a class="btn" href="/downloads/unboxing-proof-shield-woocommerce.zip">Download WooCommerce Plugin (ZIP)</a>
         </div>
         <div class="platforms">
           <span><svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>No app download for customers</span>
@@ -131,6 +136,15 @@
       </div>
     </div>
   </header>
+
+  <div class="metrics-strip">
+    <div class="metrics-in">
+      <div><strong>60 sec</strong><span>Guided mobile video capture</span></div>
+      <div><strong>512 KB</strong><span>Resumable weak-signal chunks</span></div>
+      <div><strong>SHA-256</strong><span>Tamper-proof integrity hashing</span></div>
+      <div><strong>0 MB</strong><span>Stored on your store disk</span></div>
+    </div>
+  </div>
 
   <section class="section" id="how">
     <h2>How Unboxing Proof Shield Works</h2>
@@ -193,6 +207,17 @@
           <li>Dedicated dispute audit log</li>
         </ul>
         <a class="btn" href="/shopify">Choose Pro+</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:0">
+    <div style="background:linear-gradient(125deg,#091720 0%,#0b6b53 100%);border-radius:20px;padding:42px 28px;text-align:center;color:#fff;box-shadow:0 18px 40px rgba(9,23,32,.14)">
+      <h2 style="color:#fff;margin:0 0 10px">Ready to Stop Fake Refund Claims?</h2>
+      <p style="color:#cde8de;max-width:560px;margin:0 auto 24px;font-size:15.5px">Launch in under 5 minutes on Shopify or WooCommerce — start free with 5 videos every month and zero credit card required.</p>
+      <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap">
+        <a class="btn" href="/shopify" style="background:#10b981;border-color:#10b981;color:#052e1f;font-weight:700">Install Shopify App</a>
+        <a class="btn" href="/downloads/unboxing-proof-shield-woocommerce.zip" style="background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.32);color:#fff">Download WooCommerce Plugin</a>
       </div>
     </div>
   </section>

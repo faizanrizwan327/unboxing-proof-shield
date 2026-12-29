@@ -1209,6 +1209,12 @@ app.post('/api/webhooks/woocommerce/order-created', (req, res) => {
   if (!orderNumber) return res.status(400).json({ error: 'order_number is required.' });
 
   const d = getDb();
+  const rawTotal = payload.total;
+  const currency = payload.currency_symbol || '$';
+  const formattedTotal = rawTotal !== undefined && rawTotal !== null && String(rawTotal).trim() !== ''
+    ? (/^[^\d]/.test(String(rawTotal).trim()) ? String(rawTotal).trim() : `${currency}${rawTotal}`)
+    : `${currency}0.00`;
+
   let order = d.orders.find(o => o.storeId === store.id && o.orderNumber === orderNumber);
   if (!order) {
     order = {
@@ -1219,7 +1225,7 @@ app.post('/api/webhooks/woocommerce/order-created', (req, res) => {
       customerName: payload.customer_name || 'WooCommerce Customer',
       customerEmail: payload.customer_email || '',
       product: payload.product_summary || 'Order Item',
-      total: payload.total ? `$${payload.total}` : '$0.00',
+      total: formattedTotal,
       orderDate: new Date().toISOString().slice(0, 10),
       status: 'No video',
       processingStatus: 'pending',

@@ -12,19 +12,19 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg: #f1f2f4;
+      --bg: #f1f4f6;
       --surface: #ffffff;
-      --ink: #202223;
-      --mute: #6d7175;
-      --line: #e1e3e5;
+      --ink: #0f172a;
+      --mute: #64748b;
+      --line: #e2e8f0;
       --brand: #008060;
-      --brand-dark: #006e52;
-      --brand-soft: #e3f5ec;
-      --warn-bg: #fff5d6;
-      --warn-ink: #7a5200;
-      --err-bg: #feeae7;
-      --err-ink: #9f1d0d;
-      --radius: 12px;
+      --brand-dark: #00664d;
+      --brand-soft: #e6f6ef;
+      --warn-bg: #fef3c7;
+      --warn-ink: #92400e;
+      --err-bg: #fee2e2;
+      --err-ink: #b91c1c;
+      --radius: 14px;
     }
     * { box-sizing: border-box; }
     [hidden] { display: none !important; }
@@ -36,10 +36,10 @@
       -webkit-font-smoothing: antialiased;
     }
     .topbar {
-      background: #1a1a1a;
+      background: #0f172a;
       color: #fff;
-      min-height: 54px;
-      padding: 8px 20px;
+      min-height: 58px;
+      padding: 10px 22px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -47,14 +47,16 @@
       flex-wrap: wrap;
       position: sticky;
       top: 0;
-      z-index: 20;
+      z-index: 30;
+      border-bottom: 1px solid rgba(255,255,255,.08);
     }
-    .brand { display: flex; align-items: center; gap: 10px; font-weight: 600; font-size: 14px; }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 14.5px; letter-spacing: -.01em; }
     .brand-icon {
-      width: 30px; height: 30px;
-      border-radius: 8px;
-      background: var(--brand);
+      width: 32px; height: 32px;
+      border-radius: 9px;
+      background: linear-gradient(135deg, #059669, #008060);
       display: grid; place-items: center;
+      box-shadow: 0 4px 12px rgba(16,185,129,.28);
     }
     .sync-pill {
       display: inline-flex;
@@ -62,37 +64,52 @@
       gap: 6px;
       font-size: 11.5px;
       font-weight: 600;
-      color: #8ee5c0;
-      background: rgba(0, 128, 96, .28);
-      border: 1px solid rgba(60, 207, 159, .45);
-      padding: 3px 10px;
+      color: #a7f3d0;
+      background: rgba(16, 185, 129, .16);
+      border: 1px solid rgba(52, 211, 153, .38);
+      padding: 4px 11px;
       border-radius: 99px;
+      white-space: nowrap;
     }
     .dot {
       width: 7px; height: 7px;
       border-radius: 50%;
-      background: #3ccf9f;
-      animation: pulse 1.6s infinite;
+      background: #34d399;
+      animation: pulse 1.8s infinite;
     }
-    .wrap { width: 100%; max-width: none; margin: 0; padding: 14px 20px 88px; }
-
-    /* Hero Architecture Flow Strip */
-    .flow-card {
-      background: linear-gradient(135deg, #0d211b, #0b5d47);
+    .top-actions { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+    .top-actions .btn {
+      background: rgba(255,255,255,.1);
+      border-color: rgba(255,255,255,.22);
       color: #fff;
-      border-radius: 12px;
-      padding: 14px 20px;
-      margin-bottom: 14px;
+    }
+    .top-actions .btn:hover { background: rgba(255,255,255,.18); }
+    .top-actions .btn.primary {
+      background: #10b981;
+      border-color: #10b981;
+      color: #052e1f;
+    }
+    .top-actions .btn.primary:hover { background: #34d399; border-color: #34d399; }
+
+    .wrap { width: 100%; max-width: none; margin: 0; padding: 18px 22px 72px; }
+
+    /* Hero Banner */
+    .flow-card {
+      background: linear-gradient(125deg, #091720 0%, #0b3b34 55%, #0b6b53 100%);
+      color: #fff;
+      border-radius: 16px;
+      padding: 20px 24px;
+      margin-bottom: 16px;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 14px;
+      gap: 16px;
       flex-wrap: wrap;
-      box-shadow: 0 8px 20px rgba(11, 93, 71, .14);
+      box-shadow: 0 12px 28px rgba(9, 23, 32, .16);
       animation: rise .35s ease both;
     }
-    .flow-card h1 { margin: 0 0 2px; font-size: 18px; letter-spacing: -.01em; }
-    .flow-card p { margin: 0; color: #c7ebdd; font-size: 12.5px; }
+    .flow-card h1 { margin: 0 0 4px; font-size: 20px; font-weight: 700; letter-spacing: -.015em; }
+    .flow-card p { margin: 0; color: #cde8de; font-size: 13px; max-width: 620px; }
     .flow-steps {
       display: flex;
       align-items: center;
@@ -102,147 +119,386 @@
       font-weight: 600;
     }
     .fstep {
-      background: rgba(255,255,255,.14);
+      background: rgba(255,255,255,.12);
       border: 1px solid rgba(255,255,255,.22);
-      padding: 5px 10px;
-      border-radius: 8px;
+      padding: 6px 11px;
+      border-radius: 9px;
       backdrop-filter: blur(4px);
+      white-space: nowrap;
     }
     .farrow { color: #6ee7b7; font-weight: 700; }
 
-    /* Tabs */
-    .tabs { display: flex; gap: 6px; margin-bottom: 12px; flex-wrap: wrap; }
+    /* Modern Segmented Pill Tabs */
+    .tabs {
+      display: inline-flex;
+      gap: 5px;
+      background: #e2e8f0;
+      padding: 5px;
+      border-radius: 12px;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+    }
     .tab {
       font: inherit; font-weight: 600; font-size: 13px;
-      padding: 7px 14px;
-      border-radius: 9px;
-      border: 1px solid var(--line);
-      background: var(--surface);
-      color: var(--mute);
+      padding: 8px 14px;
+      border-radius: 8px;
+      border: 0;
+      background: transparent;
+      color: #334155;
       cursor: pointer;
-      transition: all .18s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      transition: all .16s ease;
+      white-space: nowrap;
     }
-    .tab:hover { color: var(--ink); background: #fafbfb; }
-    .tab.on { background: var(--brand); border-color: var(--brand); color: #fff; box-shadow: 0 4px 12px rgba(0,128,96,.2); }
+    .tab svg { width: 15px; height: 15px; stroke: #64748b; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    .tab:hover { color: var(--ink); background: rgba(255,255,255,.65); }
+    .tab.on { background: #fff; color: var(--brand); box-shadow: 0 2px 6px rgba(15,23,42,.1); }
+    .tab.on svg { stroke: var(--brand); }
+    .tab-badge {
+      background: #dc2626;
+      color: #fff;
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 1px 6px;
+      border-radius: 99px;
+    }
+    .tab-badge.neutral { background: #cbd5e1; color: #1e293b; }
+    .tab.on .tab-badge.neutral { background: var(--brand-soft); color: var(--brand); }
 
-    .panel { display: none; animation: rise .3s ease both; }
+    .panel { display: none; animation: rise .26s ease both; }
     .panel.on { display: block; }
 
-    /* Stats */
-    .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; margin-bottom: 14px; }
+    /* Grids */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: minmax(0, 1.12fr) minmax(320px, 0.88fr);
+      gap: 16px;
+      align-items: stretch;
+    }
+    .grid-2-eq {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
+      gap: 16px;
+      align-items: stretch;
+    }
+
+    /* KPI Stats */
+    .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px; margin-bottom: 16px; }
     .stat {
       background: var(--surface);
       border: 1px solid var(--line);
       border-radius: var(--radius);
-      padding: 13px 16px;
-      box-shadow: 0 1px 2px rgba(0,0,0,.04);
-      transition: transform .18s, box-shadow .18s;
+      padding: 16px 18px;
+      box-shadow: 0 1px 3px rgba(15,23,42,.04);
+      transition: transform .16s ease, box-shadow .16s ease;
     }
-    .stat:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(0,0,0,.07); }
-    .stat small { color: var(--mute); font-size: 12px; font-weight: 500; }
-    .stat strong { display: block; font-size: 25px; margin-top: 2px; font-variant-numeric: tabular-nums; letter-spacing: -.02em; }
-    .stat span { font-size: 11.5px; color: var(--mute); }
+    .stat:hover { transform: translateY(-2px); box-shadow: 0 10px 24px rgba(15,23,42,.07); }
+    .stat-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .stat small { color: var(--mute); font-size: 12px; font-weight: 600; }
+    .stat-ico {
+      width: 30px; height: 30px; border-radius: 8px;
+      display: grid; place-items: center;
+      flex-shrink: 0;
+    }
+    .stat-ico svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    .stat-ico.green { background: #e6f6ef; color: #008060; }
+    .stat-ico.amber { background: #fef3c7; color: #b45309; }
+    .stat-ico.red { background: #fee2e2; color: #b91c1c; }
+    .stat-ico.teal { background: #ccfbf1; color: #0f766e; }
+    .stat strong { display: block; font-size: 27px; font-weight: 800; margin: 6px 0 2px; font-variant-numeric: tabular-nums; letter-spacing: -.025em; }
+    .stat span { font-size: 12px; color: var(--mute); }
+    .progress { margin-top: 8px; height: 6px; background: #e2e8f0; border-radius: 99px; overflow: hidden; }
+    .progress-bar { height: 100%; background: linear-gradient(90deg, #008060, #10b981); border-radius: 99px; transition: width .3s ease; }
 
+    /* Cards */
     .card {
       background: var(--surface);
       border: 1px solid var(--line);
       border-radius: var(--radius);
-      padding: 16px 18px;
-      margin-bottom: 14px;
-      box-shadow: 0 1px 2px rgba(0,0,0,.04);
+      padding: 20px 22px;
+      margin-bottom: 16px;
+      box-shadow: 0 1px 3px rgba(15,23,42,.04);
     }
+    .grid-2 .card, .grid-2-eq .card { margin-bottom: 0; }
     .card.flush { padding: 0; overflow: hidden; }
+    .eyebrow {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: .06em;
+      color: var(--brand);
+      margin-bottom: 5px;
+    }
+    .card h2 { margin: 0 0 6px; font-size: 17px; font-weight: 700; letter-spacing: -.01em; }
+    .card-sub { margin: 0 0 16px; font-size: 12.5px; color: var(--mute); }
+
+    /* Toolbar & Inputs */
     .toolbar {
-      padding: 13px 16px;
+      padding: 14px 16px;
       border-bottom: 1px solid var(--line);
       display: flex;
       gap: 10px;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
+      background: #fcfdfe;
     }
-    .toolbar input, .toolbar select {
+    .filter-row { display: flex; gap: 8px; flex-wrap: wrap; flex: 1 1 320px; align-items: center; }
+    .action-row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+    .toolbar input, .toolbar select, .input {
       font: inherit;
-      padding: 8px 11px;
-      border: 1px solid #c9cccf;
-      border-radius: 8px;
+      font-size: 13px;
+      padding: 8px 12px;
+      min-height: 38px;
+      border: 1px solid #cbd5e1;
+      border-radius: 9px;
       background: #fff;
       color: var(--ink);
+      transition: border-color .15s, box-shadow .15s;
     }
-    .toolbar input { flex: 1; min-width: 200px; }
+    .toolbar input:focus, .toolbar select:focus, .input:focus, label input:focus, label textarea:focus {
+      outline: none;
+      border-color: var(--brand);
+      box-shadow: 0 0 0 3px rgba(0,128,96,.12);
+    }
+    .toolbar input { flex: 1; min-width: 220px; max-width: 420px; }
 
+    /* Table */
     .scroll { overflow-x: auto; }
-    table { width: 100%; border-collapse: collapse; font-size: 13px; white-space: nowrap; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
     th {
       text-align: left;
-      font-size: 11.5px; font-weight: 600;
+      font-size: 11px; font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: .04em;
       color: var(--mute);
-      background: #f6f6f7;
-      padding: 10px 14px;
+      background: #f8fafc;
+      padding: 11px 16px;
       border-bottom: 1px solid var(--line);
+      white-space: nowrap;
     }
-    td { padding: 12px 14px; border-bottom: 1px solid var(--line); vertical-align: middle; }
+    td { padding: 13px 16px; border-bottom: 1px solid #f1f5f9; vertical-align: middle; }
     tbody tr:last-child td { border-bottom: 0; }
-    tbody tr:hover { background: #fafbfb; }
-    td small { display: block; color: var(--mute); font-size: 11.5px; }
+    tbody tr:hover { background: #f8fbfa; }
+    td small { display: block; color: var(--mute); font-size: 11.5px; margin-top: 2px; }
+    .row-actions { display: flex; gap: 6px; flex-wrap: wrap; justify-content: flex-end; }
 
+    /* Buttons */
     .btn {
       font: inherit; font-weight: 600; font-size: 12.5px;
-      padding: 7px 12px;
-      border-radius: 8px;
-      border: 1px solid #c9cccf;
+      padding: 8px 13px;
+      min-height: 36px;
+      border-radius: 9px;
+      border: 1px solid #cbd5e1;
       background: #fff;
-      color: var(--ink);
+      color: #1e293b;
       cursor: pointer;
       text-decoration: none;
-      display: inline-flex; align-items: center; gap: 5px;
-      transition: background .15s, transform .1s, filter .15s;
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      white-space: nowrap;
+      transition: all .14s ease;
     }
-    .btn:hover { background: #f6f6f7; }
-    .btn:active { transform: scale(.96); }
-    .btn.primary { background: var(--brand); border-color: var(--brand); color: #fff; }
-    .btn.primary:hover { background: var(--brand-dark); }
-    .btn.danger { background: #fef2f2; border-color: #fecaca; color: #b91c1c; }
-    .btn.sm { padding: 5px 10px; font-size: 12px; }
+    .btn svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    .btn:hover { background: #f8fafc; border-color: #94a3b8; color: var(--ink); }
+    .btn:active:not(:disabled) { transform: scale(.97); }
+    .btn:disabled { opacity: .5; cursor: not-allowed; }
+    .btn.primary { background: var(--brand); border-color: var(--brand); color: #fff; box-shadow: 0 3px 10px rgba(0,128,96,.2); }
+    .btn.primary:hover { background: var(--brand-dark); border-color: var(--brand-dark); }
+    .btn.danger { background: #fff; border-color: #fecaca; color: #b91c1c; }
+    .btn.danger:hover { background: #fef2f2; border-color: #f87171; }
+    .btn.sm { min-height: 30px; padding: 5px 10px; font-size: 12px; border-radius: 7px; }
 
+    /* Badges */
     .tag {
       display: inline-flex; align-items: center; gap: 6px;
-      padding: 3px 10px; border-radius: 99px;
+      padding: 4px 10px; border-radius: 99px;
       font-size: 11.5px; font-weight: 600;
+      white-space: nowrap;
     }
     .tag:before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
-    .tag.v { background: var(--brand-soft); color: #005c43; }
+    .tag.v { background: var(--brand-soft); color: #065f46; }
     .tag.n { background: var(--warn-bg); color: var(--warn-ink); }
     .tag.f { background: var(--err-bg); color: var(--err-ink); }
+    .tag.info { background: #eff6ff; color: #1d4ed8; }
 
-    code { background: #f4f5f7; padding: 2px 6px; border-radius: 5px; font-size: 11.5px; }
-    .plans { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; }
-    .plans .card { display: flex; flex-direction: column; margin: 0; }
-    .plans .card.hot { border: 2px solid var(--brand); }
-    .plans strong { font-size: 32px; letter-spacing: -.03em; margin: 4px 0 8px; display: block; }
-    .plans strong em { font: 500 12.5px Inter, sans-serif; color: var(--mute); }
-    .plans ul { list-style: none; padding: 0; margin: 0 0 14px; flex: 1; font-size: 12.5px; }
-    .plans li { padding: 4px 0; }
-    .plans li:before { content: "✓"; color: var(--brand); font-weight: 700; margin-right: 8px; }
+    code {
+      background: #f1f5f9;
+      padding: 3px 7px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      color: #0f172a;
+    }
 
-    label { display: block; font-weight: 600; font-size: 12.5px; margin-bottom: 12px; }
-    label input:not([type=color]), label textarea { display: block; width: 100%; margin-top: 5px; padding: 8px 11px; border: 1px solid #c9cccf; border-radius: 8px; font: inherit; font-weight: 400; }
+    /* Forms */
+    .form-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    label { display: block; font-weight: 600; font-size: 12.5px; color: #334155; margin-bottom: 14px; }
+    label input:not([type=color]):not([type=file]), label textarea {
+      display: block; width: 100%; margin-top: 6px;
+      padding: 9px 12px;
+      border: 1px solid #cbd5e1;
+      border-radius: 9px;
+      font: inherit; font-weight: 400; color: var(--ink);
+      background: #fff;
+    }
+    .file-drop {
+      margin-top: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      border: 1.5px dashed #cbd5e1;
+      border-radius: 10px;
+      padding: 10px 12px;
+      background: #f8fafc;
+    }
+    .color-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-top: 6px;
+      padding: 6px 10px;
+      border: 1px solid #cbd5e1;
+      border-radius: 9px;
+      background: #fff;
+    }
+    .color-row input[type=color] {
+      width: 40px; height: 28px;
+      border: 0; padding: 0; background: none; cursor: pointer;
+    }
 
-    .hash { font-family: ui-monospace, monospace; font-size: 11px; background: #f4f5f7; padding: 6px 9px; border-radius: 7px; word-break: break-all; margin-top: 8px; display: block; }
+    /* Live QR Slip Preview */
+    .preview-stage {
+      background: radial-gradient(circle at top, #ecfdf5 0%, #f8fafc 65%);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 24px 16px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      margin-bottom: 16px;
+    }
+    .slip {
+      width: 100%;
+      max-width: 310px;
+      border-radius: 14px;
+      overflow: hidden;
+      background: #fff;
+      border: 1px dashed #cbd5e1;
+      box-shadow: 0 14px 36px rgba(15,23,42,.1);
+      text-align: center;
+    }
+    .slip-top {
+      background: var(--brand);
+      color: #fff;
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 13px;
+    }
+    .slip-brand { display: flex; align-items: center; gap: 8px; min-width: 0; }
+    .slip-brand-logo {
+      width: 26px; height: 26px; border-radius: 7px;
+      background: rgba(255,255,255,.22);
+      display: grid; place-items: center;
+      font-weight: 800; font-size: 12px;
+      overflow: hidden; flex-shrink: 0;
+    }
+    .slip-brand-logo img { width: 100%; height: 100%; object-fit: cover; }
+    .slip-body { padding: 18px 16px 14px; }
+    .slip-qr {
+      width: 124px; height: 124px;
+      margin: 0 auto 12px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 8px;
+      display: grid; place-items: center;
+      background: #fff;
+    }
+    .slip-msg { font-size: 12.5px; color: #334155; margin: 0 0 10px; line-height: 1.45; }
+    .slip-foot { font-size: 10.5px; color: var(--mute); border-top: 1px solid #f1f5f9; padding-top: 8px; }
+    .mini-portal {
+      border: 1px solid var(--line);
+      border-radius: 11px;
+      padding: 12px 14px;
+      background: #f8fafc;
+      font-size: 12px;
+    }
+    .mini-portal strong { display: block; color: var(--ink); margin-bottom: 3px; }
+    .mini-portal span { color: var(--mute); }
+
+    /* Connection Info Rows */
+    .kv-list { display: flex; flex-direction: column; gap: 10px; margin: 14px 0; }
+    .kv-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      padding: 10px 12px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: #f8fafc;
+    }
+    .kv-row small { display: block; font-size: 11px; font-weight: 700; color: var(--mute); text-transform: uppercase; letter-spacing: .04em; margin-bottom: 2px; }
+    .health-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(145px, 1fr)); gap: 10px; margin-top: 14px; }
+    .health-pill {
+      padding: 10px 12px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: #fff;
+    }
+    .health-pill small { display: block; font-size: 11px; color: var(--mute); font-weight: 600; margin-bottom: 4px; }
+    .meta-table { width: 100%; border-collapse: collapse; margin-top: 8px; }
+    .meta-table td { padding: 11px 10px; border-bottom: 1px solid #f1f5f9; font-size: 12.5px; }
+    .meta-table tr:last-child td { border-bottom: 0; }
+    .gdpr-row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
+
+    /* Plans */
+    .plans { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 16px; }
+    .plans .card { display: flex; flex-direction: column; margin: 0; position: relative; }
+    .plans .card.hot { border: 2px solid var(--brand); box-shadow: 0 12px 28px rgba(0,128,96,.12); }
+    .plans .card.hot::after {
+      content: "MOST POPULAR";
+      position: absolute; top: -11px; right: 18px;
+      background: var(--brand); color: #fff;
+      font-size: 10.5px; font-weight: 700;
+      padding: 3px 10px; border-radius: 99px;
+      letter-spacing: .04em;
+    }
+    .plans strong { font-size: 36px; font-weight: 800; letter-spacing: -.03em; margin: 6px 0 10px; display: block; }
+    .plans strong em { font: 500 13px Inter, sans-serif; color: var(--mute); }
+    .plans ul { list-style: none; padding: 0; margin: 0 0 18px; flex: 1; font-size: 13px; }
+    .plans li { padding: 5px 0; }
+    .plans li:before { content: "✓"; color: var(--brand); font-weight: 800; margin-right: 9px; }
+
+    /* Empty state */
+    .empty { padding: 36px 20px; text-align: center; color: var(--mute); }
+    .empty svg { width: 38px; height: 38px; stroke: #94a3b8; fill: none; stroke-width: 1.7; margin-bottom: 8px; }
+    .empty h3 { margin: 4px 0 6px; font-size: 15.5px; color: var(--ink); }
+    .empty p { margin: 0; font-size: 13px; }
+
+    .hash { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 11px; background: #f1f5f9; padding: 7px 10px; border-radius: 7px; word-break: break-all; margin-top: 8px; display: block; }
     dialog {
-      border: 0; border-radius: 16px; padding: 22px;
-      width: min(520px, 94vw);
+      border: 0; border-radius: 16px; padding: 24px;
+      width: min(540px, 94vw);
       box-shadow: 0 28px 70px rgba(0,0,0,.35);
     }
     dialog::backdrop { background: rgba(15, 23, 42, .58); backdrop-filter: blur(3px); }
-    dialog[open] { animation: pop .2s ease; }
-    .dlg-foot { display: flex; justify-content: flex-end; gap: 8px; margin-top: 16px; flex-wrap: wrap; }
-    #qrBox img, #qrBox canvas { margin: 10px auto; display: block; }
+    dialog[open] { animation: pop .18s ease; }
+    .dlg-foot { display: flex; justify-content: flex-end; gap: 8px; margin-top: 18px; flex-wrap: wrap; }
+    #qrBox img, #qrBox canvas { margin: 12px auto; display: block; }
     #toast {
-      position: fixed; right: 18px; bottom: 18px;
-      background: #1a1a1a; color: #fff;
-      padding: 11px 16px; border-radius: 9px;
+      position: fixed; right: 20px; bottom: 20px;
+      background: #0f172a; color: #fff;
+      padding: 11px 16px; border-radius: 10px;
       font-size: 13px; font-weight: 500;
+      box-shadow: 0 12px 28px rgba(15,23,42,.25);
       opacity: 0; transform: translateY(10px);
       transition: .22s ease; pointer-events: none; z-index: 99;
     }
@@ -250,76 +506,121 @@
 
     @keyframes rise { from { opacity: 0; transform: translateY(8px); } }
     @keyframes pulse { 50% { opacity: .4; } }
-    @keyframes pop { from { opacity: 0; transform: scale(.94); } }
+    @keyframes pop { from { opacity: 0; transform: scale(.95); } }
+    @media(max-width: 960px) {
+      .grid-2, .grid-2-eq, .form-2 { grid-template-columns: 1fr; }
+    }
+    @media(max-width: 640px) {
+      .wrap { padding: 14px 12px 60px; }
+      .flow-steps { display: none; }
+      .row-actions { justify-content: flex-start; }
+    }
   </style>
 </head>
 <body>
-  <div class="topbar">
+  <header class="topbar">
     <div class="brand">
       <div class="brand-icon">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2"><path d="M12 3l8 3v6c0 5-4 8-8 9-4-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 5-4 8-8 9-4-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg>
       </div>
       <span>Unboxing Proof Shield</span>
-      <span class="sync-pill"><span class="dot"></span><span id="syncText">Website → App Live Sync</span></span>
+      <span class="sync-pill"><span class="dot"></span><span id="syncText">Live Sync Active</span></span>
     </div>
-    <div style="display:flex;gap:8px;flex-wrap:wrap">
+    <div class="top-actions">
       <a class="btn sm" href="/api/orders/export/csv">Export CSV</a>
-      <button class="btn sm" id="btnNewOrderTop">+ New Order &amp; QR</button>
+      <button class="btn primary sm" id="btnNewOrderTop">+ New Order &amp; QR</button>
     </div>
-  </div>
+  </header>
 
   <div class="wrap">
-    <!-- Architecture Banner showing Website -> Cloud -> Shopify App flow -->
     <div class="flow-card">
       <div>
         <h1>Customer Unboxing Proof — Live Inside Shopify</h1>
-        <p>Videos upload on our hosted website (cloud storage) &amp; play instantly inside this Shopify app.</p>
+        <p>Videos upload securely on our hosted cloud portal and play instantly inside your Shopify Admin dashboard.</p>
       </div>
       <div class="flow-steps">
-        <span class="fstep">1. QR Slip Printed</span>
+        <span class="fstep">1. Print A6 QR Slip</span>
         <span class="farrow">→</span>
-        <span class="fstep">2. Uploaded on Our Website</span>
+        <span class="fstep">2. Customer Records</span>
         <span class="farrow">→</span>
-        <span class="fstep">3. Saved in Cloud</span>
+        <span class="fstep">3. Stored in R2 Cloud</span>
         <span class="farrow">→</span>
-        <span class="fstep">4. Plays Here in App</span>
+        <span class="fstep">4. Plays Here Live</span>
       </div>
     </div>
 
-    <div class="tabs">
-      <button class="tab on" data-t="orders">Orders &amp; Videos</button>
-      <button class="tab" data-t="alerts">Alerts <span id="unreadBadge" style="display:none;background:#dc2626;color:#fff;font-size:10.5px;padding:1px 6px;border-radius:99px;margin-left:4px">0</span></button>
-      <button class="tab" data-t="branding">Branding &amp; QR Slip</button>
-      <button class="tab" data-t="billing">Plans &amp; Billing API</button>
-      <button class="tab" data-t="setup">Connection &amp; Metafields</button>
-    </div>
+    <nav class="tabs" aria-label="App Sections">
+      <button class="tab on" data-t="orders">
+        <svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><polygon points="10 9 15 12 10 15 10 9"/></svg>
+        Orders &amp; Videos
+        <span class="tab-badge neutral" id="orderCountBadge">0</span>
+      </button>
+      <button class="tab" data-t="alerts">
+        <svg viewBox="0 0 24 24"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+        Alerts
+        <span class="tab-badge" id="unreadBadge" hidden>0</span>
+      </button>
+      <button class="tab" data-t="branding">
+        <svg viewBox="0 0 24 24"><circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.9 0 1.6-.7 1.6-1.7 0-.4-.2-.8-.4-1.1-.3-.3-.4-.7-.4-1.1 0-.9.7-1.7 1.7-1.7h2c3 0 5.5-2.5 5.5-5.5C22 6 17.5 2 12 2z"/></svg>
+        Branding &amp; QR Slip
+      </button>
+      <button class="tab" data-t="billing">
+        <svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+        Plans &amp; Billing API
+      </button>
+      <button class="tab" data-t="setup">
+        <svg viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+        Connection &amp; Metafields
+      </button>
+    </nav>
 
     <!-- ORDERS & VIDEOS TAB -->
     <div class="panel on" id="tab-orders">
       <div class="stats">
-        <div class="stat"><small>Videos received</small><strong id="sv">0</strong><span>Synced from website</span></div>
-        <div class="stat"><small>Waiting for video</small><strong id="sn">0</strong><span>QR link active</span></div>
-        <div class="stat"><small>Claims flagged</small><strong id="sf">0</strong><span>No unboxing proof submitted</span></div>
-        <div class="stat"><small>Current Plan</small><strong id="sp">Free</strong><span>Auto-retention active</span></div>
+        <div class="stat">
+          <div class="stat-head"><small>Videos Received</small><span class="stat-ico green"><svg viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg></span></div>
+          <strong id="sv">0</strong>
+          <span>Verified SHA-256 proof ready</span>
+        </div>
+        <div class="stat">
+          <div class="stat-head"><small>Waiting for Video</small><span class="stat-ico amber"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></span></div>
+          <strong id="sn">0</strong>
+          <span>Unique QR link active</span>
+        </div>
+        <div class="stat">
+          <div class="stat-head"><small>Claims Flagged</small><span class="stat-ico red"><svg viewBox="0 0 24 24"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" y1="22" x2="4" y2="15"/></svg></span></div>
+          <strong id="sf">0</strong>
+          <span>Flagged for dispute review</span>
+        </div>
+        <div class="stat">
+          <div class="stat-head"><small>Current Plan &amp; Usage</small><span class="stat-ico teal"><svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-4 8-8 9-4-1-8-4-8-9V6z"/></svg></span></div>
+          <strong id="sp">Free</strong>
+          <span id="spSub">Auto-retention active</span>
+          <div class="progress"><div class="progress-bar" id="spBar" style="width:0%"></div></div>
+        </div>
       </div>
 
       <div class="card flush">
         <div class="toolbar">
-          <input id="searchInput" placeholder="Search order #, customer, email or product">
-          <select id="statusFilter">
-            <option value="">All statuses</option>
-            <option value="Video received">Video received</option>
-            <option value="No video">No video</option>
-            <option value="Claim flagged">Claim flagged</option>
-          </select>
-          <a class="btn" href="/api/orders/bulk-qr-slips.pdf" target="_blank">Bulk QR Slips (PDF)</a>
-          <a class="btn" href="/api/orders/export/csv">Export CSV</a>
-          <button class="btn primary" id="btnNewOrderInline">+ New Order &amp; QR</button>
+          <div class="filter-row">
+            <input id="searchInput" placeholder="Search order #, customer, email, or product…">
+            <select id="statusFilter">
+              <option value="">All statuses</option>
+              <option value="Video received">Video received</option>
+              <option value="No video">No video</option>
+              <option value="Claim flagged">Claim flagged</option>
+            </select>
+          </div>
+          <div class="action-row">
+            <a class="btn" href="/api/orders/bulk-qr-slips.pdf" target="_blank" rel="noopener">Bulk QR Slips (PDF)</a>
+            <a class="btn" href="/api/orders/export/csv">Export CSV</a>
+            <button class="btn primary" id="btnNewOrderInline">+ New Order &amp; QR</button>
+          </div>
         </div>
         <div class="scroll">
           <table>
             <thead>
-              <tr><th>Order</th><th>Customer</th><th>Status</th><th>Proof Source</th><th>Actions</th></tr>
+              <tr><th>Order</th><th>Customer &amp; Product</th><th>Status</th><th>Proof / Integrity</th><th style="text-align:right">Actions</th></tr>
             </thead>
             <tbody id="orderRows"></tbody>
           </table>
@@ -327,13 +628,14 @@
       </div>
     </div>
 
-    <!-- ALERTS / NOTIFICATIONS TAB -->
+    <!-- ALERTS TAB -->
     <div class="panel" id="tab-alerts">
       <div class="card">
-        <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:16px">
           <div>
-            <h3 style="margin:0">Alerts &amp; Email Notification Log</h3>
-            <p style="margin:2px 0 0;font-size:12.5px;color:var(--mute)">Instant alerts when customers upload videos or claims are flagged without proof.</p>
+            <div class="eyebrow">Notifications</div>
+            <h2 style="margin:0">Alerts &amp; Email Notification Log</h2>
+            <p class="card-sub" style="margin:2px 0 0">Instant alerts when customers upload unboxing videos or claims are flagged without proof.</p>
           </div>
           <button class="btn sm" id="markReadBtn">Mark All Read</button>
         </div>
@@ -341,52 +643,175 @@
       </div>
     </div>
 
-    <!-- BRANDING TAB -->
+    <!-- BRANDING & QR SLIP TAB (Full-Width 2-Column with Live Preview) -->
     <div class="panel" id="tab-branding">
-      <div class="card" style="max-width:640px">
-        <h3 style="margin:0 0 12px">Store Branding (Updates Customer Upload Page &amp; A6 PDF)</h3>
-        <label>Store name<input id="stName"></label>
-        <label>Store Logo (optional)<input id="stLogoFile" type="file" accept="image/png,image/jpeg,image/webp"></label>
-        <div id="stLogoPreview" style="margin:-6px 0 12px"></div>
-        <label>Brand color <input id="stColor" type="color" style="width:64px;height:36px;vertical-align:middle;margin-left:8px;padding:2px"></label>
-        <label>QR Slip Message<textarea id="stSlip" rows="2"></textarea></label>
-        <label>Customer Upload Website Intro<textarea id="stPage" rows="2"></textarea></label>
-        <label>Owner Email Alerts<input id="stEmail" type="email"></label>
-        <button class="btn primary" id="saveBrandBtn">Save Branding</button>
+      <div class="grid-2">
+        <div class="card">
+          <div class="eyebrow">Customization</div>
+          <h2>Store Branding &amp; Messaging</h2>
+          <p class="card-sub">Changes update your customer upload page and printable A6 QR slip PDFs immediately.</p>
+
+          <div class="form-2">
+            <label>Store Name
+              <input id="stName" placeholder="Your Store Name">
+            </label>
+            <label>Owner Alert Email
+              <input id="stEmail" type="email" placeholder="owner@yourstore.com">
+            </label>
+          </div>
+
+          <div class="form-2">
+            <label>Store Logo (Optional)
+              <div class="file-drop">
+                <input id="stLogoFile" type="file" accept="image/png,image/jpeg,image/webp" style="border:0;padding:0;margin:0;background:transparent;width:auto;max-width:100%">
+                <div id="stLogoPreview"></div>
+              </div>
+            </label>
+            <label>Brand Accent Color
+              <div class="color-row">
+                <input id="stColor" type="color" value="#008060">
+                <code id="stColorHex">#008060</code>
+              </div>
+            </label>
+          </div>
+
+          <label>A6 QR Slip Message
+            <textarea id="stSlip" rows="2" placeholder="Scan before you open. Record your unboxing to protect your refund."></textarea>
+          </label>
+          <label>Customer Upload Page Intro
+            <textarea id="stPage" rows="2" placeholder="Record your unboxing to protect your refund."></textarea>
+          </label>
+
+          <button class="btn primary" id="saveBrandBtn">
+            <svg viewBox="0 0 24 24"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
+            Save Branding Settings
+          </button>
+        </div>
+
+        <div class="card">
+          <div class="eyebrow">Live Preview</div>
+          <h2>A6 QR Slip Preview</h2>
+          <p class="card-sub">Preview updates in real time as you edit your store branding.</p>
+          <div class="preview-stage">
+            <div class="slip">
+              <div class="slip-top" id="pvTop">
+                <div class="slip-brand">
+                  <div class="slip-brand-logo" id="pvLogo">U</div>
+                  <strong id="pvStoreName" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Your Store</strong>
+                </div>
+                <span style="font-size:11.5px;opacity:.92;white-space:nowrap">Order #10912</span>
+              </div>
+              <div class="slip-body">
+                <div class="slip-qr" id="pvQr"></div>
+                <p class="slip-msg" id="pvSlipText">Scan before you open. Record your unboxing to protect your refund.</p>
+                <div class="slip-foot">Protected by Unboxing Proof Shield · GDPR Consent Required</div>
+              </div>
+            </div>
+          </div>
+          <div class="mini-portal">
+            <strong id="pvIntroTitle">Customer Upload Page Header</strong>
+            <span id="pvPageText">Record your unboxing to protect your refund.</span>
+          </div>
+        </div>
       </div>
     </div>
 
     <!-- BILLING TAB -->
     <div class="panel" id="tab-billing">
       <div class="card">
-        <strong id="planUsageLabel">Loading usage…</strong>
-        <p style="margin:4px 0 0;color:var(--mute);font-size:12.5px">Billing uses Shopify Billing API (<code>appSubscriptionCreate</code>).</p>
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:8px">
+          <div>
+            <div class="eyebrow">Subscription</div>
+            <strong id="planUsageLabel" style="font-size:15.5px">Loading usage…</strong>
+          </div>
+          <span class="tag v" id="billingPlanPill">Free Plan</span>
+        </div>
+        <div class="progress" style="height:8px;margin-bottom:8px"><div class="progress-bar" id="billingBarFill" style="width:0%"></div></div>
+        <p style="margin:0;color:var(--mute);font-size:12.5px">Billing is powered by the official Shopify Billing API (<code>appSubscriptionCreate</code>).</p>
       </div>
       <div class="plans" id="plansContainer"></div>
     </div>
 
-    <!-- CONNECTION & METAFIELDS TAB -->
+    <!-- CONNECTION & METAFIELDS TAB (Balanced 2-Column) -->
     <div class="panel" id="tab-setup">
-      <div class="card">
-        <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px">
-          <div>
-            <h3 style="margin:0">Shopify Store OAuth &amp; Webhook Sync</h3>
-            <p style="margin:2px 0 0;font-size:12.5px;color:var(--mute)" id="connMsg">Checking…</p>
+      <div class="grid-2-eq">
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px">
+            <div>
+              <div class="eyebrow">Integration Status</div>
+              <h2 style="margin:0">Shopify OAuth &amp; Cloud Sync</h2>
+              <p class="card-sub" id="connMsg" style="margin:2px 0 0">Checking connection…</p>
+            </div>
+            <span class="tag v" id="connBadge">Live Sync Active</span>
           </div>
-          <span class="tag n" id="connBadge">Embedded</span>
+
+          <div class="kv-list">
+            <div class="kv-row">
+              <div style="min-width:0;flex:1">
+                <small>Customer Upload Portal URL</small>
+                <code id="siteBaseUrl" style="word-break:break-all"></code>
+              </div>
+              <button class="btn sm" type="button" onclick="copyText($('siteBaseUrl').textContent, 'Upload URL copied!')">Copy</button>
+            </div>
+            <div class="kv-row">
+              <div style="min-width:0;flex:1">
+                <small>Shopify OAuth Callback URL</small>
+                <code id="cbUrl" style="word-break:break-all"></code>
+              </div>
+              <button class="btn sm" type="button" onclick="copyText($('cbUrl').textContent, 'Callback URL copied!')">Copy</button>
+            </div>
+          </div>
+
+          <div class="health-grid">
+            <div class="health-pill">
+              <small>Database</small>
+              <span class="tag v" id="dbHealthTag">Checking…</span>
+            </div>
+            <div class="health-pill">
+              <small>Video Storage</small>
+              <span class="tag v" id="r2HealthTag">Checking…</span>
+            </div>
+            <div class="health-pill">
+              <small>API Status</small>
+              <span class="tag v" id="apiHealthTag">Online</span>
+            </div>
+          </div>
+
+          <div class="gdpr-row">
+            <span class="tag v">customers/data_request</span>
+            <span class="tag v">customers/redact</span>
+            <span class="tag v">shop/redact</span>
+          </div>
         </div>
-        <p style="font-size:12.5px;margin:8px 0"><strong>Active Upload Website Base URL:</strong> <code id="siteBaseUrl"></code></p>
-        <p style="font-size:12.5px;margin:8px 0"><strong>OAuth Callback URL:</strong> <code id="cbUrl"></code></p>
-        <p style="font-size:12.5px;margin:8px 0"><strong>Mandatory GDPR Webhooks:</strong> <span class="tag v">customers/data_request</span> <span class="tag v">customers/redact</span> <span class="tag v">shop/redact</span></p>
-      </div>
-      <div class="card">
-        <h3 style="margin:0 0 8px">Shopify Order Metafields Synced Automatically</h3>
-        <ul style="margin:0;padding-left:18px;font-size:13px;line-height:1.9">
-          <li><code>unboxing_proof.status</code> → <em>no_video / video_received / claim_flagged</em></li>
-          <li><code>unboxing_proof.qr_url</code> → Unique link on our hosted website (<code>/u/:token</code>)</li>
-          <li><code>unboxing_proof.video_url</code> → Secure streaming link played inside Shopify Admin</li>
-          <li><code>unboxing_proof.sha256</code> → Tamper-proof video integrity hash</li>
-        </ul>
+
+        <div class="card">
+          <div class="eyebrow">Order Data</div>
+          <h2>Shopify Order Metafields Synced Automatically</h2>
+          <p class="card-sub">Every order receives structured metafields so your team can verify proof straight from Shopify Orders.</p>
+          <table class="meta-table">
+            <tbody>
+              <tr>
+                <td><code>unboxing_proof.status</code></td>
+                <td><span style="color:var(--mute)">no_video · video_received · claim_flagged</span></td>
+              </tr>
+              <tr>
+                <td><code>unboxing_proof.qr_url</code></td>
+                <td><span style="color:var(--mute)">Unique upload link (<code>/u/:token</code>)</span></td>
+              </tr>
+              <tr>
+                <td><code>unboxing_proof.video_url</code></td>
+                <td><span style="color:var(--mute)">Expiring signed playback URL</span></td>
+              </tr>
+              <tr>
+                <td><code>unboxing_proof.sha256</code></td>
+                <td><span style="color:var(--mute)">Tamper-proof video integrity hash</span></td>
+              </tr>
+            </tbody>
+          </table>
+          <div style="margin-top:16px;padding:12px 14px;border-radius:10px;background:#f0fdf4;border:1px solid #bbf7d0;font-size:12.5px;color:#166534">
+            <strong>Auto-Sync Interval:</strong> This dashboard automatically refreshes every 5 seconds so new customer uploads appear immediately without reloading.
+          </div>
+        </div>
       </div>
     </div>
   </div>
@@ -406,6 +831,11 @@
       toastTimer = setTimeout(() => $('toast').classList.remove('on'), 2800);
     }
 
+    function copyText(text, okMsg) {
+      if (!text) return;
+      navigator.clipboard?.writeText(text).then(() => toast(okMsg || 'Copied!')).catch(() => toast('Could not copy'));
+    }
+
     function openDlg(html, buttons) {
       $('dlgBody').innerHTML = html;
       $('dlgFoot').innerHTML = '';
@@ -420,6 +850,24 @@
       $('dlg').showModal();
     }
 
+    function updateBrandingPreview() {
+      const name = $('stName').value.trim() || 'Your Store';
+      const color = $('stColor').value || '#008060';
+      const slip = $('stSlip').value.trim() || 'Scan before you open. Record your unboxing to protect your refund.';
+      const page = $('stPage').value.trim() || 'Record your unboxing to protect your refund.';
+      $('pvStoreName').textContent = name;
+      $('pvTop').style.background = color;
+      $('stColorHex').textContent = color;
+      $('pvSlipText').textContent = slip;
+      $('pvPageText').textContent = page;
+      const logoImg = $('stLogoPreview').querySelector('img');
+      if (logoImg) {
+        $('pvLogo').innerHTML = `<img src="${logoImg.src}" alt="Store logo">`;
+      } else {
+        $('pvLogo').textContent = (name[0] || 'U').toUpperCase();
+      }
+    }
+
     document.querySelectorAll('.tab').forEach(btn => {
       btn.onclick = () => {
         document.querySelectorAll('.tab, .panel').forEach(el => el.classList.remove('on'));
@@ -427,8 +875,26 @@
         $('tab-' + btn.dataset.t).classList.add('on');
         if (btn.dataset.t === 'billing') loadBilling();
         if (btn.dataset.t === 'alerts') loadAlerts();
+        if (btn.dataset.t === 'branding') updateBrandingPreview();
+        if (btn.dataset.t === 'setup') loadHealth();
       };
     });
+
+    async function loadHealth() {
+      try {
+        const res = await fetch('/api/health');
+        const h = await res.json();
+        $('dbHealthTag').textContent = h.dbDriver === 'mongodb' ? 'MongoDB Atlas' : 'Local JSON';
+        $('dbHealthTag').className = h.dbDriver === 'mongodb' ? 'tag v' : 'tag n';
+        $('r2HealthTag').textContent = h.r2Configured ? 'Cloudflare R2' : 'Local Disk';
+        $('r2HealthTag').className = h.r2Configured ? 'tag v' : 'tag n';
+        $('apiHealthTag').textContent = h.ok ? 'Online · v' + h.version : 'Offline';
+        $('apiHealthTag').className = h.ok ? 'tag v' : 'tag f';
+      } catch {
+        $('apiHealthTag').textContent = 'Unavailable';
+        $('apiHealthTag').className = 'tag f';
+      }
+    }
 
     async function loadData(silent = false) {
       try {
@@ -452,7 +918,16 @@
         $('sv').textContent = ordData.stats.videoReceived;
         $('sn').textContent = ordData.stats.noVideo;
         $('sf').textContent = ordData.stats.claimFlagged;
+        $('orderCountBadge').textContent = ordData.stats.total ?? ordData.orders.length;
+
+        const used = stData.store.monthlyVideosUsed || 0;
+        const limit = stData.plan.monthlyVideoLimit;
         $('sp').textContent = stData.plan.name + (stData.plan.price ? ` ($${stData.plan.price})` : '');
+        $('spSub').textContent = limit === null
+          ? `${used} videos used (Unlimited)`
+          : `${used} / ${limit} videos this month`;
+        $('spBar').style.width = limit ? `${Math.min(100, Math.round((used / limit) * 100))}%` : '100%';
+
         $('siteBaseUrl').textContent = location.origin + '/u/{token}';
         $('cbUrl').textContent = shData.redirectUrl;
 
@@ -472,33 +947,42 @@
           $('stPage').value = stData.store.pageText;
           $('stEmail').value = stData.store.ownerEmail;
           if (stData.store.logoUrl) {
-            $('stLogoPreview').innerHTML = `<img src="${stData.store.logoUrl}" alt="Store logo" style="height:44px;border-radius:8px;border:1px solid #e1e3e5">`;
+            $('stLogoPreview').innerHTML = `<img src="${stData.store.logoUrl}" alt="Store logo" style="height:36px;border-radius:7px;border:1px solid #e2e8f0">`;
           }
+          updateBrandingPreview();
+          loadHealth();
         }
         loadAlerts(true);
 
         $('orderRows').innerHTML = ordData.orders.map(o => {
           const cls = o.status === 'Video received' ? 'v' : o.status === 'Claim flagged' ? 'f' : 'n';
+          const shaShort = o.video?.sha256 ? `SHA-256: ${o.video.sha256.slice(0, 12)}…` : '';
           const sourceText = o.videoUrl
-            ? `Ready (${(o.video.sizeBytes / (1024 * 1024)).toFixed(2)} MB)`
-            : 'Awaiting customer upload';
+            ? `<strong style="color:#008060;font-size:12.5px">Ready (${(o.video.sizeBytes / (1024 * 1024)).toFixed(2)} MB)</strong>${shaShort ? `<small style="font-family:ui-monospace,monospace">${shaShort}</small>` : ''}`
+            : '<span style="color:var(--mute);font-size:12.5px">Awaiting customer upload</span>';
           return `<tr>
-            <td><strong>#${o.orderNumber}</strong><small>${o.orderDate} • ${o.total}</small></td>
-            <td>${o.customerName}<small>${o.product}</small></td>
+            <td><strong>#${o.orderNumber}</strong><small>${o.orderDate} · ${o.total}</small></td>
+            <td><strong>${o.customerName}</strong><small>${o.customerEmail ? o.customerEmail + ' · ' : ''}${o.product}</small></td>
             <td><span class="tag ${cls}">${o.status}</span></td>
-            <td><small style="color:#334155">${sourceText}</small></td>
-            <td style="display:flex;gap:6px;flex-wrap:wrap">
-              ${o.videoUrl ? `<button class="btn primary sm" onclick="watchVideo('${o.id}')">▶ Watch Video</button>` : ''}
-              ${o.status === 'Claim flagged'
-                ? `<button class="btn sm" onclick="unflagOrder('${o.id}')">Unflag</button>`
-                : `<button class="btn sm" onclick="flagOrder('${o.id}')">Flag Claim</button>`}
-              <button class="btn sm" onclick="showQr('${o.id}')">QR Slip</button>
-              <a class="btn sm" href="${o.uploadUrl}" target="_blank" rel="noopener">Upload Page ↗</a>
+            <td>${sourceText}</td>
+            <td>
+              <div class="row-actions">
+                ${o.videoUrl ? `<button class="btn primary sm" onclick="watchVideo('${o.id}')">▶ Watch</button>` : ''}
+                ${o.status === 'Claim flagged'
+                  ? `<button class="btn sm" onclick="unflagOrder('${o.id}')">Unflag</button>`
+                  : `<button class="btn sm" onclick="flagOrder('${o.id}')">Flag</button>`}
+                <button class="btn sm" onclick="showQr('${o.id}')">QR Slip</button>
+                <a class="btn sm" href="${o.uploadUrl}" target="_blank" rel="noopener">Upload ↗</a>
+              </div>
             </td>
           </tr>`;
-        }).join('') || '<tr><td colspan="5" style="text-align:center;color:#6d7175;padding:28px">No live orders yet. Click <strong>+ New Order &amp; QR</strong> or connect your store checkout webhook.</td></tr>';
+        }).join('') || `<tr><td colspan="5"><div class="empty">
+          <svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><polygon points="10 9 15 12 10 15 10 9"/></svg>
+          <h3>No orders synced yet</h3>
+          <p>Click <strong>+ New Order &amp; QR</strong> above or connect your Shopify checkout webhook to get started.</p>
+        </div></td></tr>`;
 
-        $('syncText').textContent = 'Live Sync • ' + new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+        $('syncText').textContent = 'Live Sync · ' + new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' });
       } catch {
         $('syncText').textContent = 'Reconnecting…';
       }
@@ -508,18 +992,18 @@
       const o = cache.orders.find(x => x.id === id);
       if (!o) return;
       const player = o.videoUrl
-        ? `<video src="${o.videoUrl}" controls autoplay playsinline style="width:100%;max-height:320px;border-radius:10px;background:#000"></video>`
-        : `<div style="background:#0c1b24;color:#fff;border-radius:10px;padding:42px 16px;text-align:center">
+        ? `<video src="${o.videoUrl}" controls autoplay playsinline style="width:100%;max-height:360px;border-radius:10px;background:#000"></video>`
+        : `<div style="background:#0f172a;color:#fff;border-radius:10px;padding:42px 16px;text-align:center">
              <div style="font-size:32px;margin-bottom:8px">▶</div>
              <strong>No Video Uploaded Yet (#${o.orderNumber})</strong>
-             <p style="font-size:12px;color:#94a3b8;margin:6px 0 0">Click "Upload Page ↗" on this order to upload an unboxing video — it will play right here automatically.</p>
+             <p style="font-size:12px;color:#94a3b8;margin:6px 0 0">Click "Upload ↗" on this order to upload an unboxing video — it will play right here automatically.</p>
            </div>`;
       openDlg(`
-        <h3 style="margin:0 0 10px">Order #${o.orderNumber} — Unboxing Video</h3>
+        <h3 style="margin:0 0 12px;font-size:16px">Order #${o.orderNumber} — Unboxing Video Proof</h3>
         ${player}
-        <div style="font-size:12.5px;margin-top:10px;color:#334155">
-          <div><b>Customer:</b> ${o.customerName} (${o.customerEmail || '-'})</div>
-          <div><b>Uploaded:</b> ${o.video ? new Date(o.video.recordedAt).toLocaleString() : 'N/A'} • ${o.video?.durationSec || 0}s</div>
+        <div style="font-size:12.5px;margin-top:12px;color:#334155">
+          <div><b>Customer:</b> ${o.customerName} (${o.customerEmail || '—'})</div>
+          <div><b>Uploaded:</b> ${o.video ? new Date(o.video.recordedAt).toLocaleString() : 'N/A'} · ${o.video?.durationSec || 0}s</div>
           ${o.video?.sha256 ? `<span class="hash">SHA-256: ${o.video.sha256}</span>` : ''}
         </div>
       `, [
@@ -529,7 +1013,7 @@
         { label: 'Delete Video', cls: 'danger', onclick: async () => {
             await fetch(`/api/orders/${o.id}/video`, { method: 'DELETE' });
             $('dlg').close();
-            toast('Video deleted (GDPR)');
+            toast('Video deleted permanently (GDPR)');
             loadData(true);
           }
         },
@@ -543,13 +1027,13 @@
       openDlg(`
         <div style="text-align:center">
           <h3 style="margin:0 0 4px">Order #${o.orderNumber} — QR Slip</h3>
-          <p style="margin:0 0 10px;color:#6d7175;font-size:12.5px">Customer scans this slip → opens our upload website → video syncs straight into Shopify!</p>
+          <p style="margin:0 0 12px;color:#64748b;font-size:12.5px">Customer scans this slip, records their unboxing video, and proof syncs straight into Shopify.</p>
           <div id="qrBox"></div>
           <span class="hash">${o.uploadUrl}</span>
         </div>
       `, [
         { label: 'Close', onclick: () => $('dlg').close() },
-        { label: 'Open Website Upload ↗', href: o.uploadUrl },
+        { label: 'Open Upload Page ↗', href: o.uploadUrl },
         { label: 'Print A6 PDF', href: o.qrSlipPdfUrl, cls: 'primary' }
       ]);
       if (window.QRCode) new QRCode($('qrBox'), { text: o.uploadUrl, width: 164, height: 164 });
@@ -573,12 +1057,14 @@
 
     function openNewOrderModal() {
       openDlg(`
-        <h3 style="margin:0 0 12px">Create Order &amp; QR Link</h3>
-        <label>Order number *<input id="nNum" placeholder="e.g. 10912" required></label>
-        <label>Customer name<input id="nName" placeholder="e.g. Ayesha Siddiqui"></label>
-        <label>Customer email<input id="nEmail" type="email" placeholder="customer@example.com"></label>
-        <label>Product<input id="nProd" placeholder="e.g. Luxury Sofa Cover Set"></label>
-        <label>Total<input id="nTotal" placeholder="e.g. $119.00"></label>
+        <h3 style="margin:0 0 14px;font-size:16px">Create Order &amp; QR Link</h3>
+        <label>Order Number *<input id="nNum" placeholder="e.g. 10912" required></label>
+        <label>Customer Name<input id="nName" placeholder="e.g. Ayesha Siddiqui"></label>
+        <label>Customer Email<input id="nEmail" type="email" placeholder="customer@example.com"></label>
+        <div class="form-2">
+          <label>Product<input id="nProd" placeholder="e.g. Luxury Sofa Cover Set"></label>
+          <label>Total<input id="nTotal" placeholder="e.g. $119.00"></label>
+        </div>
       `, [
         { label: 'Cancel', onclick: () => $('dlg').close() },
         { label: 'Create & Generate QR', cls: 'primary', onclick: async () => {
@@ -616,6 +1102,10 @@
     $('btnNewOrderTop').onclick = openNewOrderModal;
     $('btnNewOrderInline').onclick = openNewOrderModal;
 
+    ['stName', 'stColor', 'stSlip', 'stPage'].forEach(id => {
+      $(id).addEventListener('input', updateBrandingPreview);
+    });
+
     $('stLogoFile').onchange = async (e) => {
       const file = e.target.files[0];
       if (!file) return;
@@ -628,7 +1118,8 @@
         });
         const data = await res.json();
         if (data.ok && data.logoUrl) {
-          $('stLogoPreview').innerHTML = `<img src="${data.logoUrl}" alt="Store logo" style="height:44px;border-radius:8px;border:1px solid #e1e3e5">`;
+          $('stLogoPreview').innerHTML = `<img src="${data.logoUrl}" alt="Store logo" style="height:36px;border-radius:7px;border:1px solid #e2e8f0">`;
+          updateBrandingPreview();
           toast('Store logo uploaded!');
         } else {
           toast(data.error || 'Logo upload failed');
@@ -643,10 +1134,10 @@
         const data = await res.json();
         const badge = $('unreadBadge');
         if (data.unreadCount > 0) {
-          badge.style.display = 'inline-block';
+          badge.hidden = false;
           badge.textContent = data.unreadCount;
         } else {
-          badge.style.display = 'none';
+          badge.hidden = true;
         }
         if (badgeOnly) return;
         $('alertsList').innerHTML = (data.notifications || []).map(n => `
@@ -657,7 +1148,11 @@
             </div>
             <p style="margin:4px 0 0;color:#475569;font-size:12.5px">${n.body}</p>
           </div>
-        `).join('') || '<p style="color:var(--mute);margin:0">No alerts yet. Upload notifications and flagged claims will appear here.</p>';
+        `).join('') || `<div class="empty">
+          <svg viewBox="0 0 24 24"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+          <h3>No alerts yet</h3>
+          <p>Video uploads and flagged claims will appear here automatically.</p>
+        </div>`;
       } catch {}
     }
 
@@ -668,7 +1163,7 @@
     };
 
     $('saveBrandBtn').onclick = async () => {
-      await fetch('/api/store/settings', {
+      const res = await fetch('/api/store/settings', {
         method: 'PUT',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
@@ -679,21 +1174,29 @@
           ownerEmail: $('stEmail').value
         })
       });
-      toast('Branding saved! Upload website & A6 PDFs updated.');
-      loadData(false);
+      if (res.ok) {
+        toast('Branding saved! Upload portal & A6 PDFs updated.');
+        loadData(false);
+      } else {
+        toast('Could not save branding.');
+      }
     };
 
     async function loadBilling() {
       const res = await fetch('/api/billing');
       const data = await res.json();
       const cur = data.currentPlan;
+      $('billingPlanPill').textContent = `${cur.name} Plan`;
       $('planUsageLabel').textContent = cur.monthlyVideoLimit
-        ? `Current: ${cur.name} — ${data.store.monthlyVideosUsed} / ${cur.monthlyVideoLimit} videos this month`
-        : `Current: ${cur.name} — ${data.store.monthlyVideosUsed} videos (Unlimited)`;
+        ? `${cur.name} Plan — ${data.store.monthlyVideosUsed} / ${cur.monthlyVideoLimit} videos used this month`
+        : `${cur.name} Plan — ${data.store.monthlyVideosUsed} videos used (Unlimited)`;
+      $('billingBarFill').style.width = cur.monthlyVideoLimit
+        ? `${Math.min(100, Math.round((data.store.monthlyVideosUsed / cur.monthlyVideoLimit) * 100))}%`
+        : '100%';
       $('plansContainer').innerHTML = data.plans.map(p => {
         const isCur = p.id === cur.id;
         return `<div class="card ${p.id === 'pro' ? 'hot' : ''}">
-          <h3 style="margin:0">${p.name}</h3>
+          <h3 style="margin:0;font-size:17px">${p.name}</h3>
           <strong>$${p.price}<em>/month</em></strong>
           <ul>${p.features.map(f => `<li>${f}</li>`).join('')}</ul>
           <button class="btn ${isCur ? '' : 'primary'}" ${isCur ? 'disabled' : ''} onclick="switchPlan('${p.id}')">
@@ -718,8 +1221,10 @@
     $('searchInput').oninput = () => loadData(true);
     $('statusFilter').onchange = () => loadData(true);
 
+    if (window.QRCode) {
+      new QRCode($('pvQr'), { text: location.origin + '/u/sample', width: 106, height: 106 });
+    }
     loadData(false);
-    // Real-time auto-sync every 5 seconds so videos uploaded on our website pop right into Shopify Admin!
     setInterval(() => loadData(true), 5000);
   </script>
 </body>
