@@ -9,8 +9,21 @@ function hexToRgb(hex) {
   return `#${full}`;
 }
 
+function decodeEntities(str) {
+  return String(str || '')
+    .replace(/&amp;/gi, '&')
+    .replace(/&quot;/gi, '"')
+    .replace(/&#0*39;|&apos;/gi, "'")
+    .replace(/&lt;/gi, '<')
+    .replace(/&gt;/gi, '>')
+    .replace(/&nbsp;/gi, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
 /**
  * Draws a single A6 QR slip onto an existing PDFKit document page.
+ * Dynamically scales long store names and positions elements so text never overlaps.
  */
 async function drawQrSlipPage(doc, { store, order, uploadUrl }) {
   const qrBuffer = await QRCode.toBuffer(uploadUrl, {
@@ -21,6 +34,9 @@ async function drawQrSlipPage(doc, { store, order, uploadUrl }) {
   });
 
   const brand = hexToRgb(store.brandColor);
+  const storeName = decodeEntities(store.name || 'Unboxing Proof Shield');
+  const slipText = decodeEntities(store.slipText || 'Scan before you open. Record your unboxing to protect your refund.');
+  const customerName = decodeEntities(order.customerName || 'Customer');
 
   doc.save();
   doc.roundedRect(12, 12, 273.64, 395.53, 12)
@@ -30,37 +46,59 @@ async function drawQrSlipPage(doc, { store, order, uploadUrl }) {
     .stroke();
   doc.restore();
 
-  doc.roundedRect(24, 24, 249.64, 54, 10).fill(brand);
-  doc.fillColor('#ffffff').font('Helvetica-Bold').fontSize(15)
-    .text(store.name, 34, 37, { width: 229.64, align: 'center' });
-  doc.font('Helvetica').fontSize(9)
-    .text('UNBOXING PROOF SHIELD', 34, 57, { width: 229.64, align: 'center' });
+  // Auto-fit store name inside the header banner (never overlaps subtitle).
+  const textWidth = 225.64;
+  let titleSize = 14;
+  doc.font('Helvetica-Bold').fontSize(titleSize);
+  while (titleSize > 9.5 && doc.heightOfString(storeName, { width: textWidth, align: 'center' }) > 26) {
+    titleSize -= 0.5;
+    doc.fontSize(titleSize);
+  }
+  const titleHeight = doc.heightOfString(storeName, { width: textWidth, align: 'center' });
+  const headerTop = 24;
+  const headerHeight = Math.max(58, Math.ceil(titleHeight + 34));
+  const titleY = headerTop + Math.round((headerHeight - (titleHeight + 13)) / 2);
+  const subY = titleY + titleHeight + 4;
 
+  doc.roundedRect(24, headerTop, 249.64, headerHeight, 10).fill(brand);
+  doc.fillColor('#ffffff').font('Helvetica-Bold').fontSize(titleSize)
+    .text(storeName, 36, titleY, { width: textWidth, align: 'center', lineGap: 1 });
+  doc.fillColor('#d1fae5').font('Helvetica-Bold').fontSize(7.5)
+    .text('UNBOXING PROOF SHIELD', 36, subY, { width: textWidth, align: 'center', characterSpacing: 0.8 });
+
+  const scanY = Math.max(96, headerTop + headerHeight + 14);
   doc.fillColor('#0f1f2a').font('Helvetica-Bold').fontSize(13)
-    .text('Scan Before You Open', 26, 94, { width: 245.64, align: 'center' });
+    .text('Scan Before You Open', 26, scanY, { width: 245.64, align: 'center' });
 
-  doc.roundedRect(78.82, 118, 140, 140, 10)
+  const qrBoxY = scanY + 22;
+  const qrBoxSize = headerHeight > 66 ? 132 : 140;
+  const qrBoxX = (297.64 - qrBoxSize) / 2;
+  const qrImgSize = qrBoxSize - 18;
+  doc.roundedRect(qrBoxX, qrBoxY, qrBoxSize, qrBoxSize, 10)
     .lineWidth(1)
     .strokeColor('#e2e8f0')
     .stroke();
-  doc.image(qrBuffer, 88.82, 128, { width: 120, height: 120 });
+  doc.image(qrBuffer, qrBoxX + 9, qrBoxY + 9, { width: qrImgSize, height: qrImgSize });
 
-  doc.fillColor('#334155').font('Helvetica').fontSize(9.5)
-    .text(store.slipText, 28, 272, { width: 241.64, align: 'center', lineGap: 2 });
+  const slipY = qrBoxY + qrBoxSize + 12;
+  doc.fillColor('#334155').font('Helvetica').fontSize(9)
+    .text(slipText, 28, slipY, { width: 241.64, align: 'center', lineGap: 2, height: 38, ellipsis: true });
 
-  doc.roundedRect(28, 314, 241.64, 44, 7).fill('#f4f7f9');
-  doc.fillColor('#0f1f2a').font('Helvetica-Bold').fontSize(8)
-    .text('1. Show sealed box   →   2. Open on camera   →   3. Show item', 32, 331, {
+  doc.roundedRect(28, 318, 241.64, 40, 7).fill('#f4f7f9');
+  doc.fillColor('#0f1f2a').font('Helvetica-Bold').fontSize(7.8)
+    .text('1. Show sealed box   |   2. Open on camera   |   3. Show item', 32, 334, {
       width: 233.64,
       align: 'center'
     });
 
   doc.fillColor('#0f1f2a').font('Helvetica-Bold').fontSize(12)
-    .text(`Order #${order.orderNumber}`, 28, 370, { width: 241.64, align: 'center' });
+    .text(`Order #${order.orderNumber}`, 28, 369, { width: 241.64, align: 'center' });
   doc.fillColor('#64748b').font('Helvetica').fontSize(7.5)
-    .text(`${order.customerName}  •  No app download required  •  Max 60s`, 28, 387, {
+    .text(`${customerName}  ·  No app download required  ·  Max 60s`, 28, 386, {
       width: 241.64,
-      align: 'center'
+      align: 'center',
+      height: 14,
+      ellipsis: true
     });
 }
 
@@ -71,7 +109,7 @@ async function generateQrSlipPdf(res, { store, order, uploadUrl }) {
   const doc = new PDFDocument({
     size: [297.64, 419.53],
     margin: 22,
-    info: { Title: `QR Slip - Order #${order.orderNumber}`, Author: store.name }
+    info: { Title: `QR Slip - Order #${order.orderNumber}`, Author: decodeEntities(store.name) }
   });
   res.setHeader('Content-Type', 'application/pdf');
   res.setHeader('Content-Disposition', `inline; filename="qr-slip-order-${order.orderNumber}.pdf"`);
@@ -130,12 +168,12 @@ async function generateEvidencePdf(res, { store, order, uploadUrl }) {
   y += 22;
 
   const rows = [
-    ['Store', `${store.name} (${store.platform.toUpperCase()} — ${store.domain})`],
+    ['Store', `${decodeEntities(store.name)} (${store.platform.toUpperCase()} — ${store.domain})`],
     ['Order Number', `#${order.orderNumber}`],
     ['Platform Order ID', order.platformOrderId || 'N/A'],
-    ['Customer Name', order.customerName],
+    ['Customer Name', decodeEntities(order.customerName)],
     ['Customer Email', order.customerEmail],
-    ['Product(s)', order.product],
+    ['Product(s)', decodeEntities(order.product)],
     ['Order Total', order.total],
     ['Order Date', order.orderDate],
     ['Proof Status', order.status]

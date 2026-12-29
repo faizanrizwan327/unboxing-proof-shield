@@ -80,7 +80,7 @@ class UPS_Shield_API {
 			'POST',
 			'/api/stores/connect',
 			array(
-				'name'       => get_bloginfo( 'name' ) ?: $domain,
+				'name'       => html_entity_decode( get_bloginfo( 'name' ) ?: $domain, ENT_QUOTES, 'UTF-8' ),
 				'domain'     => $domain,
 				'platform'   => 'woocommerce',
 				'ownerEmail' => get_option( 'admin_email' ),
@@ -179,7 +179,7 @@ class UPS_Shield_API {
 			'PUT',
 			'/api/store/settings',
 			array(
-				'name'       => get_bloginfo( 'name' ),
+				'name'       => html_entity_decode( get_bloginfo( 'name' ), ENT_QUOTES, 'UTF-8' ),
 				'brandColor' => $settings['brand_color'],
 				'slipText'   => $settings['slip_text'],
 				'pageText'   => $settings['page_text'],
