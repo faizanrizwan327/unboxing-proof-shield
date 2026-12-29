@@ -16,7 +16,7 @@ services:
       - key: MONGODB_DB_NAME
         value: unboxing_proof_shield
       - key: STORAGE_DRIVER
-        value: local
+        sync: false
       # Recommended for persistent FREE cloud video storage (Cloudflare R2: 10 GB/mo free, $0 egress):
       # Set STORAGE_DRIVER=s3 and fill these in Render Dashboard Environment:
       - key: S3_BUCKET
