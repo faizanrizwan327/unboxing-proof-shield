@@ -40,7 +40,7 @@ npm run package:wp
 
 ## How Billing Works
 
-- **Free ($0/month):** 5 videos/month, 7-day storage, email alerts, A6 QR slip PDF.
+- **Free ($0/month):** 50 videos/month, 7-day storage, email alerts, A6 QR slip PDF.
 - **Pro ($29/month):** Unlimited videos, 90-day storage, email alerts, resumable uploads.
 - **Pro+ ($59/month):** Unlimited videos, 1-year storage, **Evidence PDF export (SHA-256 verified)**.
 

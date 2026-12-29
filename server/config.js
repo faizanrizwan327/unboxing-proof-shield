@@ -21,7 +21,7 @@ for (const dir of [DATA_DIR, VIDEOS_DIR, CHUNKS_DIR, LOGOS_DIR]) {
 }
 
 // Updated plan specs matching exact final requirements:
-// Free: 5 videos/month, 7 days storage
+// Free: 50 videos/month, 7 days storage
 // Pro $29/mo: Unlimited videos, 90 days storage
 // Pro+ $59/mo: Unlimited videos, 365 days storage, Evidence PDF
 const PLANS = {
@@ -29,11 +29,11 @@ const PLANS = {
     id: 'free',
     name: 'Free',
     price: 0,
-    monthlyVideoLimit: 5,
+    monthlyVideoLimit: 50,
     retentionDays: 7,
     evidencePdf: false,
     features: [
-      '5 videos per month',
+      '50 videos per month',
       '7-day private cloud storage',
       'A6 QR slip PDF (single & bulk)',
       'Email alerts on video & claims'

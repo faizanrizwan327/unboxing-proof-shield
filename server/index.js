@@ -1109,7 +1109,7 @@ app.post('/api/uploads/:uploadId/complete', async (req, res) => {
       subject: `Unboxing proof received for Order #${order.orderNumber}`,
       text: `${order.customerName} uploaded an unboxing proof video for Order #${order.orderNumber}.`
     });
-    if (plan.monthlyVideoLimit !== null && store.monthlyVideosUsed >= plan.monthlyVideoLimit - 1) {
+    if (plan.monthlyVideoLimit !== null && store.monthlyVideosUsed === Math.max(1, Math.floor(plan.monthlyVideoLimit * 0.9))) {
       addNotification(store, {
         type: 'limit_warning',
         subject: `Free video limit nearly reached (${store.monthlyVideosUsed}/${plan.monthlyVideoLimit})`,
