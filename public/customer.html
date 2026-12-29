@@ -3,7 +3,11 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
-  <title>Record Unboxing Proof</title>
+  <title>Record Unboxing Proof — Unboxing Proof Shield</title>
+  <meta name="description" content="Scan your parcel QR slip and record a guided 60-second unboxing video to protect your refund.">
+  <meta name="theme-color" content="#0b6b53">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="apple-touch-icon" href="/favicon.svg">
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
     :root {
@@ -338,10 +342,12 @@
         </label>
 
         <button class="btn primary" id="btnRecordCam" disabled>
-          <span>🎥</span> Record Video in Browser
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M23 7l-7 5 7 5V7z"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg>
+          Record Video in Browser
         </button>
         <button class="btn" id="btnGallery" disabled>
-          <span>📁</span> Upload Video from Gallery
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+          Upload Video from Gallery
         </button>
         <input type="file" id="fileInput" accept="video/*" hidden>
       </div>

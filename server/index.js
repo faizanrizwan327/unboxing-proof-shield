@@ -73,9 +73,14 @@ app.use((req, res, next) => {
   next();
 });
 
-// Static assets
+// Static assets & favicons
 app.use('/assets', express.static(path.join(ROOT, 'public')));
 app.use('/logos', express.static(LOGOS_DIR));
+app.get(['/favicon.svg', '/favicon.ico', '/icon.svg'], (req, res) => {
+  res.setHeader('Content-Type', 'image/svg+xml');
+  res.setHeader('Cache-Control', 'public, max-age=86400');
+  res.sendFile(path.join(ROOT, 'public', 'assets', 'icon.svg'));
+});
 
 function getBaseUrl(req) {
   const host = req.get('host');

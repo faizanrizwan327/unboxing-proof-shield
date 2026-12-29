@@ -3,7 +3,10 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Unboxing Proof Shield — Dashboard</title>
+  <title>Super Admin Dashboard — Unboxing Proof Shield</title>
+  <meta name="theme-color" content="#0b6b53">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="apple-touch-icon" href="/favicon.svg">
   <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
@@ -401,11 +404,11 @@
         <div class="card">
           <h3>Live A6 QR Slip Preview</h3>
           <div class="slip">
-            <div class="slip-logo" id="previewLogo">N</div>
-            <h2 class="storeNameText" style="margin:6px 0 2px;font-size:18px">Northstar Supply</h2>
+            <div class="slip-logo" id="previewLogo">U</div>
+            <h2 class="storeNameText" style="margin:6px 0 2px;font-size:18px">Your Store</h2>
             <div class="qrbox" id="liveSlipQr"></div>
             <p id="pvs" style="font-size:12.5px;color:#475569;margin:8px 0"></p>
-            <b>Order #10842</b>
+            <b>Order #10912</b>
           </div>
         </div>
       </div>
@@ -424,7 +427,7 @@
           <strong id="billingUsageLabel">Loading usage…</strong>
           <span class="tag v" id="currentPlanBadge">Free Plan</span>
         </div>
-        <progress id="billingBar" max="20" value="14"></progress>
+        <progress id="billingBar" max="5" value="0"></progress>
         <p class="sub" id="billingRetentionHint"></p>
       </div>
       <div class="plans" id="plansGrid"></div>
@@ -660,8 +663,8 @@
         ? `<video src="${o.videoUrl}" controls autoplay style="width:100%;max-height:300px;border-radius:12px;background:#000"></video>`
         : `<div style="background:#0c1b24;color:#fff;border-radius:12px;padding:48px 16px;text-align:center">
              <div style="font-size:32px;margin-bottom:8px">▶</div>
-             <strong>Demo Verified Video Record (#${o.orderNumber})</strong>
-             <div style="font-size:12px;color:#94a3b8;margin-top:6px">Upload a real video via the "Customer page" tab to stream it right here!</div>
+             <strong>No Video Uploaded Yet (#${o.orderNumber})</strong>
+             <div style="font-size:12px;color:#94a3b8;margin-top:6px">Upload a video via the "Customer page" tab to stream it right here.</div>
            </div>`;
 
       openDialog(`
@@ -710,7 +713,7 @@
 
     $('copyApiKeyBtn').onclick = () => {
       navigator.clipboard?.writeText($('storeApiKeyInput').value);
-      toast('API Key copied! Paste it into WordPress → Proof Shield → Settings.');
+      toast('API Key copied! Paste it into WordPress → Proof Shield → Connection & Branding.');
     };
     $('rotateApiKeyBtn').onclick = async () => {
       const res = await fetch('/api/store/rotate-key', { method: 'POST' });
@@ -724,19 +727,25 @@
     $('btnNewOrder').onclick = () => {
       openDialog(`
         <h3 style="margin-bottom:14px">Create New Order &amp; Generate QR</h3>
-        <label>Order number<input id="noNum" placeholder="e.g. 10855"></label>
-        <label>Customer name<input id="noName" value="Bilal Khan"></label>
-        <label>Customer email<input id="noEmail" value="bilal@example.com"></label>
-        <label>Product<input id="noProd" value="Mechanical Keyboard"></label>
-        <label>Order total<input id="noTotal" value="$95.00"></label>
+        <label>Order number *<input id="noNum" placeholder="e.g. 10855" required></label>
+        <label>Customer name<input id="noName" placeholder="e.g. Bilal Khan"></label>
+        <label>Customer email<input id="noEmail" type="email" placeholder="customer@example.com"></label>
+        <label>Product<input id="noProd" placeholder="e.g. Mechanical Keyboard"></label>
+        <label>Order total<input id="noTotal" placeholder="e.g. $95.00"></label>
       `, [
         { label: 'Cancel', onclick: () => $('dlg').close() },
         { label: 'Create Order', className: 'main', onclick: async () => {
+            const orderNumber = $('noNum').value.trim();
+            if (!orderNumber) {
+              toast('Please enter an order number.');
+              $('noNum').focus();
+              return;
+            }
             const res = await fetch('/api/orders', {
               method: 'POST',
               headers: { 'Content-Type': 'application/json' },
               body: JSON.stringify({
-                orderNumber: $('noNum').value.trim(),
+                orderNumber,
                 customerName: $('noName').value.trim(),
                 customerEmail: $('noEmail').value.trim(),
                 product: $('noProd').value.trim(),
@@ -744,6 +753,10 @@
               })
             });
             const data = await res.json();
+            if (!res.ok || !data.order) {
+              toast(data.error || 'Could not create order.');
+              return;
+            }
             $('dlg').close();
             await loadOrders();
             toast(`Order #${data.order.orderNumber} created with unique QR link!`);
@@ -951,7 +964,8 @@
       await loadOrders();
       loadNotifications();
       if (window.QRCode) {
-        new QRCode($('liveSlipQr'), { text: location.origin + '/u/demo-10842', width: 128, height: 128 });
+        const sampleUrl = (state.orders[0] && state.orders[0].uploadUrl) ? state.orders[0].uploadUrl : location.origin;
+        new QRCode($('liveSlipQr'), { text: sampleUrl, width: 128, height: 128 });
       }
     })();
   </script>

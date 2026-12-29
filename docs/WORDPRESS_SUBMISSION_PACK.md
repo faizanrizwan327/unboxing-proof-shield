@@ -8,11 +8,11 @@ Ready-to-upload plugin ZIP: [unboxing-proof-shield-woocommerce.zip](../dist/unbo
 1. Open **WordPress Admin → Plugins → Add New → Upload Plugin**.
 2. Upload `dist/unboxing-proof-shield-woocommerce.zip`.
 3. Click **Install Now → Activate**.
-4. Open **Proof Shield** in the WordPress sidebar and configure:
-   - **Shared Backend API URL:** `https://YOUR-DOMAIN.com`
-   - **Store API Key:** from your admin dashboard
+4. Open **Proof Shield** in the WordPress sidebar and click **Connect & Sync Orders** (or configure manually under **Connection & Branding**):
+   - **Central Backend API URL:** `https://YOUR-DOMAIN.com`
+   - **Store API Key:** from your backend/admin dashboard
    - **Brand Color, Slip Text, Notification Email**
-5. Click **Save Unboxing Proof Settings**.
+5. Click **Save & Sync Settings**.
 
 ---
 

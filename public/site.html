@@ -5,10 +5,21 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>Unboxing Proof Shield — Stop Fake Empty-Box &amp; Damage Claims</title>
   <meta name="description" content="Unique QR slip per order for guided customer unboxing videos. Works on Shopify and WooCommerce. Protect revenue against fake damage claims and chargebacks.">
+  <meta name="theme-color" content="#0b6b53">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Unboxing Proof Shield — Stop Fake Empty-Box &amp; Damage Claims">
+  <meta property="og:description" content="Generate a unique QR slip for every Shopify &amp; WooCommerce order. Customers record a guided 60-second unboxing video — stored privately in cloud storage.">
+  <meta property="og:image" content="/favicon.svg">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Unboxing Proof Shield">
+  <meta name="twitter:description" content="QR-verified unboxing videos for Shopify &amp; WooCommerce merchants.">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="apple-touch-icon" href="/favicon.svg">
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
     :root { --brand:#0b6b53; --accent:#10b981; --ink:#0f1f2a; --mute:#5b6b79; --line:#e2e8f0; --bg:#f8fafc; }
     * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
     body { margin:0; font:15px/1.6 Inter,system-ui,-apple-system,sans-serif; color:var(--ink); background:#fff; -webkit-font-smoothing:antialiased; }
     a { color: inherit; }
     .nav { position:sticky; top:0; z-index:20; background:rgba(255,255,255,.92); backdrop-filter:blur(10px); border-bottom:1px solid var(--line); }
@@ -26,7 +37,9 @@
 
     .hero { background:radial-gradient(circle at top right, #d1fae5 0%, #f8fafc 48%, #ffffff 100%); padding:72px 20px 64px; border-bottom:1px solid var(--line); }
     .hero-in { max-width:1140px; margin:auto; display:grid; grid-template-columns:1.15fr .85fr; gap:44px; align-items:center; }
-    .pill { display:inline-flex; align-items:center; gap:8px; background:#e3f5ec; color:var(--brand); padding:6px 13px; border-radius:99px; font-size:12.5px; font-weight:700; margin-bottom:16px; }
+    .pill { display:inline-flex; align-items:center; gap:7px; background:#e3f5ec; color:var(--brand); padding:6px 13px; border-radius:99px; font-size:12.5px; font-weight:700; margin-bottom:16px; }
+    .pill svg, .platforms svg { width:15px; height:15px; flex:none; stroke:var(--brand); }
+    .ico svg { width:21px; height:21px; stroke:currentColor; }
     h1 { font-size:clamp(34px, 5vw, 52px); line-height:1.08; letter-spacing:-.03em; margin:0 0 18px; }
     .lead { font-size:17px; color:var(--mute); margin:0 0 26px; max-width:560px; }
     .cta-row { display:flex; gap:12px; flex-wrap:wrap; align-items:center; }
@@ -94,7 +107,7 @@
   <header class="hero">
     <div class="hero-in">
       <div>
-        <span class="pill">🛡️ Built for Shopify &amp; WooCommerce (HPOS)</span>
+        <span class="pill"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 5-4 8-8 9-4-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg>Built for Shopify &amp; WooCommerce (HPOS)</span>
         <h1>Stop Fake “Empty Box” &amp; Damage Claims Forever.</h1>
         <p class="lead">Generate a unique QR slip for every order. Customers scan it with their phone camera and record a guided 60-second unboxing video — stored securely in the cloud and synced directly inside your store admin.</p>
         <div class="cta-row">
@@ -102,9 +115,9 @@
           <a class="btn" href="/downloads/unboxing-proof-shield-woocommerce.zip">Download WooCommerce Plugin (.zip)</a>
         </div>
         <div class="platforms">
-          <span>✅ No app download for customers</span>
-          <span>✅ GDPR consent built-in</span>
-          <span>✅ Resumable chunked uploads</span>
+          <span><svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>No app download for customers</span>
+          <span><svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>GDPR consent built-in</span>
+          <span><svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Resumable chunked uploads</span>
         </div>
       </div>
       <div class="mock">
@@ -123,9 +136,9 @@
     <h2>How Unboxing Proof Shield Works</h2>
     <p class="section-sub">Three simple steps protect every shipment from fraudulent refund claims and chargebacks.</p>
     <div class="grid3">
-      <div class="card"><div class="ico">🏷️</div><h3>1. Print A6 QR Slip</h3><p>When an order arrives in Shopify or WooCommerce, a unique secure QR link and printable A6 PDF slip are generated automatically.</p></div>
-      <div class="card"><div class="ico">📱</div><h3>2. Guided Mobile Recording</h3><p>Customer scans the QR with any phone camera. No login, no app install. Step-by-step guide records up to 60 seconds with GDPR consent.</p></div>
-      <div class="card"><div class="ico">⚖️</div><h3>3. Instant Proof &amp; Flagging</h3><p>Videos sync live inside your Shopify App or WordPress Plugin with UTC timestamps and SHA-256 integrity hashes. Claims without video are flagged automatically.</p></div>
+      <div class="card"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM20 14v.01M14 20h.01M18 18h3v3h-3z"/></svg></div><h3>1. Print A6 QR Slip</h3><p>When an order arrives in Shopify or WooCommerce, a unique secure QR link and printable A6 PDF slip are generated automatically.</p></div>
+      <div class="card"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="2"/><circle cx="12" cy="18" r="1"/><path d="M10 6h4"/></svg></div><h3>2. Guided Mobile Recording</h3><p>Customers scan the QR code with any phone camera — no login, no app install. A step-by-step guide records up to 60 seconds with GDPR consent.</p></div>
+      <div class="card"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 5-4 8-8 9-4-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg></div><h3>3. Instant Proof &amp; Flagging</h3><p>Videos sync live inside your Shopify App or WordPress Plugin with UTC timestamps and SHA-256 integrity hashes. Claims without video can be flagged in one click.</p></div>
     </div>
   </section>
 
@@ -134,12 +147,12 @@
       <h2>Everything Merchants Need to Win Disputes</h2>
       <p class="section-sub">One shared cloud platform powering both our Shopify Embedded App and WooCommerce HPOS Plugin.</p>
       <div class="grid3">
-        <div class="card"><div class="ico">⚡</div><h3>Live Website → App Sync</h3><p>Videos upload to our hosted cloud portal and appear immediately inside Shopify Admin and WooCommerce orders.</p></div>
-        <div class="card"><div class="ico">📶</div><h3>Weak-Internet Ready</h3><p>512 KB chunked resumable upload with 3× automatic retry ensures customers finish uploading even on 3G networks.</p></div>
-        <div class="card"><div class="ico">🔒</div><h3>GDPR &amp; Tamper Proof</h3><p>Explicit customer consent checkbox, privacy notice, one-click owner deletion, SHA-256 hash, and auto-retention purge.</p></div>
-        <div class="card"><div class="ico">🎨</div><h3>Custom Store Branding</h3><p>Add your store logo, brand color, custom QR slip message, and customer video page instructions.</p></div>
-        <div class="card"><div class="ico">📄</div><h3>Evidence PDF Export</h3><p>Generate dispute-ready PDF packages (Pro+) containing order details, timestamps, consent IP, and integrity hash.</p></div>
-        <div class="card"><div class="ico">🔔</div><h3>Instant Email Alerts</h3><p>Get notified immediately whenever a customer submits an unboxing video or a claim is flagged without proof.</p></div>
+        <div class="card"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></div><h3>Live Cloud → App Sync</h3><p>Videos upload to our secure cloud portal and appear immediately inside Shopify Admin and WooCommerce orders.</p></div>
+        <div class="card"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.55a11 11 0 0 1 14.08 0"/><path d="M1.42 9a16 16 0 0 1 21.16 0"/><path d="M8.53 16.11a6 6 0 0 1 6.95 0"/><line x1="12" y1="20" x2="12.01" y2="20"/></svg></div><h3>Weak-Internet Ready</h3><p>512 KB chunked resumable uploads with 3× automatic retry ensure customers finish uploading even on slow mobile networks.</p></div>
+        <div class="card"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></div><h3>GDPR &amp; Tamper-Proof</h3><p>Explicit customer consent checkbox, privacy notice, one-click owner deletion, SHA-256 hash, and automatic retention purge.</p></div>
+        <div class="card"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"/><circle cx="6.5" cy="12.5" r=".5" fill="currentColor"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/></svg></div><h3>Custom Store Branding</h3><p>Add your store logo, brand color, custom QR slip message, and customer video page instructions.</p></div>
+        <div class="card"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg></div><h3>Evidence PDF Export</h3><p>Generate dispute-ready PDF packages (Pro+) containing order details, UTC timestamps, consent IP, and integrity hash.</p></div>
+        <div class="card"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg></div><h3>Instant Email Alerts</h3><p>Get notified immediately whenever a customer submits an unboxing video or a claim is flagged without proof.</p></div>
       </div>
     </div>
   </section>
@@ -175,7 +188,7 @@
         <div class="price">$59 <small>/month</small></div>
         <ul class="ck">
           <li>Unlimited videos</li>
-          <li>1-year cloud storage</li>
+          <li>365-day cloud storage</li>
           <li>Evidence PDF export (SHA-256)</li>
           <li>Dedicated dispute audit log</li>
         </ul>

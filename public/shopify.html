@@ -4,6 +4,10 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>Unboxing Proof Shield — Shopify Embedded App</title>
+  <meta name="description" content="Manage Shopify orders, unboxing videos, A6 QR slips, alerts, branding, and billing directly inside Shopify Admin.">
+  <meta name="theme-color" content="#008060">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="apple-touch-icon" href="/favicon.svg">
   <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
@@ -409,7 +413,7 @@
         const el = document.createElement(b.href ? 'a' : 'button');
         el.className = 'btn ' + (b.cls || '');
         el.textContent = b.label;
-        if (b.href) { el.href = b.href; el.target = '_blank'; }
+        if (b.href) { el.href = b.href; el.target = '_blank'; el.rel = 'noopener'; }
         else el.onclick = b.onclick;
         $('dlgFoot').appendChild(el);
       });
@@ -457,8 +461,8 @@
           connBadge.className = 'tag v'; connBadge.textContent = 'OAuth Connected';
           $('connMsg').textContent = `Connected to ${shData.connectedShop}`;
         } else {
-          connBadge.className = 'tag v'; connBadge.textContent = 'Dev Preview Active';
-          $('connMsg').textContent = 'Running inside Shopify Admin iframe with live backend sync.';
+          connBadge.className = 'tag v'; connBadge.textContent = 'Live Sync Active';
+          $('connMsg').textContent = 'Running inside Shopify Admin iframe with live cloud sync.';
         }
 
         if (!silent) {
@@ -489,7 +493,7 @@
                 ? `<button class="btn sm" onclick="unflagOrder('${o.id}')">Unflag</button>`
                 : `<button class="btn sm" onclick="flagOrder('${o.id}')">Flag Claim</button>`}
               <button class="btn sm" onclick="showQr('${o.id}')">QR Slip</button>
-              <a class="btn sm" href="${o.uploadUrl}" target="_blank">Upload Page ↗</a>
+              <a class="btn sm" href="${o.uploadUrl}" target="_blank" rel="noopener">Upload Page ↗</a>
             </td>
           </tr>`;
         }).join('') || '<tr><td colspan="5" style="text-align:center;color:#6d7175;padding:28px">No live orders yet. Click <strong>+ New Order &amp; QR</strong> or connect your store checkout webhook.</td></tr>';
@@ -507,8 +511,8 @@
         ? `<video src="${o.videoUrl}" controls autoplay playsinline style="width:100%;max-height:320px;border-radius:10px;background:#000"></video>`
         : `<div style="background:#0c1b24;color:#fff;border-radius:10px;padding:42px 16px;text-align:center">
              <div style="font-size:32px;margin-bottom:8px">▶</div>
-             <strong>Demo Record (#${o.orderNumber})</strong>
-             <p style="font-size:12px;color:#94a3b8;margin:6px 0 0">Click "Upload Page ↗" on any order, upload a real video on our website, and it will play right here automatically!</p>
+             <strong>No Video Uploaded Yet (#${o.orderNumber})</strong>
+             <p style="font-size:12px;color:#94a3b8;margin:6px 0 0">Click "Upload Page ↗" on this order to upload an unboxing video — it will play right here automatically.</p>
            </div>`;
       openDlg(`
         <h3 style="margin:0 0 10px">Order #${o.orderNumber} — Unboxing Video</h3>
@@ -570,19 +574,25 @@
     function openNewOrderModal() {
       openDlg(`
         <h3 style="margin:0 0 12px">Create Order &amp; QR Link</h3>
-        <label>Order number<input id="nNum" placeholder="e.g. 10912"></label>
-        <label>Customer name<input id="nName" value="Ayesha Siddiqui"></label>
-        <label>Customer email<input id="nEmail" value="ayesha@example.com"></label>
-        <label>Product<input id="nProd" value="Luxury Sofa Cover Set"></label>
-        <label>Total<input id="nTotal" value="$119.00"></label>
+        <label>Order number *<input id="nNum" placeholder="e.g. 10912" required></label>
+        <label>Customer name<input id="nName" placeholder="e.g. Ayesha Siddiqui"></label>
+        <label>Customer email<input id="nEmail" type="email" placeholder="customer@example.com"></label>
+        <label>Product<input id="nProd" placeholder="e.g. Luxury Sofa Cover Set"></label>
+        <label>Total<input id="nTotal" placeholder="e.g. $119.00"></label>
       `, [
         { label: 'Cancel', onclick: () => $('dlg').close() },
         { label: 'Create & Generate QR', cls: 'primary', onclick: async () => {
+            const orderNumber = $('nNum').value.trim();
+            if (!orderNumber) {
+              toast('Please enter an order number.');
+              $('nNum').focus();
+              return;
+            }
             const res = await fetch('/api/orders', {
               method: 'POST',
               headers: { 'Content-Type': 'application/json' },
               body: JSON.stringify({
-                orderNumber: $('nNum').value.trim(),
+                orderNumber,
                 customerName: $('nName').value.trim(),
                 customerEmail: $('nEmail').value.trim(),
                 product: $('nProd').value.trim(),
@@ -590,6 +600,10 @@
               })
             });
             const data = await res.json();
+            if (!res.ok || !data.order) {
+              toast(data.error || 'Could not create order.');
+              return;
+            }
             $('dlg').close();
             await loadData(true);
             toast(`Order #${data.order.orderNumber} ready!`);
