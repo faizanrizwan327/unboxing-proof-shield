@@ -41,3 +41,15 @@ services:
         sync: false
       - key: SHOPIFY_APP_URL
         sync: false
+      - key: SIGNING_SECRET
+        generateValue: true
+      - key: SMTP_HOST
+        sync: false
+      - key: SMTP_PORT
+        value: "587"
+      - key: SMTP_USER
+        sync: false
+      - key: SMTP_PASS
+        sync: false
+      - key: EMAIL_FROM
+        value: noreply@unboxingproofshield.com

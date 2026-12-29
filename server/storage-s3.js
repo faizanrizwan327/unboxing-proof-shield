@@ -20,6 +20,10 @@ async function getS3Client() {
   return new S3Client({
     region: process.env.S3_REGION || 'auto',
     endpoint: process.env.S3_ENDPOINT || undefined,
+    forcePathStyle: true,
+    // Prevent AWS SDK v3.729+ default flexible checksums from breaking Cloudflare R2 PUT/GET requests.
+    requestChecksumCalculation: 'WHEN_REQUIRED',
+    responseChecksumValidation: 'WHEN_REQUIRED',
     credentials: {
       accessKeyId: process.env.S3_ACCESS_KEY_ID,
       secretAccessKey: process.env.S3_SECRET_ACCESS_KEY

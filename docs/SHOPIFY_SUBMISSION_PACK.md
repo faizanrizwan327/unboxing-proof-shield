@@ -47,7 +47,7 @@ Complete copy-paste guide to submit **Unboxing Proof Shield** on **Shopify Partn
   > - Built-in GDPR consent, privacy notice & one-click deletion
 
 - **Pricing Plans (Configured via Shopify Billing API):**
-  - **Free:** `$0/month` — 20 videos/month, 30-day cloud storage, email alerts, A6 QR slip PDF.
+  - **Free:** `$0/month` — 5 videos/month, 7-day cloud storage, email alerts, A6 QR slip PDF.
   - **Pro:** `$29/month` — Unlimited videos, 90-day cloud storage, priority resumable uploads.
   - **Pro+:** `$59/month` — Unlimited videos, 1-year cloud storage, Evidence PDF export (SHA-256).
 
