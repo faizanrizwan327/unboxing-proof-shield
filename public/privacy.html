@@ -5,76 +5,73 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>Privacy Policy — Unboxing Proof Shield</title>
   <meta name="description" content="Privacy Policy for Unboxing Proof Shield Shopify App, WooCommerce Plugin, and Customer Upload Portal.">
-  <meta name="theme-color" content="#0b6b53">
+  <meta name="theme-color" content="#05040d">
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
   <link rel="apple-touch-icon" href="/favicon.svg">
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
   <style>
-    :root { --brand:#0b6b53; --ink:#0a1622; --ink-2:#334155; --mute:#64748b; --line:#e2e8f0; }
+    :root { --bg:#030208; --card:#0b0a18; --line:rgba(123,97,255,.17); --accent-lit:#a794ff; --text:#fff; --muted:#9496b0; --dim:#5e627a; --pill-bg:#16132b; --pill-line:#2d2758; }
     * { box-sizing: border-box; }
     html { scroll-behavior: smooth; }
-    body { margin:0; font:15px/1.7 Inter,system-ui,-apple-system,sans-serif; color:var(--ink-2); background:#f8fafc; -webkit-font-smoothing:antialiased; }
+    body { margin:0; background:var(--bg); color:#d1d3e6; font:400 15px/1.7 Inter,system-ui,-apple-system,sans-serif; -webkit-font-smoothing:antialiased; overflow-x:hidden; }
     a { color: inherit; }
-    .nav { position:sticky; top:0; z-index:40; background:rgba(255,255,255,.9); backdrop-filter:blur(14px); border-bottom:1px solid var(--line); }
-    .nav-in { max-width:1200px; margin:0 auto; padding:13px 24px; display:flex; justify-content:space-between; align-items:center; gap:16px; }
-    .logo { display:inline-flex; align-items:center; gap:10px; font-weight:800; font-size:16.5px; letter-spacing:-.02em; text-decoration:none; color:var(--ink); white-space:nowrap; }
-    .logo-mark { width:34px; height:34px; border-radius:10px; background:linear-gradient(135deg,#0b6b53,#059669); display:grid; place-items:center; color:#fff; box-shadow:0 6px 16px rgba(11,107,83,.25); }
-    .nav-center { display:flex; align-items:center; gap:26px; font-size:14px; font-weight:500; color:var(--ink-2); }
-    .nav-center a { text-decoration:none; white-space:nowrap; }
-    .nav-center a:hover { color:var(--brand); }
-    .nav-cta { display:flex; gap:10px; align-items:center; }
-    .btn { display:inline-flex; align-items:center; gap:7px; padding:10px 18px; border-radius:10px; border:1px solid #cbd5e1; background:#fff; color:var(--ink); font:600 13.5px/1 Inter,sans-serif; text-decoration:none; white-space:nowrap; }
-    .btn.primary { background:linear-gradient(180deg,#0d7a5e,#0b6b53); border-color:#0b6b53; color:#fff; }
-    .hero { background:linear-gradient(125deg,#091720 0%,#0b3b34 55%,#0b6b53 100%); color:#fff; padding:48px 24px 52px; }
-    .hero-in { max-width:1200px; margin:0 auto; }
-    .kicker { display:inline-block; background:rgba(16,185,129,.18); border:1px solid rgba(52,211,153,.38); color:#a7f3d0; padding:4px 12px; border-radius:99px; font-size:12px; font-weight:700; margin-bottom:14px; }
-    .hero h1 { margin:0 0 8px; font-size:clamp(28px,3.8vw,40px); font-weight:900; letter-spacing:-.03em; }
-    .hero p { margin:0; color:#cde8de; font-size:15px; }
-    .layout { max-width:1200px; margin:0 auto; padding:40px 24px 68px; display:grid; grid-template-columns:250px minmax(0,1fr); gap:28px; align-items:start; }
-    .toc { position:sticky; top:84px; background:#fff; border:1px solid var(--line); border-radius:16px; padding:18px; }
-    .toc small { display:block; font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:.08em; color:var(--mute); margin-bottom:10px; }
-    .toc a { display:block; padding:6px 8px; border-radius:8px; font-size:13.5px; color:var(--ink-2); text-decoration:none; }
-    .toc a:hover { background:#ecfdf5; color:var(--brand); }
-    .doc { background:#fff; border:1px solid var(--line); border-radius:18px; padding:34px 38px; box-shadow:0 2px 10px rgba(10,22,34,.04); }
-    .doc h2 { margin:28px 0 10px; font-size:19px; color:var(--ink); font-weight:800; letter-spacing:-.015em; scroll-margin-top:86px; }
+    .btn { display:inline-flex; align-items:center; gap:8px; padding:10px 20px; border-radius:999px; font:500 13.5px/1 Inter,sans-serif; text-decoration:none; white-space:nowrap; border:1px solid transparent; }
+    .btn.primary { background:linear-gradient(135deg,#7b61ff,#5e4ae8); color:#fff; box-shadow:0 0 24px rgba(123,97,255,.32); }
+    .btn.ghost { color:#cbd5e1; padding:9px 14px; }
+    .nav { position:fixed; inset:0 0 auto 0; z-index:50; background:rgba(3,2,8,.62); backdrop-filter:blur(16px); border-bottom:1px solid rgba(255,255,255,.06); }
+    .nav-in { max-width:1180px; margin:0 auto; padding:14px 24px; display:flex; align-items:center; justify-content:space-between; gap:16px; }
+    .logo { display:inline-flex; align-items:center; gap:10px; text-decoration:none; white-space:nowrap; }
+    .logo-mark { width:34px; height:34px; display:grid; place-items:center; border-radius:10px; background:rgba(123,97,255,.14); border:1px solid rgba(123,97,255,.42); }
+    .logo-text { line-height:1.08; font-weight:600; font-size:13px; color:#fff; }
+    .logo-text span { display:block; color:#b8b2ec; font-weight:500; font-size:11px; }
+    .nav-links { display:flex; align-items:center; gap:28px; font-size:13.5px; color:#b6b8d0; }
+    .nav-links a { text-decoration:none; white-space:nowrap; }
+    .nav-links a:hover { color:#fff; }
+    .hero { position:relative; padding:130px 24px 48px; text-align:center; overflow:hidden; }
+    .hero-glow { position:absolute; left:50%; top:-160px; transform:translateX(-50%); width:min(820px,130vw); height:460px; border-radius:50%; background:radial-gradient(ellipse at center, rgba(109,93,246,.34), rgba(28,36,112,.25) 45%, transparent 72%); filter:blur(32px); pointer-events:none; }
+    .hero-in { position:relative; z-index:2; max-width:740px; margin:0 auto; }
+    .kicker { display:inline-block; padding:5px 13px; border-radius:999px; background:var(--pill-bg); border:1px solid var(--pill-line); color:#c2baf9; font-size:12px; margin-bottom:16px; }
+    .hero h1 { font-size:clamp(32px,4.5vw,48px); font-weight:400; letter-spacing:-.035em; color:#fff; margin:0 0 10px; }
+    .hero p { margin:0; color:var(--muted); font-size:14.5px; }
+    .layout { max-width:1140px; margin:0 auto; padding:24px 24px 76px; display:grid; grid-template-columns:250px minmax(0,1fr); gap:26px; align-items:start; }
+    .toc { position:sticky; top:92px; background:var(--card); border:1px solid var(--line); border-radius:16px; padding:18px; }
+    .toc small { display:block; font-size:11px; font-weight:600; text-transform:uppercase; letter-spacing:.08em; color:var(--dim); margin-bottom:10px; }
+    .toc a { display:block; padding:6px 9px; border-radius:8px; font-size:13px; color:var(--muted); text-decoration:none; }
+    .toc a:hover { background:var(--pill-bg); color:#fff; }
+    .doc { background:var(--card); border:1px solid var(--line); border-radius:18px; padding:34px 38px; }
+    .doc h2 { margin:28px 0 10px; font-size:18.5px; font-weight:500; color:#fff; letter-spacing:-.01em; scroll-margin-top:92px; }
     .doc h2:first-child { margin-top:0; }
-    .doc p, .doc li { font-size:14.5px; color:var(--ink-2); }
-    .doc a { color:var(--brand); font-weight:600; text-decoration:none; }
+    .doc p, .doc li { font-size:14.5px; color:var(--muted); }
+    .doc strong { color:#e2e4f0; font-weight:500; }
+    .doc a { color:var(--accent-lit); text-decoration:none; }
     .doc a:hover { text-decoration:underline; }
-    code { background:#f1f5f9; padding:2px 6px; border-radius:5px; font-size:12.5px; font-family:ui-monospace,monospace; color:#0f172a; }
-    footer { background:#0a1622; color:#94a3b8; padding:56px 24px 32px; }
-    .foot-in { max-width:1200px; margin:0 auto; display:grid; grid-template-columns:1.5fr 1fr 1fr 1fr; gap:36px; padding-bottom:34px; border-bottom:1px solid rgba(255,255,255,.08); }
-    .foot-col h4 { color:#fff; font-size:12.5px; font-weight:700; text-transform:uppercase; letter-spacing:.06em; margin:0 0 14px; }
-    .foot-col a { display:block; color:#94a3b8; text-decoration:none; font-size:13.5px; padding:4px 0; }
+    code { font-family:"JetBrains Mono",ui-monospace,monospace; font-size:12px; color:#c4baff; background:rgba(123,97,255,.12); padding:2px 6px; border-radius:5px; }
+    footer { position:relative; padding:64px 24px 34px; border-top:1px solid rgba(255,255,255,.07); overflow:hidden; background:var(--bg); }
+    .foot-glow { position:absolute; left:50%; bottom:-220px; transform:translateX(-50%); width:min(1200px,160vw); height:360px; border-radius:50%; background:radial-gradient(ellipse at center, rgba(109,93,246,.42), rgba(35,47,163,.3) 45%, transparent 72%); filter:blur(42px); pointer-events:none; }
+    .foot-in { position:relative; z-index:2; max-width:1140px; margin:0 auto; display:grid; grid-template-columns:1.4fr 1fr 1fr 1.2fr; gap:36px; padding-bottom:40px; border-bottom:1px solid rgba(255,255,255,.07); }
+    .foot-col h4 { margin:0 0 14px; font-size:13px; font-weight:500; color:#fff; }
+    .foot-col a { display:block; font-size:13.5px; color:var(--muted); text-decoration:none; padding:4px 0; }
     .foot-col a:hover { color:#fff; }
-    .foot-bottom { max-width:1200px; margin:22px auto 0; display:flex; justify-content:space-between; flex-wrap:wrap; gap:12px; font-size:12.5px; color:#64748b; }
-    @media(max-width:900px){ .layout{grid-template-columns:1fr;} .toc{position:static;} .nav-center{display:none;} .foot-in{grid-template-columns:1fr 1fr;} }
+    .foot-bottom { position:relative; z-index:2; max-width:1140px; margin:22px auto 0; text-align:center; font-size:12.5px; color:var(--dim); }
+    @media(max-width:900px){ .layout{grid-template-columns:1fr;} .toc{position:static;} .nav-links{display:none;} .foot-in{grid-template-columns:1fr 1fr;} }
     @media(max-width:560px){ .doc{padding:24px 20px;} .foot-in{grid-template-columns:1fr;} }
   </style>
 </head>
 <body>
   <nav class="nav">
     <div class="nav-in">
-      <a class="logo" href="/"><span class="logo-mark"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 5-4 8-8 9-4-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg></span>Unboxing Proof Shield</a>
-      <div class="nav-center">
-        <a href="/#how">How It Works</a>
-        <a href="/#features">Features</a>
-        <a href="/#platforms">Platforms</a>
-        <a href="/#pricing">Pricing</a>
-        <a href="/support">Docs &amp; Support</a>
-      </div>
-      <div class="nav-cta">
-        <a class="btn" href="/downloads/unboxing-proof-shield-woocommerce.zip">WooCommerce Plugin</a>
-        <a class="btn primary" href="/shopify">Install Shopify App</a>
-      </div>
+      <a class="logo" href="/"><span class="logo-mark"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#a794ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.5l8 3v6c0 5.1-3.4 8.7-8 10-4.6-1.3-8-4.9-8-10v-6l8-3z"/><path d="M9 12.2l2.1 2.1 4.2-4.3" stroke="#fff"/></svg></span><div class="logo-text">Unboxing<span>Proof Shield</span></div></a>
+      <div class="nav-links"><a href="/#features">Features</a><a href="/#integrations">Integrations</a><a href="/#pricing">Pricing</a><a href="/support">Docs</a></div>
+      <div style="display:flex;align-items:center;gap:8px"><a class="btn ghost" href="/downloads/unboxing-proof-shield-woocommerce.zip">WooCommerce Plugin</a><a class="btn primary" href="/shopify">Get Started</a></div>
     </div>
   </nav>
 
   <header class="hero">
+    <div class="hero-glow"></div>
     <div class="hero-in">
       <span class="kicker">Legal &amp; Compliance</span>
       <h1>Privacy Policy</h1>
-      <p>Effective Date: December 22, 2026 · Applies to Shopify App, WooCommerce Plugin &amp; Customer Upload Portal</p>
+      <p>Effective Date: December 22, 2026 · Shopify App, WooCommerce Plugin &amp; Customer Upload Portal</p>
     </div>
   </header>
 
@@ -88,7 +85,6 @@
       <a href="#s5">5. Security &amp; Encryption</a>
       <a href="#s6">6. Contact Us</a>
     </aside>
-
     <article class="doc">
       <h2 id="s1">1. Information We Collect</h2>
       <p>When a merchant installs Unboxing Proof Shield or a customer scans a parcel QR code, we process only the data strictly required to provide unboxing proof verification:</p>
@@ -97,40 +93,33 @@
         <li><strong>Unboxing video &amp; integrity metadata:</strong> Uploaded video file (max 60 seconds), upload timestamp, file size, and SHA-256 cryptographic hash.</li>
         <li><strong>GDPR consent record:</strong> Confirmation timestamp and IP address captured when the customer checks the explicit recording consent box.</li>
       </ul>
-
       <h2 id="s2">2. How We Use Information</h2>
       <p>Data is used solely to link unboxing videos to orders, generate printable A6 QR slips and dispute Evidence PDFs, send owner email notifications, and enforce plan retention limits. We never sell or share merchant or customer data with advertisers.</p>
-
       <h2 id="s3">3. Data Retention &amp; Auto-Deletion</h2>
       <ul>
-        <li><strong>Free Plan:</strong> Videos are automatically deleted after 7 days.</li>
+        <li><strong>Free Plan:</strong> Videos are automatically deleted after 7 days (up to 50 videos/month).</li>
         <li><strong>Pro Plan:</strong> Videos are automatically deleted after 90 days.</li>
         <li><strong>Pro+ Plan:</strong> Videos are automatically deleted after 365 days.</li>
       </ul>
       <p>Store owners may permanently delete any video immediately from the dashboard at any time.</p>
-
       <h2 id="s4">4. GDPR &amp; Shopify Mandatory Compliance</h2>
       <p>We honor all data subject access, correction, and deletion requests and implement Shopify's mandatory compliance webhooks: <code>customers/data_request</code>, <code>customers/redact</code>, and <code>shop/redact</code>.</p>
-
       <h2 id="s5">5. Security &amp; Encryption</h2>
       <p>All uploads travel over HTTPS encryption via unique, unguessable cryptographic tokens per order that cannot be reused for other orders. Order metadata is stored in MongoDB Atlas and video files are stored privately in encrypted cloud object storage (Cloudflare R2 / AWS S3 compatible) with expiring signed URLs.</p>
-
       <h2 id="s6">6. Contact Us</h2>
       <p>For privacy or GDPR requests, contact us at <a href="mailto:privacy@unboxingproofshield.com">privacy@unboxingproofshield.com</a>.</p>
     </article>
   </div>
 
   <footer>
+    <div class="foot-glow"></div>
     <div class="foot-in">
-      <div class="foot-col">
-        <a class="logo" href="/" style="color:#fff;margin-bottom:12px"><span class="logo-mark"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 5-4 8-8 9-4-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg></span>Unboxing Proof Shield</a>
-        <p style="font-size:13.5px;line-height:1.6;margin:0;max-width:300px">QR-verified unboxing video proof for Shopify &amp; WooCommerce merchants.</p>
-      </div>
-      <div class="foot-col"><h4>Product</h4><a href="/#how">How It Works</a><a href="/#features">Features</a><a href="/#pricing">Pricing</a></div>
-      <div class="foot-col"><h4>Platforms</h4><a href="/shopify">Shopify Embedded App</a><a href="/downloads/unboxing-proof-shield-woocommerce.zip">WooCommerce Plugin (ZIP)</a><a href="/support">Setup Guide</a></div>
+      <div class="foot-col"><a class="logo" href="/" style="margin-bottom:14px"><span class="logo-mark"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#a794ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.5l8 3v6c0 5.1-3.4 8.7-8 10-4.6-1.3-8-4.9-8-10v-6l8-3z"/><path d="M9 12.2l2.1 2.1 4.2-4.3" stroke="#fff"/></svg></span><div class="logo-text">Unboxing<span>Proof Shield</span></div></a><p style="font-size:13px;color:var(--muted);margin:0;max-width:250px">QR-verified unboxing video proof for Shopify &amp; WooCommerce merchants.</p></div>
+      <div class="foot-col"><h4>Product</h4><a href="/#features">Features</a><a href="/#integrations">Integrations</a><a href="/#pricing">Pricing</a></div>
+      <div class="foot-col"><h4>Platforms</h4><a href="/shopify">Shopify Embedded App</a><a href="/downloads/unboxing-proof-shield-woocommerce.zip">WooCommerce Plugin</a><a href="/support">Docs &amp; Support</a></div>
       <div class="foot-col"><h4>Legal &amp; Support</h4><a href="/privacy">Privacy Policy</a><a href="/terms">Terms of Service</a><a href="mailto:support@unboxingproofshield.com">support@unboxingproofshield.com</a></div>
     </div>
-    <div class="foot-bottom"><span>© 2026 Unboxing Proof Shield. All rights reserved.</span><span>Private Cloud Storage · GDPR Ready · SHA-256 Verified</span></div>
+    <div class="foot-bottom">Copyright © 2026 Unboxing Proof Shield. All Rights Reserved.</div>
   </footer>
 </body>
 </html>
