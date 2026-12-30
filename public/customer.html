@@ -5,31 +5,33 @@
   <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
   <title>Record Unboxing Proof — Unboxing Proof Shield</title>
   <meta name="description" content="Scan your parcel QR slip and record a guided 60-second unboxing video to protect your refund.">
-  <meta name="theme-color" content="#0b6b53">
+  <meta name="theme-color" content="#05040d">
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
   <link rel="apple-touch-icon" href="/favicon.svg">
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
   <style>
     :root {
-      --brand: #0b6b53;
-      --ink: #0f1f2a;
-      --mute: #64748b;
-      --bg: #f1f5f9;
-      --card: #ffffff;
-      --line: #e2e8f0;
+      --brand: #7b61ff;
+      --ink: #ffffff;
+      --mute: #9496b0;
+      --bg: #030208;
+      --card: #0b0a18;
+      --line: rgba(123, 97, 255, 0.22);
     }
     * { box-sizing: border-box; }
     [hidden] { display: none !important; }
     body {
       margin: 0;
       min-height: 100vh;
-      font: 14px/1.5 Inter, system-ui, -apple-system, sans-serif;
-      background: radial-gradient(circle at top, #e6f4ef 0%, var(--bg) 48%);
-      color: var(--ink);
+      font: 400 14px/1.5 Inter, system-ui, -apple-system, sans-serif;
+      background:
+        radial-gradient(ellipse 75% 45% at 50% -5%, rgba(109, 93, 246, 0.34), rgba(28, 36, 112, 0.22) 45%, transparent 72%),
+        var(--bg);
+      color: #d8daf0;
       display: flex;
       align-items: flex-start;
       justify-content: center;
-      padding: 20px 14px 40px;
+      padding: 24px 14px 44px;
       -webkit-font-smoothing: antialiased;
     }
     .shell {
@@ -39,249 +41,95 @@
       border: 1px solid var(--line);
       border-radius: 24px;
       padding: 24px 20px 26px;
-      box-shadow: 0 24px 60px rgba(15, 31, 42, 0.12);
-      animation: rise .45s cubic-bezier(.2,.8,.2,1) both;
+      box-shadow: 0 30px 70px rgba(0, 0, 0, 0.6), 0 0 50px rgba(123, 97, 255, 0.14);
+      animation: rise .4s cubic-bezier(.2,.8,.2,1) both;
     }
     .trust-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      font-size: 11px;
-      font-weight: 600;
-      color: var(--brand);
-      background: #e8f4f0;
-      padding: 5px 11px;
-      border-radius: 99px;
-      margin-bottom: 14px;
+      display: inline-flex; align-items: center; gap: 6px;
+      font-size: 11px; font-weight: 500;
+      color: #c4baff; background: #16132b; border: 1px solid #2d2758;
+      padding: 5px 12px; border-radius: 999px; margin-bottom: 14px;
     }
-    .trust-pill svg { width: 13px; height: 13px; }
+    .trust-pill svg { width: 13px; height: 13px; stroke: #a794ff; }
     .brand-head { text-align: center; margin-bottom: 18px; }
     .logo {
-      width: 60px; height: 60px;
-      border-radius: 18px;
-      background: var(--brand);
-      color: #fff;
-      font-size: 26px; font-weight: 800;
+      width: 60px; height: 60px; border-radius: 18px;
+      background: var(--brand); color: #fff;
+      font-size: 26px; font-weight: 600;
       display: grid; place-items: center;
-      margin: 0 auto 10px;
-      overflow: hidden;
-      box-shadow: 0 10px 24px rgba(11,107,83,.22);
+      margin: 0 auto 10px; overflow: hidden;
+      box-shadow: 0 0 28px rgba(123, 97, 255, 0.4);
     }
     .logo img { width: 100%; height: 100%; object-fit: cover; }
-    h1 { font-size: 21px; margin: 0 0 3px; letter-spacing: -.02em; }
+    h1 { font-size: 21px; font-weight: 500; color: #fff; margin: 0 0 4px; letter-spacing: -.02em; }
     .order-badge {
       display: inline-block;
-      background: #f1f5f9;
-      color: var(--ink);
-      font-weight: 700;
-      font-size: 12px;
-      padding: 4px 12px;
-      border-radius: 99px;
-      margin-top: 4px;
+      background: #16132b; border: 1px solid #2d2758;
+      color: #e2e4f0; font-weight: 500; font-size: 12px;
+      padding: 4px 12px; border-radius: 999px; margin-top: 4px;
     }
     .intro { color: var(--mute); font-size: 13.5px; margin: 8px 0 0; }
     .steps {
-      list-style: none;
-      padding: 12px 14px;
-      margin: 16px 0;
-      background: #f8fafc;
-      border: 1px solid var(--line);
-      border-radius: 14px;
-      counter-reset: s;
+      list-style: none; padding: 12px 14px; margin: 16px 0;
+      background: #100f22; border: 1px solid rgba(123, 97, 255, 0.16);
+      border-radius: 14px; counter-reset: s;
     }
     .steps li {
-      counter-increment: s;
-      display: flex;
-      align-items: center;
-      gap: 11px;
-      padding: 7px 0;
-      font-size: 13px;
-      font-weight: 500;
-      color: #334155;
-      transition: all .25s ease;
+      counter-increment: s; display: flex; align-items: center; gap: 11px;
+      padding: 7px 0; font-size: 13px; color: #9496b0; transition: all .25s ease;
     }
     .steps li:before {
-      content: counter(s);
-      width: 24px; height: 24px;
-      flex: none;
-      border-radius: 50%;
-      background: #e2e8f0;
-      color: #334155;
-      display: grid; place-items: center;
-      font-size: 12px; font-weight: 700;
-      transition: all .25s ease;
+      content: counter(s); width: 24px; height: 24px; flex: none; border-radius: 50%;
+      background: #16132b; border: 1px solid #2d2758; color: #9496b0;
+      display: grid; place-items: center; font-size: 11.5px; font-weight: 600;
     }
-    .steps li.active { color: var(--ink); font-weight: 700; }
-    .steps li.active:before { background: var(--brand); color: #fff; transform: scale(1.08); }
-    .steps li.done:before { content: "✓"; background: var(--brand); color: #fff; }
+    .steps li.active { color: #fff; font-weight: 500; }
+    .steps li.active:before { background: var(--brand); border-color: var(--brand); color: #fff; box-shadow: 0 0 12px rgba(123,97,255,.5); }
+    .steps li.done:before { content: "✓"; background: var(--brand); border-color: var(--brand); color: #fff; }
     .camera-box {
-      position: relative;
-      background: #0c1b24;
-      border-radius: 16px;
-      overflow: hidden;
-      margin-bottom: 14px;
-      aspect-ratio: 9 / 12;
-      max-height: 360px;
-      width: 100%;
+      position: relative; background: #000; border: 1px solid var(--line);
+      border-radius: 16px; overflow: hidden; margin-bottom: 14px;
+      aspect-ratio: 9 / 12; max-height: 360px; width: 100%;
     }
-    .camera-box video {
-      width: 100%; height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-    .cam-hud {
-      position: absolute;
-      inset: 12px 12px auto 12px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      pointer-events: none;
-    }
-    .rec-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      background: rgba(12,27,36,.76);
-      color: #fff;
-      font-size: 12px; font-weight: 700;
-      padding: 5px 10px;
-      border-radius: 99px;
-      backdrop-filter: blur(6px);
-    }
-    .dot {
-      width: 8px; height: 8px;
-      border-radius: 50%;
-      background: #ef4444;
-      animation: pulse 1s infinite;
-    }
-    .cam-guide {
-      position: absolute;
-      inset: auto 12px 12px 12px;
-      background: rgba(12,27,36,.78);
-      color: #fff;
-      font-size: 12px;
-      text-align: center;
-      padding: 8px 12px;
-      border-radius: 10px;
-      backdrop-filter: blur(6px);
-    }
+    .camera-box video { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .cam-hud { position: absolute; inset: 12px 12px auto 12px; display: flex; justify-content: space-between; align-items: center; pointer-events: none; }
+    .rec-pill { display: inline-flex; align-items: center; gap: 6px; background: rgba(7,6,20,.8); color: #fff; font-size: 12px; font-weight: 600; padding: 5px 10px; border-radius: 99px; backdrop-filter: blur(6px); }
+    .dot { width: 8px; height: 8px; border-radius: 50%; background: #ef4444; animation: pulse 1s infinite; }
+    .cam-guide { position: absolute; inset: auto 12px 12px 12px; background: rgba(7,6,20,.82); color: #fff; font-size: 12px; text-align: center; padding: 8px 12px; border-radius: 10px; backdrop-filter: blur(6px); }
     .consent-card {
-      display: flex;
-      align-items: flex-start;
-      gap: 10px;
-      padding: 12px 13px;
-      border: 1px solid var(--line);
-      border-radius: 12px;
-      background: #fafbfc;
-      font-size: 12.5px;
-      color: #334155;
-      margin-bottom: 14px;
-      cursor: pointer;
+      display: flex; align-items: flex-start; gap: 10px;
+      padding: 12px 13px; border: 1px solid rgba(123, 97, 255, 0.22);
+      border-radius: 12px; background: #100f22;
+      font-size: 12.5px; color: #c4c6df; margin-bottom: 14px; cursor: pointer;
     }
-    .consent-card input {
-      margin-top: 2px;
-      width: 17px; height: 17px;
-      accent-color: var(--brand);
-      flex: none;
-    }
+    .consent-card input { margin-top: 2px; width: 17px; height: 17px; accent-color: var(--brand); flex: none; }
     .btn {
-      width: 100%;
-      font: inherit;
-      font-size: 14px;
-      font-weight: 600;
-      padding: 13px 16px;
-      border-radius: 12px;
-      border: 1px solid #cbd5e1;
-      background: #fff;
-      color: var(--ink);
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      transition: transform .1s, background .2s, box-shadow .2s, opacity .2s;
-      margin-bottom: 10px;
+      width: 100%; font: inherit; font-size: 14px; font-weight: 500;
+      padding: 13px 16px; border-radius: 999px;
+      border: 1px solid #2d2758; background: #16132b; color: #c4baff;
+      cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      transition: all .16s ease; margin-bottom: 10px;
     }
     .btn:active:not(:disabled) { transform: scale(.97); }
     .btn:disabled { opacity: .45; cursor: not-allowed; }
-    .btn.primary {
-      background: var(--brand);
-      border-color: var(--brand);
-      color: #fff;
-      box-shadow: 0 8px 20px rgba(11,107,83,.22);
-    }
-    .btn.danger {
-      background: #dc2626;
-      border-color: #dc2626;
-      color: #fff;
-    }
+    .btn.primary { background: var(--brand); border-color: transparent; color: #fff; box-shadow: 0 0 26px rgba(123, 97, 255, 0.36); }
+    .btn.danger { background: #dc2626; border-color: #dc2626; color: #fff; }
     .btn-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-    .progress-wrap {
-      margin-top: 10px;
-      background: #f8fafc;
-      border: 1px solid var(--line);
-      border-radius: 12px;
-      padding: 12px 14px;
-    }
-    .progress-bar {
-      width: 100%;
-      height: 10px;
-      border-radius: 99px;
-      background: #e2e8f0;
-      overflow: hidden;
-      margin: 8px 0 6px;
-    }
-    .progress-fill {
-      height: 100%;
-      width: 0%;
-      background: var(--brand);
-      border-radius: 99px;
-      transition: width .2s ease;
-    }
-    .meta-row {
-      display: flex;
-      justify-content: space-between;
-      font-size: 12px;
-      color: var(--mute);
-    }
-    .privacy {
-      text-align: center;
-      font-size: 11.5px;
-      color: var(--mute);
-      margin-top: 12px;
-    }
-    .status-msg {
-      padding: 10px 12px;
-      border-radius: 10px;
-      font-size: 12.5px;
-      margin-bottom: 10px;
-    }
-    .status-msg.err { background: #fef2f2; color: #b91c1c; border: 1px solid #fecaca; }
+    .progress-wrap { margin-top: 10px; background: #100f22; border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; }
+    .progress-bar { width: 100%; height: 8px; border-radius: 99px; background: #16132b; overflow: hidden; margin: 8px 0 6px; }
+    .progress-fill { height: 100%; width: 0%; background: var(--brand); border-radius: 99px; transition: width .2s ease; }
+    .meta-row { display: flex; justify-content: space-between; font-size: 12px; color: var(--mute); }
+    .privacy { text-align: center; font-size: 11.5px; color: #6b6e8c; margin-top: 12px; }
+    .status-msg { padding: 10px 12px; border-radius: 10px; font-size: 12.5px; margin-bottom: 10px; }
+    .status-msg.err { background: rgba(239,68,68,.14); color: #fca5a5; border: 1px solid rgba(248,113,113,.35); }
     .success-view { text-align: center; padding: 14px 4px; animation: rise .4s ease both; }
-    .tick {
-      width: 86px; height: 86px;
-      margin: 4px auto 14px;
-      display: block;
-      fill: none;
-      stroke: var(--brand);
-      stroke-width: 3.5;
-      stroke-linecap: round;
-      stroke-linejoin: round;
-    }
+    .tick { width: 84px; height: 84px; margin: 4px auto 14px; display: block; fill: none; stroke: #a794ff; stroke-width: 3.5; stroke-linecap: round; stroke-linejoin: round; }
     .tick circle { stroke-dasharray: 160; animation: draw .8s ease both; }
     .tick path { stroke-dasharray: 80; animation: draw .6s ease .35s both; }
-    .receipt {
-      margin-top: 16px;
-      padding: 12px 14px;
-      background: #f8fafc;
-      border: 1px solid var(--line);
-      border-radius: 12px;
-      text-align: left;
-      font-size: 12px;
-      color: #334155;
-    }
+    .receipt { margin-top: 16px; padding: 13px 14px; background: #100f22; border: 1px solid var(--line); border-radius: 12px; text-align: left; font-size: 12px; color: #c4c6df; }
+    .receipt strong { color: #fff; }
     .receipt div { display: flex; justify-content: space-between; gap: 8px; padding: 3px 0; }
-    .hash { font-family: ui-monospace, monospace; font-size: 11px; word-break: break-all; color: var(--mute); }
+    .hash { font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 11px; word-break: break-all; color: #a794ff; }
     @keyframes rise { from { opacity: 0; transform: translateY(14px); } }
     @keyframes draw { from { stroke-dashoffset: 160; } to { stroke-dashoffset: 0; } }
     @keyframes pulse { 50% { opacity: .35; } }
@@ -422,7 +270,7 @@
         }
         const dec = s => { const t = document.createElement('textarea'); t.innerHTML = String(s || ''); return t.value; };
         const cleanStoreName = dec(data.store.name);
-        document.documentElement.style.setProperty('--brand', data.store.brandColor || '#0b6b53');
+        document.documentElement.style.setProperty('--brand', data.store.brandColor || '#7b61ff');
         $('storeName').textContent = cleanStoreName;
         $('orderBadge').textContent = `Order #${data.order.orderNumber} · ${dec(data.order.product)}`;
         $('pageText').textContent = dec(data.store.pageText);

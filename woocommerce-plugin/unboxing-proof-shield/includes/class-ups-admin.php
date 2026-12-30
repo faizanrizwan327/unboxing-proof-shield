@@ -337,7 +337,7 @@ class UPS_Shield_Admin {
 
 	private static function shield_svg( $size = 26 ) {
 		return sprintf(
-			'<svg width="%1$d" height="%1$d" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M12 2L4 5.5V11.2C4 16.4 7.4 21.1 12 22.5C16.6 21.1 20 16.4 20 11.2V5.5L12 2Z" fill="rgba(52,211,153,0.22)" stroke="#34d399" stroke-width="1.8" stroke-linejoin="round"/><path d="M8.8 12.2L11 14.4L15.6 9.8" stroke="#ecfdf5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+			'<svg width="%1$d" height="%1$d" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M12 2L4 5.5V11.2C4 16.4 7.4 21.1 12 22.5C16.6 21.1 20 16.4 20 11.2V5.5L12 2Z" fill="rgba(123,97,255,0.2)" stroke="#a794ff" stroke-width="1.8" stroke-linejoin="round"/><path d="M8.8 12.2L11 14.4L15.6 9.8" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
 			absint( $size )
 		);
 	}

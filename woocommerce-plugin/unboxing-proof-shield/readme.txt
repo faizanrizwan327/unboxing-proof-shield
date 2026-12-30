@@ -4,7 +4,7 @@ Tags: woocommerce, unboxing, video, qr-code, chargeback
 Requires at least: 6.0
 Tested up to: 6.7
 Requires PHP: 7.4
-Stable tag: 1.2.3
+Stable tag: 1.2.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -46,6 +46,9 @@ Yes. The plugin explicitly declares compatibility with `custom_order_tables`.
 No. Customers simply scan the QR code with their default phone camera and record in their browser.
 
 == Changelog ==
+= 1.2.4 =
+* Upgraded WordPress Admin dashboard UI to the dark obsidian & electric violet SafeShield design system with glowing accents, pill buttons, and crisp status tags.
+
 = 1.2.3 =
 * Decodes HTML entities (e.g., `&amp;` → `&`) in the WordPress site name sent to the backend and QR slip PDFs.
 
